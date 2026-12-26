@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mon compte — TikTok Kit 2027</title>
+<meta name="description" content="Ton espace TikTok Kit 2027 : ta formule, tes paiements et le suivi de la création de ton compte TikTok éligible.">
+<script src="/js/config.js"></script>
+<script src="/js/supabase.js"></script>
+<script src="/js/auth.js"></script>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#0b0f16;color:#e8ecf3;line-height:1.55}
+  a{color:#3ddc84}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 18px 60px}
+  header{border-bottom:1px solid #1e293b;padding:16px 0}
+  header .wrap{display:flex;justify-content:space-between;align-items:center;padding-bottom:0}
+  .logo{font-weight:800;font-size:20px;color:#fff;text-decoration:none}
+  .logo span{color:#fe2c55}
+  .topbtn{background:#1e2a3d;color:#fff;border:1px solid #2b3b52;border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none;display:inline-block}
+  h1{font-size:28px;margin:26px 0 6px}
+  h2{font-size:20px;margin:26px 0 10px}
+  .sub{color:#9fb0c3;margin-top:0}
+  .card{background:#121a28;border:1px solid #1e293b;border-radius:16px;padding:20px;margin:16px 0}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  @media(max-width:760px){.grid2,.grid4{grid-template-columns:1fr}}
+  label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
+  input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #2b3b52;background:#0d1420;color:#fff;font-size:15px}
+  .btn{display:inline-block;background:#25d366;color:#052e16;font-weight:800;border:none;border-radius:999px;padding:13px 22px;font-size:15px;cursor:pointer;text-decoration:none;margin:6px 6px 6px 0}
+  .btn:disabled{opacity:.55;cursor:wait}
+  .btn-pink{background:#fe2c55;color:#fff}
+  .btn-dark{background:#1e2a3d;color:#fff;border:1px solid #33475f}
+  .btn-small{padding:8px 14px;font-size:13px}
+  .msg{border-radius:12px;padding:12px 16px;margin:14px 0;display:none}
+  .msg.err{background:#3a1414;border:1px solid #7f1d1d;color:#fecaca;display:block}
+  .msg.ok{background:#0f2e1d;border:1px solid #166534;color:#bbf7d0;display:block}
+  .msg.info{background:#172554;border:1px solid #1d4ed8;color:#bfdbfe;display:block}
+  .badge{display:inline-block;border-radius:999px;padding:3px 12px;font-size:12px;font-weight:800;background:#1e2a3d;color:#cbd5e1}
+  .badge.paye,.badge.livré{background:#14532d;color:#bbf7d0}
+  .badge.attente{background:#713f12;color:#fde68a}
+  .badge.echec{background:#7f1d1d;color:#fecaca}
+  .badge.admin{background:#fe2c55;color:#fff}
+  .steps{list-style:none;padding:0;margin:10px 0}
+  .steps li{padding:9px 12px;border:1px solid #1e293b;border-radius:10px;margin:7px 0;background:#0d1420;color:#8fa3ba}
+  .steps li.done{color:#e8ecf3;border-color:#166534}
+  .steps li.done::before{content:"✓ ";color:#25d366;font-weight:900}
+  .steps li.todo::before{content:"○ "}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{border-bottom:1px solid #1e293b;padding:9px 8px;text-align:left;vertical-align:top}
+  th{color:#9fb0c3;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+  .stat-num{font-size:26px;font-weight:900}
+  .stat-lab{color:#9fb0c3;font-size:13px}
+  pre{background:#0d1420;border:1px solid #1e293b;border-radius:10px;padding:12px;overflow:auto;font-size:12px;max-height:320px}
+  details summary{cursor:pointer;font-weight:700}
+  .note{background:#172554;border:1px solid #1d4ed8;border-radius:12px;padding:12px 16px;margin:12px 0}
+  .hidden{display:none!important}
+  .tabs{display:flex;gap:8px;margin-bottom:6px}
+  .tabs button{flex:1;padding:12px;border-radius:12px;border:1px solid #2b3b52;background:#0d1420;color:#9fb0c3;font-weight:800;cursor:pointer}
+  .tabs button.on{background:#25d366;color:#052e16;border-color:#25d366}
+  .rowline{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .rowline select{width:auto}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="/">TikTok Kit <span>2027</span></a>
+    <span>
+      <a class="topbtn" href="/">← Retour au site</a>
+      <button class="topbtn hidden" id="btnLogout" type="button">Se déconnecter</button>
+    </span>
+  </div>
+</header>
+<div class="wrap">
+  <div class="msg" id="globalMsg"></div>
+
+  <!-- ====== AUTH ====== -->
+  <section id="authView">
+    <h1>Bienvenue 👋</h1>
+    <p class="sub">Crée ton compte pour payer ta formule en toute sécurité et suivre l'avancement de ton compte TikTok depuis ton espace personnel.</p>
+    <div class="tabs">
+      <button type="button" id="tabLogin" class="on">J'ai déjà un compte</button>
+      <button type="button" id="tabSignup">Créer mon compte</button>
+    </div>
+    <div class="grid2">
+      <form class="card" id="formLogin">
+        <h2 style="margin-top:0">Connexion</h2>
+        <label for="loginEmail">Email</label>
+        <input id="loginEmail" type="email" required autocomplete="email" placeholder="ton@email.com">
+        <label for="loginPassword">Mot de passe</label>
+        <input id="loginPassword" type="password" required autocomplete="current-password" placeholder="••••••••">
+        <div class="msg err" id="loginError"></div>
+        <button class="btn" type="submit" style="width:100%">Se connecter</button>
+      </form>
+      <form class="card hidden" id="formSignup">
+        <h2 style="margin-top:0">Inscription</h2>
+        <label for="suName">Ton nom complet</label>
+        <input id="suName" type="text" required autocomplete="name" placeholder="Ex. Awa Koné">
+        <label for="suWhatsapp">Ton WhatsApp</label>
+        <input id="suWhatsapp" type="tel" required autocomplete="tel" placeholder="Ex. +225 07 XX XX XX XX">
+        <label for="suEmail">Email</label>
+        <input id="suEmail" type="email" required autocomplete="email" placeholder="ton@email.com">
+        <label for="suPassword">Mot de passe (6 caractères minimum)</label>
+        <input id="suPassword" type="password" required minlength="6" autocomplete="new-password" placeholder="••••••••">
+        <div class="msg err" id="suError"></div>
+        <div class="msg ok" id="suMsg"></div>
+        <button class="btn btn-pink" type="submit" style="width:100%">Créer mon compte</button>
+      </form>
+    </div>
+    <p class="sub">Ton compte te donne accès au paiement de ta formule (GeniusPay / SasPay) et au suivi de ta commande.</p>
+  </section>
+
+  <!-- ====== ESPACE CLIENT ====== -->
+  <section id="appView" class="hidden">
+    <h1 id="welcomeName">Mon espace</h1>
+    <p class="sub"><span id="userEmail"></span> <span class="badge admin hidden" id="adminBadge">ADMIN</span></p>
+
+    <div class="card">
+      <h2 style="margin-top:0">🎯 Ma formule</h2>
+      <div class="rowline"><strong id="packTitle">Aucune formule pour l'instant</strong> <span id="packStatus"></span></div>
+      <p class="sub" id="packDesc">Choisis ta formule ci-dessous, paie-la en toute sécurité, puis complète le formulaire : on s'occupe du reste.</p>
+      <ul id="packList"></ul>
+      <h3>Avancement de mon dossier</h3>
+      <ol class="steps" id="roadmap"></ol>
+      <div class="note hidden" id="adminNoteBox">💬 <strong>Message de ton accompagnateur :</strong> <span id="adminNoteText"></span></div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">💳 Payer / changer de formule</h2>
+      <div class="grid2">
+        <div>
+          <label for="newPack">Formule</label>
+          <select id="newPack">
+            <option value="essentiel">Essentiel — 25 000 FCFA (création simple)</option>
+            <option value="lancement" selected>Lancement — 49 000 FCFA ⭐ (accompagnement niche)</option>
+            <option value="accompagnement">Accompagnement complet — 99 000 FCFA</option>
+            <option value="beta">Lancement bêta BETA30 — 34 300 FCFA</option>
+          </select>
+        </div>
+        <div>
+          <label for="newRail">Moyen de paiement</label>
+          <select id="newRail">
+            <option value="geniuspay">Mobile Money via GeniusPay (Wave, Orange, MTN, Moov)</option>
+            <option value="saspay">Mobile Money via SasPay (secours)</option>
+          </select>
+        </div>
+      </div>
+      <p>
+        <button class="btn" id="btnCheckout" type="button">Payer en toute sécurité</button>
+        <button class="btn btn-dark hidden" id="btnVerify" type="button">J'ai payé — vérifier</button>
+      </p>
+      <p class="sub">Le paiement se fait sur la page sécurisée GeniusPay ou SasPay. Ton espace se met à jour automatiquement dès la confirmation.</p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">📝 Mon formulaire de création</h2>
+      <p class="sub" id="formStatus">Après le paiement, envoie-moi l'email neuf dédié à ton compte, ton mot de passe temporaire (ou créons le compte ensemble en direct) et le nom de ta chaîne.</p>
+      <a class="btn btn-pink" id="btnForm" href="/formulaire.html">Compléter mon formulaire</a>
+      <a class="btn btn-dark" id="btnSupport" href="#" target="_blank" rel="noopener">💬 Écris-moi sur WhatsApp</a>
+    </div>
+
+    <h2>Mes commandes</h2>
+    <div class="card" id="myOrders"><p class="sub">Chargement…</p></div>
+    <h2>Mes formulaires envoyés</h2>
+    <div class="card" id="myIntakes"><p class="sub">Chargement…</p></div>
+  </section>
+
+  <!-- ====== ESPACE ADMIN ====== -->
+  <section id="adminView" class="hidden">
+    <h1>🛠️ Administration</h1>
+    <p class="sub">Commandes, formulaires, paiements et leads TikTok Kit 2027. Mets à jour le statut et l'avancement : le client voit tout dans son espace.</p>
+    <div class="grid4">
+      <div class="card"><div class="stat-num" id="statOrders">–</div><div class="stat-lab">Commandes</div></div>
+      <div class="card"><div class="stat-num" id="statRevenue">–</div><div class="stat-lab">Revenus confirmés (FCFA)</div></div>
+      <div class="card"><div class="stat-num" id="statIntakes">–</div><div class="stat-lab">Formulaires reçus</div></div>
+      <div class="card"><div class="stat-num" id="statLeads">–</div><div class="stat-lab">Leads WhatsApp</div></div>
+    </div>
+    <h2>Commandes</h2>
+    <div class="card" id="adminOrders"><p class="sub">Chargement…</p></div>
+    <h2>Formulaires clients reçus</h2>
+    <div class="card" id="adminIntakes"><p class="sub">Chargement…</p></div>
+    <h2>Journal des paiements</h2>
+    <div class="card" id="adminPayments"><p class="sub">Chargement…</p></div>
+    <h2>Leads (clics WhatsApp)</h2>
+    <div class="card" id="adminLeads"><p class="sub">Chargement…</p></div>
+  </section>
+</div>
+<script src="/js/compte.js"></script>
+</body>
+</html>

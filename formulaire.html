@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<!--
+  FORMULAIRE POST-PAIEMENT (intake) — 1 formulaire, 3 packs.
+  Le pack se choisit automatiquement via l'URL :  ?pack=essentiel | lancement | accompagnement
+  Exemples de redirection à configurer après paiement :
+    GeniusPay LinkPay -> champ success_url
+    GeniusPay/SasPay -> URL de succès après paiement vers /formulaire.html?pack=...&ref=...
+    SasPay -> URL de retour après paiement (sinon le bot WhatsApp envoie ce lien)
+  À PERSONNALISER : remplace 2250170670704 par ton numéro WhatsApp (format international, sans +).
+  Aucune donnée n'est stockée sur un serveur : le formulaire compose un message WhatsApp
+  que le client t'envoie lui-même. Zéro backend requis.
+-->
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Création de ton compte TikTok éligible — Formulaire</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; background:#0a0a0f; color:#f2f2f5; line-height:1.55; }
+  .wrap { max-width:720px; margin:0 auto; padding:28px 18px 60px; }
+  .logo { font-weight:800; font-size:19px; margin-bottom:22px; }
+  .logo span { color:#FE2C55; }
+  h1 { font-size:28px; font-weight:900; letter-spacing:-.5px; line-height:1.2; margin-bottom:8px; }
+  .lead { color:#a7a7bb; font-size:15px; margin-bottom:20px; }
+  .pack-badge { display:flex; justify-content:space-between; align-items:center; background:#13131d; border:1px solid #2b2b3d; border-radius:14px; padding:14px 18px; margin-bottom:22px; }
+  .pack-badge .name { font-weight:800; font-size:16px; }
+  .pack-badge .price { font-weight:900; font-size:18px; background:linear-gradient(92deg,#25F4EE,#FE2C55); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .warn { background:#241a12; border:1px solid #4a3419; color:#f5cf9a; border-radius:12px; padding:13px 16px; font-size:13.5px; margin-bottom:22px; }
+  .warn.ok { background:#0e2419; border-color:#1d4a32; color:#a7e8c5; }
+  fieldset { border:1px solid #232333; background:#13131d; border-radius:16px; padding:20px; margin-bottom:16px; }
+  legend { font-weight:800; font-size:15px; padding:0 8px; }
+  label { display:block; font-size:13.5px; color:#c9c9d6; margin:14px 0 6px; font-weight:600; }
+  label:first-of-type { margin-top:4px; }
+  .hint { font-size:12.5px; color:#7c7c92; margin-top:4px; }
+  input[type=text], input[type=email], input[type=tel], input[type=password], select, textarea {
+    width:100%; background:#0d0d15; border:1px solid #2b2b3d; color:#f2f2f5; border-radius:10px;
+    padding:12px 14px; font-size:15px; font-family:inherit; }
+  input:focus, select:focus, textarea:focus { outline:none; border-color:#FE2C55; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  @media (max-width:560px){ .grid2{grid-template-columns:1fr;} }
+  .radio-row, .check-row { display:flex; gap:10px; flex-wrap:wrap; margin-top:6px; }
+  .chip input { display:none; }
+  .chip span { display:inline-block; padding:9px 16px; border-radius:999px; border:1px solid #3a3a4f; font-size:14px; cursor:pointer; color:#d8d8e4; }
+  .chip input:checked + span { background:#FE2C55; border-color:#FE2C55; color:#fff; font-weight:700; }
+  .checkline { display:flex; gap:10px; align-items:flex-start; margin-top:14px; font-size:14px; color:#d8d8e4; }
+  .checkline input { margin-top:3px; width:17px; height:17px; accent-color:#FE2C55; flex-shrink:0; }
+  .checkline label { margin:0; font-weight:400; }
+  .err { color:#ff8f8f; font-size:13px; margin-top:8px; display:none; }
+  .hidden { display:none !important; }
+  .btn-send { width:100%; background:#25D366; color:#052e16; font-weight:900; font-size:17px; padding:17px; border:none; border-radius:999px; cursor:pointer; margin-top:8px; }
+  .btn-copy { width:100%; background:transparent; color:#f2f2f5; font-weight:700; font-size:15px; padding:13px; border:1px solid #3a3a4f; border-radius:999px; cursor:pointer; margin-top:10px; }
+  .done { text-align:center; color:#a7e8c5; font-size:14px; margin-top:12px; display:none; }
+  footer { text-align:center; color:#6d6d84; font-size:12.5px; margin-top:26px; }
+</style>
+<script src="/js/config.js"></script><script src="/js/supabase.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="logo">Creator<span>Launch</span></div>
+  <h1>Ton paiement est confirmé 🎉<br>Dernière étape : les infos pour créer ton compte</h1>
+  <p class="lead">Remplis ce formulaire en 2 minutes. Nous nous occupons de tout le reste : création du compte dans le pays choisi, configuration, sécurisation. Livraison sous 24-48 h ouvrées.</p>
+
+  <div class="pack-badge">
+    <div>
+      <div style="font-size:12px;color:#7c7c92;">TON PACK</div>
+      <div class="name" id="packName">🥈 Lancement</div>
+    </div>
+    <div class="price" id="packPrice">49 000 FCFA</div>
+  </div>
+
+  <form id="intake" novalidate>
+    <!-- ===== PACK SELECTOR (modifiable si le lien ne contient pas ?pack=) ===== -->
+    <fieldset>
+      <legend>1. Ton pack</legend>
+      <label for="pack">Pack payé *</label>
+      <select id="pack" required>
+        <option value="essentiel">🥉 Essentiel — 25 000 FCFA (compte seul)</option>
+        <option value="lancement" selected>🥈 Lancement — 49 000 FCFA (compte + niche + plan 30 jours)</option>
+        <option value="accompagnement">🥇 Accompagnement — 99 000 FCFA (suivi jusqu'à la candidature)</option>
+      </select>
+      <label for="ref">N° de référence reçu après ton paiement (optionnel)</label>
+      <input type="text" id="ref" placeholder="Ex. ta référence TikTok Kit 2027 (TKK-2027-...)">
+    </fieldset>
+
+    <!-- ===== IDENTITÉ & CONTACT ===== -->
+    <fieldset>
+      <legend>2. Qui es-tu ?</legend>
+      <div class="grid2">
+        <div>
+          <label for="nom">Nom complet *</label>
+          <input type="text" id="nom" placeholder="Ton prénom et nom" required>
+        </div>
+        <div>
+          <label for="whatsapp">Ton WhatsApp *</label>
+          <input type="tel" id="whatsapp" placeholder="Ex. +225 07 XX XX XX XX" required>
+        </div>
+      </div>
+      <div class="grid2">
+        <div>
+          <label for="residence">Pays où tu habites *</label>
+          <select id="residence" required>
+            <option value="">Choisir…</option>
+            <option>Côte d'Ivoire</option><option>Bénin</option><option>Cameroun</option><option>Congo</option><option>Autre pays</option>
+          </select>
+        </div>
+        <div>
+          <label for="paystiktok">Pays de ton compte TikTok *</label>
+          <select id="paystiktok" required>
+            <option value="">Choisir…</option>
+            <option>France 🇫🇷</option><option>États-Unis 🇺🇸</option><option>Royaume-Uni 🇬🇧</option><option>Allemagne 🇩🇪</option>
+          </select>
+        </div>
+      </div>
+      <div class="checkline">
+        <input type="checkbox" id="age18" required>
+        <label for="age18">Je confirme avoir <b>18 ans ou plus</b> (exigence TikTok pour la monétisation) *</label>
+      </div>
+    </fieldset>
+
+    <!-- ===== EMAIL DÉDIÉ ===== -->
+    <fieldset>
+      <legend>3. L'email de ton nouveau compte</legend>
+      <label for="email">Email neuf dédié (jamais utilisé sur TikTok) *</label>
+      <input type="email" id="email" placeholder="ton-nouveau-email@gmail.com" required>
+      <div class="checkline">
+        <input type="checkbox" id="emailneuf" required>
+        <label for="emailneuf">Je confirme que cet email n'a jamais été utilisé pour un compte TikTok (et que ce n'est pas mon email personnel principal) *</label>
+      </div>
+      <label>Comment veux-tu qu'on crée le compte ? *</label>
+      <div class="radio-row">
+        <label class="chip"><input type="radio" name="mode" value="acces" checked><span>Je fournis les accès à l'email dédié</span></label>
+        <label class="chip"><input type="radio" name="mode" value="direct"><span>En direct avec toi (appel / écran partagé)</span></label>
+      </div>
+      <div id="blocMdp">
+        <label for="mdp">Mot de passe temporaire de CET email dédié uniquement *</label>
+        <input type="password" id="mdp" placeholder="Uniquement pour l'email neuf ci-dessus">
+        <p class="hint">Ne mets JAMAIS le mot de passe de ton email personnel. Après la livraison, tu changeras ce mot de passe : le compte devient 100 % à toi.</p>
+      </div>
+    </fieldset>
+
+    <!-- ===== CHAÎNE ===== -->
+    <fieldset>
+      <legend>4. Ton nom de chaîne TikTok</legend>
+      <label for="username1">Nom d'utilisateur souhaité (1er choix) *</label>
+      <input type="text" id="username1" placeholder="Ex. ma_niche_conseils" required>
+      <div class="grid2">
+        <div>
+          <label for="username2">2ᵉ choix (si le 1er est pris)</label>
+          <input type="text" id="username2" placeholder="Alternative 1">
+        </div>
+        <div>
+          <label for="username3">3ᵉ choix</label>
+          <input type="text" id="username3" placeholder="Alternative 2">
+        </div>
+      </div>
+      <label for="bio">Bio souhaitée (optionnel)</label>
+      <textarea id="bio" rows="2" placeholder="Ex. Conseils cuisine africaine 🇨🇮 | Nouvelles recettes chaque jour"></textarea>
+      <p class="hint">Photo de profil : envoie-la sur WhatsApp juste après ce formulaire (ou dis-nous si tu veux qu'on la crée).</p>
+      <div class="checkline">
+        <input type="checkbox" id="photoplus">
+        <label for="photoplus">Je vais envoyer ma photo de profil sur WhatsApp après ce formulaire</label>
+      </div>
+    </fieldset>
+
+    <!-- ===== LANCEMENT + ACCOMPAGNEMENT : NICHE ===== -->
+    <fieldset class="pack-lancement pack-accompagnement">
+      <legend>5. Ta niche (Lancement &amp; Accompagnement)</legend>
+      <label>As-tu déjà ta niche ? *</label>
+      <div class="radio-row">
+        <label class="chip"><input type="radio" name="nichedecidee" value="Oui"><span>Oui, je sais déjà</span></label>
+        <label class="chip"><input type="radio" name="nichedecidee" value="Non, aide-moi à choisir"><span>Non, aide-moi à choisir</span></label>
+      </div>
+      <label for="niche">Ta niche ou tes 3 centres d'intérêt *</label>
+      <textarea id="niche" rows="2" placeholder="Ex. cuisine africaine, humour, motivation, beauté, business… (ou « à choisir ensemble »)" required></textarea>
+      <div class="grid2">
+        <div>
+          <label for="experience">As-tu déjà filmé des vidéos ? *</label>
+          <select id="experience" required>
+            <option value="">Choisir…</option>
+            <option>Jamais</option><option>Quelques-unes</option><option>Régulièrement</option>
+          </select>
+        </div>
+        <div>
+          <label for="visage">On verra ton visage ?</label>
+          <select id="visage">
+            <option value="">Choisir…</option>
+            <option>Oui, en face caméra</option><option>Non, voix off / mains / produits</option><option>À décider ensemble</option>
+          </select>
+        </div>
+      </div>
+      <label for="inspiration">Lien d'un compte ou d'une vidéo qui t'inspire (optionnel)</label>
+      <input type="text" id="inspiration" placeholder="Lien TikTok / nom du compte…">
+    </fieldset>
+
+    <!-- ===== ACCOMPAGNEMENT UNIQUEMENT ===== -->
+    <fieldset class="pack-accompagnement">
+      <legend>6. Ton objectif (Accompagnement)</legend>
+      <label>Ton objectif principal *</label>
+      <div class="radio-row">
+        <label class="chip"><input type="radio" name="objectif" value="Vidéos Creator Rewards"><span>Vidéos (Creator Rewards)</span></label>
+        <label class="chip"><input type="radio" name="objectif" value="TikTok LIVE (Payoneer)"><span>LIVE cadeaux (Payoneer)</span></label>
+        <label class="chip"><input type="radio" name="objectif" value="Les deux"><span>Les deux</span></label>
+      </div>
+      <label for="payoneer">Ton compte Payoneer *</label>
+      <select id="payoneer" required>
+        <option value="">Choisir…</option>
+        <option>Déjà créé et vérifié</option>
+        <option>Pas encore créé (je veux de l'aide)</option>
+        <option>Je ne sais pas ce que c'est</option>
+      </select>
+      <div class="grid2">
+        <div>
+          <label for="dispo">Tes disponibilités pour les appels de suivi *</label>
+          <select id="dispo" required>
+            <option value="">Choisir…</option>
+            <option>Matin</option><option>Après-midi</option><option>Soir</option><option>Flexible</option>
+          </select>
+        </div>
+        <div>
+          <label for="frequence">Rythme de publication réaliste *</label>
+          <select id="frequence" required>
+            <option value="">Choisir…</option>
+            <option>3 à 5 vidéos / semaine</option><option>1 vidéo par jour</option><option>2 vidéos par jour</option>
+          </select>
+        </div>
+      </div>
+      <div class="checkline">
+        <input type="checkbox" id="fiscal">
+        <label for="fiscal">Je comprends que TikTok demandera un compte de paiement à mon nom + mes informations fiscales dans l'app pour me payer, et je pourrai les fournir</label>
+      </div>
+    </fieldset>
+
+    <div class="warn ok pack-lancement pack-accompagnement">
+      💡 <b>Et le reste, c'est nous :</b> création du compte dans ton pays choisi, configuration complète, sécurisation, preuves d'enregistrement. Tu recevras tes identifiants sous 24-48 h ouvrées, avec le guide pour changer tes mots de passe.
+    </div>
+
+    <p class="err" id="errBox">⚠️ Vérifie les champs marqués * : il manque des infos pour créer ton compte.</p>
+    <button type="submit" class="btn-send">✅ Envoyer mes infos sur WhatsApp</button>
+    <button type="button" class="btn-copy" id="btnCopy">📋 Copier le résumé (si WhatsApp ne s'ouvre pas)</button>
+    <p class="done" id="doneMsg">Résumé copié ! Colle-le dans ta conversation WhatsApp avec TikTok Kit 2027.</p>
+  </form>
+
+  <footer>TikTok Kit 2027 — Service indépendant, non affilié à TikTok. Tes informations ne servent qu'à créer ton compte.</footer>
+</div>
+
+<script>
+  var PACKS = {
+    essentiel:       { name:'🥉 Essentiel',       price:'25 000 FCFA', code:'ESSENTIEL' },
+    lancement:       { name:'🥈 Lancement',       price:'49 000 FCFA', code:'LANCEMENT' },
+    accompagnement:  { name:'🥇 Accompagnement',  price:'99 000 FCFA', code:'ACCOMPAGNEMENT' }
+  };
+  var packSelect = document.getElementById('pack');
+
+  function currentPack(){
+    var v = packSelect.value;
+    return PACKS[v] ? v : 'lancement';
+  }
+  function applyPack(){
+    var key = currentPack(), p = PACKS[key];
+    document.getElementById('packName').textContent = p.name;
+    document.getElementById('packPrice').textContent = p.price;
+    document.querySelectorAll('.pack-lancement').forEach(function(el){
+      el.classList.toggle('hidden', !(key==='lancement' || key==='accompagnement'));
+    });
+    document.querySelectorAll('.pack-accompagnement').forEach(function(el){
+      el.classList.toggle('hidden', key!=='accompagnement');
+    });
+  }
+  // Pack pré-sélectionné via l'URL (?pack=...) : c'est le lien de redirection post-paiement
+  var urlPack = new URLSearchParams(location.search).get('pack');
+  if (urlPack && PACKS[urlPack]) packSelect.value = urlPack;
+  packSelect.addEventListener('change', applyPack);
+  applyPack();
+
+  // Afficher/masquer le champ mot de passe selon le mode choisi
+  var modeRadios = document.querySelectorAll('input[name="mode"]');
+  function applyMode(){
+    var m = document.querySelector('input[name="mode"]:checked');
+    document.getElementById('blocMdp').classList.toggle('hidden', !m || m.value !== 'acces');
+  }
+  modeRadios.forEach(function(r){ r.addEventListener('change', applyMode); });
+  applyMode();
+
+  function val(id){ var el = document.getElementById(id); return el ? el.value.trim() : ''; }
+  function radioVal(name){
+    var r = document.querySelector('input[name="'+name+'"]:checked');
+    return r ? r.value : '';
+  }
+  function buildMessage(){
+    var key = currentPack(), p = PACKS[key];
+    var mode = radioVal('mode');
+    var lignes = [
+      '*NOUVELLE COMMANDE — ' + p.code + '*',
+      'Pack : ' + p.name + ' (' + p.price + ')'
+    ];
+    if (val('ref')) lignes.push('Référence paiement : ' + val('ref'));
+    lignes.push(
+      '',
+      'Nom : ' + val('nom'),
+      'WhatsApp : ' + val('whatsapp'),
+      'Résidence : ' + val('residence') + ' → Compte TikTok : ' + val('paystiktok'),
+      '18 ans ou + : Oui',
+      '',
+      '*Email neuf dédié :* ' + val('email')
+    );
+    if (mode === 'acces') {
+      lignes.push('Mot de passe temporaire (à changer après livraison) : ' + val('mdp'));
+    } else {
+      lignes.push('Création du compte : en direct avec le client (appel) — aucun mot de passe partagé');
+    }
+    lignes.push(
+      '',
+      '*Nom de chaîne souhaité :* @' + val('username1').replace(/^@/,''),
+      'Alternatives : ' + (val('username2') || '—') + ' / ' + (val('username3') || '—')
+    );
+    if (val('bio')) lignes.push('Bio souhaitée : ' + val('bio'));
+    lignes.push('Photo de profil : ' + (document.getElementById('photoplus').checked ? 'envoyée juste après sur WhatsApp' : 'à créer / à décider'));
+
+    if (key === 'lancement' || key === 'accompagnement') {
+      lignes.push(
+        '',
+        '*Niche :* ' + val('niche') + ' (décidée ensemble : ' + radioVal('nichedecidee') + ')',
+        'Expérience vidéo : ' + val('experience'),
+        'Visage visible : ' + (val('visage') || 'à décider')
+      );
+      if (val('inspiration')) lignes.push('Inspiration : ' + val('inspiration'));
+    }
+    if (key === 'accompagnement') {
+      lignes.push(
+        '',
+        '*Objectif :* ' + radioVal('objectif'),
+        'Payoneer : ' + val('payoneer'),
+        'Disponibilités suivi : ' + val('dispo'),
+        'Rythme de publication : ' + val('frequence'),
+        'Infos fiscales prêtes pour l\'app : ' + (document.getElementById('fiscal').checked ? 'Oui' : 'À vérifier ensemble')
+      );
+    }
+    return lignes.join('\n');
+  }
+
+  function validate(){
+    var key = currentPack();
+    var ok = true;
+    var requis = ['nom','whatsapp','residence','paystiktok','email','username1'];
+    if (key !== 'essentiel') requis.push('niche','experience');
+    if (key === 'accompagnement') requis.push('payoneer','dispo','frequence');
+    requis.forEach(function(id){
+      var el = document.getElementById(id);
+      if (!el.value.trim()) { ok = false; el.style.borderColor = '#FE2C55'; }
+      else { el.style.borderColor = ''; }
+    });
+    var email = val('email');
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { ok = false; document.getElementById('email').style.borderColor = '#FE2C55'; }
+    if (!document.getElementById('age18').checked) ok = false;
+    if (!document.getElementById('emailneuf').checked) ok = false;
+    if (radioVal('mode') === 'acces' && !val('mdp')) { ok = false; document.getElementById('mdp').style.borderColor = '#FE2C55'; }
+    if (key !== 'essentiel' && !radioVal('nichedecidee')) ok = false;
+    if (key === 'accompagnement' && !radioVal('objectif')) ok = false;
+    document.getElementById('errBox').style.display = ok ? 'none' : 'block';
+    return ok;
+  }
+
+  document.getElementById('intake').addEventListener('submit', function(e){
+    e.preventDefault();
+    if (!validate()) return;
+    var msg = buildMessage();
+    window.open('https://wa.me/' + (((window.TKK2027_CONFIG || {}).whatsappNumber) || '2250170670704') + '?text=' + encodeURIComponent(msg), '_blank');
+  });
+
+  document.getElementById('btnCopy').addEventListener('click', function(){
+    if (!validate()) return;
+    var msg = buildMessage();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(msg).then(function(){
+        document.getElementById('doneMsg').style.display = 'block';
+      });
+    }
+  });
+</script>
+<script src="/js/auth.js"></script>
+<script src="/js/intake.js"></script>
+</body>
+</html>
