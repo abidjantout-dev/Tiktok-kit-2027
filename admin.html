@@ -738,6 +738,19 @@
       state.drafts[id] = { ...state.drafts[id], [field]: e.target.value };
     }
 
+    // Prévient le client par e-mail. Le serveur choisit le message ; un échec ne bloque pas l'enregistrement.
+    async function emailClient(id, changed) {
+      try {
+        const session = await TKKAuth.getSession();
+        const r = await fetch("/api/email", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Authorization: `Bearer ${session.access_token}` },
+          body: JSON.stringify({ type: "dossier_avance", order_id: id, changed })
+        });
+        return r.ok && (await r.json()).sent === true;
+      } catch { return false; }
+    }
+
     async function saveOrder(btn) {
       const row = btn.closest("[data-order]");
       const id = row.dataset.order;
@@ -753,7 +766,10 @@
         }, "return=representation");
         if (!saved?.length) throw new Error("commande introuvable ou droits insuffisants");
         delete state.drafts[id];
-        notify("Commande mise à jour. Le client voit le nouvel avancement dans son espace.");
+        const before = (state.data.orders || []).find(o => o.id === id) || {};
+        const changed = ["status", "progress_stage"].filter(f => (before[f] || "") !== value(f));
+        const mailed = changed.length > 0 && await emailClient(id, changed);
+        notify("Commande mise à jour. Le client voit le nouvel avancement dans son espace." + (mailed ? " Un e-mail lui a été envoyé." : ""));
         await loadData();
       } catch (err) {
         notify(`Mise à jour impossible : ${err.message}`, true);

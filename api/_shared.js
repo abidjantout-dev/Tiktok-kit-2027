@@ -156,6 +156,11 @@ async function handleWebhook(req, res, rail, secretEnv) {
       status: outcome, amount_xof: Number.isFinite(amount) ? Math.round(amount) : null, raw_webhook: body
     }, 'return=minimal');
     if (!log || !log.ok) console.error('Journal de paiement non écrit', reference);
+    // Chargé ici : _emails.js utilise aussi ce fichier. Un e-mail en échec ne change rien au paiement.
+    if (outcome === 'payé') {
+      const { TEMPLATES, sendOnce } = require('./_emails');
+      await sendOnce('paiement_recu', reference, order.email, TEMPLATES.paiement_recu(order));
+    }
   }
   return res.status(200).json({ ok: true, updated: changed });
 }

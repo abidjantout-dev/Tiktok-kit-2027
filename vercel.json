@@ -37,5 +37,11 @@
         }
       ]
     }
+  ],
+  "crons": [
+    {
+      "path": "/api/relance",
+      "schedule": "0 10 * * *"
+    }
   ]
 }

@@ -382,6 +382,8 @@ onForm('fSignup',async()=>{
   catch(x){throw /already|registered|exists/i.test(x.message)?nice('Un compte existe déjà avec cet e-mail. Connecte-toi.'):/password/i.test(x.message)?nice('Ce mot de passe est trop simple. Choisis-en un autre.'):x}
   $('suPass').value='';
   if(r.needsConfirmation){showAuth('login');$('fLogin').querySelector('.err').textContent='Compte créé. Confirme ton e-mail depuis ta boîte de réception, puis connecte-toi.';return}
+  // E-mail de bienvenue : sans effet sur l'inscription s'il ne part pas.
+  fetch('/api/email',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',Authorization:'Bearer '+r.session.access_token},body:'{"type":"compte_cree"}'}).catch(()=>{});
   await enter(r.session);
 });
 onForm('fForgot',async()=>{
