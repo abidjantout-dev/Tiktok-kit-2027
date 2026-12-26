@@ -120,8 +120,8 @@ main{padding:26px clamp(16px,3vw,40px) 60px;max-width:1240px;width:100%;margin:0
 :checked+label .dot{border:7px solid var(--press)}
 .flag{position:absolute;top:-13px;left:18px;padding:3px 12px;border-radius:99px;background:var(--press);color:#fff;font-size:13px;font-weight:700}
 .hook{margin-top:8px;color:var(--muted);font-size:15px;line-height:1.4}
-.cost{margin-top:14px}
-.cost .big{font-size:26px;white-space:nowrap}
+.cost{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px}
+.cost .big{flex:none;font-size:26px;white-space:nowrap}
 .incl{list-style:none;margin:16px 0 0;padding:14px 0 0;border-top:1px solid var(--line);font-size:15px;line-height:1.4}
 .incl li{position:relative;padding:5px 0 5px 26px}
 .incl li::before{content:"";position:absolute;left:3px;top:10px;width:12px;height:6px;border:solid var(--press);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
@@ -132,7 +132,7 @@ main{padding:26px clamp(16px,3vw,40px) 60px;max-width:1240px;width:100%;margin:0
 .logo{display:inline-flex;align-items:center;justify-content:center;height:34px;min-width:52px;padding:4px 10px;border-radius:9px;border:1px solid #dfe2ea;background:#fff;font-size:13px;font-weight:600;white-space:nowrap}
 .logo img{display:block;height:24px;width:auto;max-width:76px;object-fit:contain}
 .know{margin-top:18px;padding:12px 16px;border-radius:13px;background:#eef0f5;font-size:14px}
-.cta{width:100%;min-height:54px;margin-top:18px;font-size:17px}
+.cta{width:100%;min-height:56px;margin-top:18px;padding-inline:8px;font-size:clamp(15px,4.2vw,17px)}
 .faq{margin-top:22px;padding-block:8px}.faq details{margin:0;padding:0;border:0}
 .faq summary{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:48px;list-style:none;font-size:16px}
 .faq summary::-webkit-details-marker{display:none}
@@ -142,7 +142,21 @@ main{padding:26px clamp(16px,3vw,40px) 60px;max-width:1240px;width:100%;margin:0
 .faq th,.faq td{padding:10px 8px 10px 0;border-top:1px solid var(--line);text-align:left;vertical-align:top;overflow-wrap:break-word;hyphens:auto}
 .faq thead :is(td,th){border:0}.faq tbody th{color:var(--muted);font-weight:600}
 .paybar{display:none}
+/* Boutons de paiement : reflet et léger battement, coupés si la personne a réduit les animations. */
+.cta,#barBtn{position:relative;overflow:hidden;font-weight:750;transition:transform .15s}
+.cta:active,#barBtn:active{transform:scale(.96)}
+@media(prefers-reduced-motion:no-preference){
+ :is(.cta,#barBtn):not(:disabled){animation:beat 1.8s ease-in-out infinite}
+ :is(.cta,#barBtn):not(:disabled)::after{content:"";position:absolute;inset:0 auto 0 0;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.34),transparent);transform:translateX(-120%);pointer-events:none;animation:shine 3.6s ease-in-out infinite}
+ :is(.cta,#barBtn):active{animation:none}
+ :checked~div .emo{animation:pop .45s ease-out}
+}
+@keyframes beat{50%{transform:scale(1.02)}}
+@keyframes shine{0%,45%{transform:translateX(-120%)}85%,100%{transform:translateX(330%)}}
+@keyframes pop{40%{transform:scale(1.4) rotate(-12deg)}70%{transform:scale(.95) rotate(8deg)}}
+.emo{flex:none;font-size:27px;line-height:1}
 @container(min-width:640px){.plans{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.plan{padding:24px 16px 20px}.hook{min-height:2.8em}.plan>label{gap:8px;font-size:clamp(15.5px,2.2cqw,18px)}.cta{width:auto;min-width:min(100%,420px)}}
+@container(min-width:640px) and (max-width:1079px){.cost{gap:3px}.cost .big{font-size:22px}.cost .emo{font-size:19px}}
 @container(min-width:1080px){.hook{min-height:0}}
 .lines{margin-top:8px}
 .line{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;align-items:center;padding:15px 0;border-top:1px solid var(--line)}
@@ -295,6 +309,7 @@ const OFFERS={
   lancement:['Le meilleur équilibre pour lancer ton activité.',['Tout ce qui est inclus dans Essentiel','Accompagnement au lancement et optimisation du profil','Checklist de publication et premiers réglages clés','Sans contrepartie : aucun témoignage demandé']],
   accompagnement:["Zéro friction jusqu'au dépôt de ta candidature.",['Tout ce qui est inclus dans Lancement','Suivi continu étape par étape','Vérification et structuration du dossier',"Accompagnement jusqu'au dépôt de candidature",'Support prioritaire']]
 };
+const EMOJI={essentiel:'🌱',lancement:'🚀',accompagnement:'👑'};
 // Un seul prestataire, GeniusPay. Les logos se règlent dans js/config.js (paymentLogos) ;
 // tant qu'une image manque, le nom s'affiche à sa place.
 const LOGOS={mobile_money:['Wave','Orange Money','MTN','Moov'].map(name=>({name})),card:['Visa','Mastercard'].map(name=>({name})),...cfg.paymentLogos};
@@ -518,9 +533,9 @@ const RENDER={
     const o=order(),has=o&&PAID.includes(o.status),p=o&&PACKS[o.pack],sel=S.pick||wanted()||(o&&!has&&OFFERS[o.pack]?o.pack:'lancement');
     const plan=([k,[hook,items]])=>{
       const hot=k==='lancement',on=k===sel;
-      return `<div class="plan${hot?' hot':''}">${hot?'<span class="flag">Recommandé</span>':''}
+      return `<div class="plan${hot?' hot':''}">${hot?'<span class="flag">⭐ Recommandé</span>':''}
         <input type="radio" name="pack" id="pk-${k}" value="${k}"${on?' checked':''} aria-describedby="pd-${k}"><label for="pk-${k}"><span class="dot"></span>${esc(PACKS[k].name)}</label>
-        <div id="pd-${k}"><p class="hook">${esc(hook)}</p><p class="cost"><span class="big">${money(PACKS[k].price)}</span></p></div>
+        <div id="pd-${k}"><p class="hook">${esc(hook)}</p><p class="cost"><span class="big">${money(PACKS[k].price)}</span><span class="emo" aria-hidden="true">${EMOJI[k]}</span></p></div>
         <ul class="incl">${items.map(i=>i.no?`<li class="no">${esc(i.no)}</li>`:`<li>${esc(i)}</li>`).join('')}</ul></div>`;
     };
     return `<h1>${has?'Ma formule':'Choisis ta formule'}</h1>
@@ -605,7 +620,7 @@ let ctaSeen;
 function syncOffer(){
   S.pick=picked('pack');
   const {name,price}=PACKS[S.pick],text=`Payer ${money(price)} — ${name}`;
-  $('cta').textContent=text;$('barName').textContent=name;$('barPrice').textContent=money(price);$('barBtn').setAttribute('aria-label',text);
+  $('cta').textContent='💳 '+text;$('cta').setAttribute('aria-label',text);$('barName').textContent=`${EMOJI[S.pick]} ${name}`;$('barPrice').textContent=money(price);$('barBtn').setAttribute('aria-label',text);
 }
 function startOffer(){
   $('offer').addEventListener('change',syncOffer);
@@ -650,7 +665,7 @@ async function api(path,opt={}){
   try{const r=await fetch('/api/checkout'+path,{...opt,headers:{'Content-Type':'application/json',apikey:cfg.supabaseAnonKey||'',Authorization:'Bearer '+s.access_token}});return await r.json()}catch{return null}
 }
 async function buy(pack,btn){
-  if(btn){document.querySelectorAll('[data-do=buy]').forEach(b=>b.disabled=true);btn.disabled=true;btn.textContent=btn.id==='barBtn'?'Ouverture…':'Ouverture du paiement…'}
+  if(btn){document.querySelectorAll('[data-do=buy]').forEach(b=>b.disabled=true);btn.disabled=true;btn.removeAttribute('aria-label');btn.textContent=btn.id==='barBtn'?'Ouverture…':'Ouverture du paiement…'}
   S.pick=pack;
   const r=await api('',{method:'POST',body:JSON.stringify({pack,rail:'geniuspay',utm:window.TKK?window.TKK.utm():{}})});
   if(https(r?.checkout_url)){location.href=r.checkout_url;return}

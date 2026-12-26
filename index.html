@@ -3,141 +3,163 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TikTok Kit 2027 : ton compte TikTok créé et sécurisé sous 48 h</title>
-<meta name="description" content="Ton compte TikTok créé sur ton propre e-mail, sécurisé et livré sous 48 h, avec les preuves de création. À partir de 25 000 FCFA.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0f">
+<title>TikTok Kit 2027 : ton compte TikTok créé dans un pays éligible à la monétisation</title>
+<meta name="description" content="Ton compte TikTok créé dans un pays éligible à la monétisation, sur ton propre e-mail, sécurisé et livré sous 48 h. À partir de 25 000 FCFA.">
 <style>
+  :root { --bg:#0a0a0f; --card:#13131d; --line:#262637; --text:#f2f2f5; --muted:#b0b0c3; --pink:#fe2c55; --press:#df1842; --cyan:#25f4ee; }
   * { margin:0; padding:0; box-sizing:border-box; }
-  body { font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; background:#0a0a0f; color:#f2f2f5; line-height:1.6; }
-  .wrap { max-width:1060px; margin:0 auto; padding:0 20px; }
-  .grad { background:linear-gradient(92deg,#25F4EE,#FE2C55); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+  body { font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; background:var(--bg); color:var(--text); font-size:16px; line-height:1.55; overflow-wrap:break-word; }
+  .wrap { max-width:1060px; margin:0 auto; padding:0 max(18px,env(safe-area-inset-right)) 0 max(18px,env(safe-area-inset-left)); }
+  .grad { background:linear-gradient(92deg,var(--cyan),var(--pink)); -webkit-background-clip:text; background-clip:text; color:transparent; }
   a { color:inherit; }
+  a, summary { -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+  :focus-visible { outline:3px solid var(--cyan); outline-offset:3px; }
+  ul { list-style:none; }
+  section { padding:0 0 48px; }
+  h2 { font-size:25px; line-height:1.25; font-weight:800; letter-spacing:-.5px; text-align:center; text-wrap:balance; margin-bottom:10px; }
+  .sub { text-align:center; color:var(--muted); max-width:660px; margin:0 auto 24px; }
+  #offres, #transparence, #faq { scroll-margin-top:76px; }
 
-  /* ---------- Header / Nav ---------- */
-  header { padding:16px 0; border-bottom:1px solid #1e1e28; position:sticky; top:0; z-index:40; background:rgba(10,10,15,.92); backdrop-filter:blur(8px); }
-  header .wrap { display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; }
-  .logo { font-weight:800; font-size:19px; letter-spacing:-.5px; }
-  .logo span { color:#FE2C55; }
-  nav { display:flex; gap:18px; align-items:center; }
-  nav a { text-decoration:none; color:#a7a7bb; font-size:14px; font-weight:600; }
+  /* ---------- Boutons : rose pour commander, vert pour WhatsApp ---------- */
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:9px; min-height:54px; padding:12px 26px; border-radius:16px; font-size:16.5px; font-weight:800; line-height:1.25; text-align:center; text-decoration:none; transition:transform .15s; }
+  .btn:active { transform:scale(.96); }
+  .btn-main { background:var(--press); color:#fff; }
+  .btn-wa { background:#25D366; color:#052e16; }
+  .btn-ghost { border:1px solid #4a4a63; }
+
+  /* ---------- En-tête ---------- */
+  header { padding:8px 0; border-bottom:1px solid #1e1e28; position:sticky; top:0; z-index:40; background:rgba(10,10,15,.96); }
+  header .wrap { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  .logo { font-weight:800; font-size:18px; letter-spacing:-.5px; white-space:nowrap; }
+  .logo span { color:var(--pink); }
+  nav { display:flex; gap:4px; align-items:center; }
+  nav a { display:inline-flex; align-items:center; min-height:44px; padding:0 10px; color:var(--muted); font-size:14px; font-weight:600; text-decoration:none; }
   nav a:hover { color:#fff; }
-  .header-actions{display:flex;gap:10px;align-items:center}
-  .header-account{background:transparent;color:#f2f2f5;border:1px solid #3a3a4f;font-weight:700;padding:8px 16px;border-radius:999px;text-decoration:none;font-size:13.5px}
-  .btn-wa { background:#25D366; color:#052e16; font-weight:800; padding:9px 18px; border-radius:999px; text-decoration:none; font-size:13.5px; display:inline-block; }
+  nav .btn-wa { padding:0 14px; border-radius:999px; color:#052e16; font-weight:800; }
+  nav .btn-wa:hover { color:#052e16; }
+  nav .big, nav .tiny { display:none; }
 
   /* ---------- Héros ---------- */
-  .hero { padding:58px 0 42px; display:grid; grid-template-columns:1.05fr .95fr; gap:44px; align-items:center; }
-  .badge { display:inline-block; background:#1a1a26; border:1px solid #2b2b3d; color:#c9c9d6; font-size:13px; padding:6px 14px; border-radius:999px; margin-bottom:20px; }
-  .hero h1 { font-size:42px; line-height:1.15; font-weight:900; letter-spacing:-1px; margin-bottom:16px; }
-  .hero p.lead { font-size:17px; color:#a7a7bb; margin-bottom:26px; }
-  .hero-btns { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:22px; }
-  .btn-wa2 { background:#25D366; color:#052e16; font-weight:800; padding:15px 28px; border-radius:999px; text-decoration:none; font-size:15.5px; display:inline-block; }
-  .btn-ghost { background:transparent; color:#f2f2f5; font-weight:700; padding:15px 28px; border-radius:999px; text-decoration:none; font-size:15.5px; border:1px solid #3a3a4f; display:inline-block; }
-  .trust-strip { display:flex; gap:10px 22px; flex-wrap:wrap; font-size:13.5px; color:#c9c9d6; }
-  .trust-strip span { display:inline-flex; align-items:center; gap:6px; }
-  .hero-img { width:100%; border-radius:20px; border:1px solid #232333; box-shadow:0 24px 60px rgba(0,0,0,.5); }
+  .hero { padding:26px 0 44px; display:grid; gap:30px; }
+  .badge { display:inline-block; background:#1a1a26; border:1px solid #2b2b3d; color:#d3d3e0; font-size:13.5px; line-height:1.4; padding:6px 14px; border-radius:16px; margin-bottom:14px; }
+  .hero h1 { font-size:clamp(27px,8.2vw,34px); line-height:1.16; font-weight:900; letter-spacing:-.8px; margin-bottom:12px; }
+  .hero .lead { color:var(--muted); margin-bottom:20px; }
+  .hero-btns { display:grid; gap:12px; margin-bottom:16px; }
+  .hero-note { display:flex; gap:10px; margin-bottom:18px; padding:12px 14px; border:1px solid #4a3419; border-radius:14px; background:#241a12; color:#f5cf9a; font-size:15.5px; line-height:1.45; }
+  .recu { background:var(--card); border:1px solid var(--line); border-radius:20px; padding:22px 20px; }
+  .recu h2 { text-align:left; font-size:20px; margin-bottom:8px; }
+  .recu li { display:flex; gap:12px; align-items:center; padding:11px 0; border-bottom:1px solid #20202f; font-size:15.5px; line-height:1.4; }
+  .recu li span { flex:none; font-size:22px; line-height:1; }
+  .recu p { margin-top:14px; color:var(--muted); font-size:14.5px; }
+  video { display:block; width:100%; max-width:960px; height:auto; margin:0 auto; border-radius:18px; background:#0f172a; }
 
-  /* ---------- Engagements ---------- */
-  section { padding:52px 0; }
-  h2 { font-size:28px; font-weight:800; letter-spacing:-.5px; text-align:center; margin-bottom:12px; }
-  .sub { text-align:center; color:#a7a7bb; max-width:660px; margin:0 auto 36px; font-size:16px; }
-  .engagements { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; }
-  .engagement { background:#13131d; border:1px solid #232333; border-radius:16px; padding:22px; }
-  .engagement .ic { font-size:24px; margin-bottom:10px; display:block; }
-  .engagement h3 { font-size:15.5px; margin-bottom:6px; }
-  .engagement p { font-size:13.5px; color:#a7a7bb; }
+  /* ---------- Étapes ---------- */
+  .steps { display:grid; gap:12px; margin-bottom:18px; }
+  .step { display:grid; grid-template-columns:48px 1fr; column-gap:14px; align-items:start; background:var(--card); border:1px solid var(--line); border-radius:18px; padding:18px; }
+  .step .ic { grid-row:span 2; display:flex; align-items:center; justify-content:center; width:48px; height:48px; border-radius:14px; background:#1e1e2c; font-size:25px; line-height:1; }
+  .step h3 { font-size:16.5px; line-height:1.3; margin-bottom:4px; }
+  .step p { font-size:15px; color:var(--muted); }
+  .warn { background:#241a12; border:1px solid #4a3419; color:#f5cf9a; border-radius:16px; padding:16px 18px; font-size:15px; margin-bottom:18px; }
+  .not-do { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:20px 18px; }
+  .not-do h3 { font-size:17px; margin-bottom:6px; }
+  .not-do li { position:relative; font-size:15px; color:#d3d3e0; padding:7px 0 7px 30px; }
+  .not-do li::before { content:"❌"; position:absolute; left:0; font-size:16px; }
 
-  /* ---------- Problème ---------- */
-  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
-  .card { background:#13131d; border:1px solid #232333; border-radius:18px; padding:26px; }
-  .card .ic { font-size:28px; margin-bottom:10px; display:block; }
-  .card h3 { font-size:16.5px; margin-bottom:6px; }
-  .card p { color:#a7a7bb; font-size:14px; }
+  /* ---------- Formules ---------- */
+  .plans { display:grid; gap:26px; margin-top:34px; }
+  .plan { position:relative; display:flex; flex-direction:column; background:var(--card); border:1px solid #34344a; border-radius:22px; padding:24px 20px 20px; }
+  .plan.hot { border:2px solid var(--pink); background:linear-gradient(170deg,#24121f,var(--card) 55%); }
+  .flag { position:absolute; top:-15px; left:18px; padding:4px 14px; border-radius:999px; background:var(--press); color:#fff; font-size:14px; font-weight:800; }
+  .plan h3 { display:flex; align-items:center; gap:12px; font-size:21px; line-height:1.2; }
+  .plan h3 span { font-size:34px; line-height:1; }
+  .plan .for { color:var(--muted); font-size:15px; margin-top:8px; }
+  .plan .price { font-size:33px; font-weight:900; letter-spacing:-1px; line-height:1.2; margin-top:12px; white-space:nowrap; }
+  .plan .once { color:var(--muted); font-size:14px; }
+  .plan ul { margin:14px 0 20px; padding-top:10px; border-top:1px solid var(--line); }
+  .plan li { display:flex; gap:11px; padding:7px 0; font-size:15.5px; line-height:1.4; }
+  .plan li span { flex:none; width:24px; text-align:center; font-size:18px; line-height:1.2; }
+  .pick { position:relative; isolation:isolate; width:100%; min-height:60px; margin-top:auto; padding:12px 16px; font-size:17px; color:#fff; background:#331724; border:2px solid var(--pink); }
+  .hot .pick { background:var(--press); }
+  .pick .shine { position:absolute; inset:0; z-index:-1; border-radius:inherit; overflow:hidden; }
+  .pick .shine::before { content:""; position:absolute; top:0; bottom:0; left:0; width:45%; background:linear-gradient(100deg,transparent,rgba(255,255,255,.34),transparent); transform:translateX(-120%); }
+  .hot .pick::after { content:""; position:absolute; inset:-1px; z-index:-2; border-radius:inherit; border:3px solid var(--pink); opacity:0; }
+  .pick i { font-style:normal; }
+  .pay-note { color:var(--muted); font-size:14px; text-align:center; margin-top:10px; }
+  .in .shine::before { animation:shine 3.6s ease-in-out infinite; }
+  .in .em, .in .arrow { display:inline-block; animation:wiggle 3.6s ease-in-out infinite; }
+  .in .arrow { animation-name:nudge; animation-duration:1.2s; }
+  .hot.in .pick { animation:beat 1.8s ease-in-out infinite; }
+  .hot.in .pick::after { animation:ring 1.8s ease-out infinite; }
+  .hot.in .pick:active { animation:none; }
+  .plan:nth-child(3) :is(.shine::before,.em) { animation-delay:.6s; }
+  .pick[aria-busy=true] { pointer-events:none; opacity:.8; }
+  @keyframes shine { 0%,45% { transform:translateX(-120%) } 85%,100% { transform:translateX(330%) } }
+  @keyframes wiggle { 0%,70%,100% { transform:none } 76% { transform:rotate(-14deg) scale(1.18) } 84% { transform:rotate(12deg) scale(1.18) } 92% { transform:rotate(-6deg) } }
+  @keyframes nudge { 0%,100% { transform:none } 50% { transform:translateX(6px) } }
+  @keyframes beat { 0%,100% { transform:none } 50% { transform:scale(1.025) } }
+  @keyframes ring { 0% { opacity:.8; transform:none } 80%,100% { opacity:0; transform:scale(1.05,1.32) } }
+  .small { text-align:center; max-width:760px; margin:20px auto 0; color:var(--muted); font-size:14.5px; }
 
-  /* ---------- Preuve et Transparence ---------- */
-  .proof-intro { text-align:center; max-width:680px; margin:0 auto 34px; color:#a7a7bb; font-size:16px; }
-  .steps-proof { display:grid; grid-template-columns:repeat(auto-fit,minmax(215px,1fr)); gap:14px; margin-bottom:14px; }
-  .step-proof { background:#13131d; border:1px solid #232333; border-radius:16px; padding:22px; }
-  .step-proof .n { width:34px; height:34px; border-radius:50%; background:linear-gradient(135deg,#25F4EE,#FE2C55); display:flex; align-items:center; justify-content:center; font-weight:900; font-size:15px; margin-bottom:12px; color:#0a0a0f; }
-  .step-proof h3 { font-size:15px; margin-bottom:6px; }
-  .step-proof p { font-size:13.5px; color:#a7a7bb; }
-  .proof-img { width:100%; border-radius:16px; border:1px solid #232333; margin-bottom:36px; }
-  .routes { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; margin-bottom:28px; }
-  .route { background:#13131d; border:1px solid #232333; border-radius:18px; padding:26px; }
-  .route .tag { display:inline-block; font-size:12px; font-weight:800; padding:4px 12px; border-radius:999px; margin-bottom:12px; }
-  .route.r1 .tag { background:rgba(37,243,238,.12); color:#25F4EE; }
-  .route.r2 .tag { background:rgba(254,44,85,.12); color:#FE2C55; }
-  .route h3 { font-size:16.5px; margin-bottom:8px; }
-  .route p { font-size:14px; color:#c9c9d6; }
-  .warn { background:#241a12; border:1px solid #4a3419; color:#f5cf9a; border-radius:14px; padding:16px 20px; font-size:14.5px; margin-bottom:24px; }
-  .not-do { background:#13131d; border:1px solid #232333; border-radius:18px; padding:26px; }
-  .not-do h3 { font-size:16.5px; margin-bottom:10px; }
-  .not-do li { list-style:none; font-size:14px; color:#c9c9d6; padding:5px 0; }
-  .not-do li::before { content:"❌  "; }
-  .why { background:#13131d; border:1px solid #232333; border-radius:18px; padding:26px; margin-bottom:24px; }
-  .why h3 { font-size:16.5px; margin-bottom:8px; }
-  .why p { font-size:14px; color:#c9c9d6; }
+  /* ---------- Volets : comparatif et FAQ ---------- */
+  details { background:var(--card); border:1px solid var(--line); border-radius:16px; margin-top:12px; }
+  summary { display:flex; justify-content:space-between; align-items:center; gap:14px; min-height:58px; padding:14px 18px; font-weight:700; line-height:1.35; cursor:pointer; list-style:none; }
+  summary::-webkit-details-marker { display:none; }
+  summary::after { content:"+"; flex:none; font-size:24px; line-height:1; color:var(--cyan); }
+  details[open] summary::after { content:"–"; }
+  .faq details p { color:var(--muted); font-size:15.5px; padding:0 18px 18px; }
+  .compare { margin-top:22px; overflow:hidden; }
+  table { width:100%; border-collapse:collapse; table-layout:fixed; }
+  th, td { padding:11px 3px; text-align:center; border-top:1px solid #20202f; font-size:13px; line-height:1.35; }
+  thead th { font-size:22px; line-height:1.2; }
+  thead small { display:block; font-size:11.5px; font-weight:700; letter-spacing:-.2px; }
+  th.first { width:40%; text-align:left; padding-left:16px; font-weight:500; color:#d8d8e4; }
+  thead th.first { font-size:13px; }
+  .col-hot { background:rgba(254,44,85,.1); }
 
-  /* ---------- Comparatif ---------- */
-  .table-wrap { overflow-x:auto; border:1px solid #232333; border-radius:20px; background:#13131d; }
-  table { width:100%; border-collapse:collapse; min-width:640px; }
-  th, td { padding:13px 16px; text-align:center; border-bottom:1px solid #20202f; font-size:14px; }
-  th { background:#181824; font-weight:800; font-size:14.5px; }
-  th.first, td.first { text-align:left; width:42%; color:#d8d8e4; }
-  th.hot { color:#25F4EE; border:2px solid #FE2C55; border-radius:12px; background:#1d1120; }
-  td.hot { background:rgba(254,44,85,.06); }
-  tr:last-child td { border-bottom:none; }
-  .prix { font-weight:900; font-size:17px; }
-  .justify { text-align:center; max-width:760px; margin:18px auto 0; color:#a7a7bb; font-size:14.5px; }
-  .beta-note { text-align:center; margin-top:18px; color:#f5cf9a; font-size:14.5px; }
+  /* ---------- Fin de page ---------- */
+  .final { text-align:center; background:linear-gradient(160deg,#141422,#1d1020); border:1px solid #2b2b3d; border-radius:22px; padding:32px 20px; }
+  .final p { color:var(--muted); max-width:580px; margin:0 auto 22px; }
+  footer { padding:0 0 40px; text-align:center; color:#8f8fa6; font-size:13.5px; }
 
-  /* ---------- Témoignages ---------- */
-  .testi { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; }
-  .testi .card { background:#13131d; border:1px solid #232333; border-radius:18px; padding:26px; }
-  .testi .quote { font-size:14.5px; color:#d8d8e4; margin-bottom:14px; font-style:italic; }
-  .testi .who { font-size:13px; color:#8a8aa0; }
-  .proof-note { text-align:center; margin-top:18px; color:#8a8aa0; font-size:13.5px; }
-
-  /* ---------- FAQ ---------- */
-  .faq details { background:#13131d; border:1px solid #232333; border-radius:14px; padding:18px 22px; margin-bottom:12px; }
-  .faq summary { font-weight:700; cursor:pointer; font-size:15.5px; list-style:none; display:flex; justify-content:space-between; align-items:center; }
-  .faq summary::-webkit-details-marker { display:none; }
-  .faq summary::after { content:"+"; font-size:20px; color:#25F4EE; }
-  .faq details[open] summary::after { content:"–"; }
-  .faq p { color:#a7a7bb; font-size:14px; margin-top:10px; }
-
-  /* ---------- CTA final ---------- */
-  .final { text-align:center; background:linear-gradient(160deg,#141422,#1d1020); border:1px solid #2b2b3d; border-radius:24px; padding:48px 26px; }
-  .final h2 { margin-bottom:10px; }
-  .final p { color:#a7a7bb; max-width:580px; margin:0 auto 26px; }
-
-  footer { padding:36px 0 48px; text-align:center; color:#6d6d84; font-size:13px; }
-
-  /* ---------- Barre WhatsApp fixe (mobile) ---------- */
-  .sticky-wa { display:none; }
-  @media (max-width:900px){
-    .hero { grid-template-columns:1fr; }
-    .hero h1 { font-size:31px; }
-    .hero-img { max-width:460px; margin:0 auto; }
+  /* ---------- Barre fixe du téléphone : cachée quand un bouton équivalent est déjà à l'écran ---------- */
+  .bar { display:none; }
+  @media (max-width:767px) {
+    body { padding-bottom:calc(76px + env(safe-area-inset-bottom)); }
+    .btn { width:100%; }
+    nav a:not(.btn-wa, .account) { display:none; }
+    nav .btn-wa { width:auto; }
+    .bar { display:flex; align-items:center; justify-content:space-between; gap:12px; position:fixed; inset:auto 0 0; z-index:50; background:#0d0d15; border-top:1px solid var(--line); padding:10px 16px calc(10px + env(safe-area-inset-bottom)); transition:transform .25s,visibility .25s; }
+    .bar.off { transform:translateY(100%); visibility:hidden; }
+    .bar div { font-size:13px; color:var(--muted); line-height:1.35; }
+    .bar b { display:block; color:#fff; font-size:15px; white-space:nowrap; }
+    .bar .btn { width:auto; min-height:50px; padding:10px 16px; font-size:15.5px; white-space:nowrap; }
   }
-  @media (max-width:768px){
-    body { padding-bottom:70px; }
-    nav { display:none; }
-    .sticky-wa { display:flex; align-items:center; justify-content:space-between; gap:10px; position:fixed; left:0; right:0; bottom:0; z-index:50;
-      background:rgba(10,10,15,.96); border-top:1px solid #232333; padding:10px 14px calc(10px + env(safe-area-inset-bottom)); }
-    .sticky-wa .lbl { font-size:12.5px; color:#c9c9d6; line-height:1.35; }
-    .sticky-wa .lbl b { color:#fff; display:block; font-size:13.5px; }
-    .sticky-wa a { background:#25D366; color:#052e16; font-weight:800; padding:12px 20px; border-radius:999px; text-decoration:none; font-size:15px; white-space:nowrap; }
+  @media (max-width:359px) { table { hyphens:auto; } thead small { font-size:10px; } .compare th.first { font-size:12.5px; padding-left:12px; } thead th.first { width:38%; } .logo { font-size:16px; } nav .my { display:none; } nav .tiny { display:inline; } nav a { padding:0 6px; } nav .btn-wa { padding:0 10px; } .bar { gap:8px; padding-inline:12px; } .bar b { font-size:13.5px; } .bar .btn { font-size:14.5px; padding-inline:12px; } .bar .btn span { display:none; } }
+  @media (min-width:600px) { .steps { grid-template-columns:1fr 1fr; } }
+  @media (min-width:768px) {
+    section { padding-bottom:60px; }
+    h2 { font-size:30px; }
+    .sub { margin-bottom:32px; }
+    nav { gap:10px; } nav .big { display:inline; } nav .short { display:none; }
+    .hero { padding:54px 0 56px; }
+    .hero h1 { font-size:42px; }
+    .hero-btns { display:flex; flex-wrap:wrap; }
+    .compare th, .compare td { font-size:14.5px; padding:12px 14px; }
+    .compare thead small { font-size:14px; }
+    .faq details { max-width:820px; margin-inline:auto; }
   }
-  @media (max-width:640px){ .hero{padding-top:40px;} h2{font-size:24px;} }
-  .hero-note { font-size:13.5px; color:#a7a7bb; }
-  .recu { background:#13131d; border:1px solid #2b2b3d; border-radius:20px; padding:30px; }
-  .recu h2 { text-align:left; font-size:21px; margin-bottom:14px; }
-  .recu li { list-style:none; padding:9px 0 9px 30px; position:relative; border-bottom:1px solid #20202f; font-size:15px; }
-  .recu li::before { content:"✓"; position:absolute; left:4px; color:#25F4EE; font-weight:900; }
-  .recu p { margin-top:16px; color:#a7a7bb; font-size:14px; }
-  @media (max-width:640px){ table{min-width:0;table-layout:fixed} th,td{padding:10px 4px;font-size:11.5px} th{font-size:10.5px;overflow-wrap:anywhere} th.first,td.first{width:37%;padding-left:10px} .prix{font-size:12.5px} }
-  html { scroll-behavior:smooth; } #offres,#transparence,#faq { scroll-margin-top:70px; }
+  @media (min-width:940px) {
+    .hero { grid-template-columns:1.05fr .95fr; gap:44px; align-items:center; }
+    .steps { grid-template-columns:repeat(4,1fr); } .step { display:block; } .step .ic { margin-bottom:12px; }
+    .plans { grid-template-columns:repeat(3,1fr); gap:18px; align-items:stretch; }
+    .plan { padding-top:28px; } .plan .for { min-height:3.1em; }
+    .pick { font-size:16px; padding-inline:10px; }
+  }
+  @media (hover:hover) { .plan { transition:transform .2s; } .plan:hover { transform:translateY(-5px); } }
+  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *, ::before, ::after { animation:none !important; transition:none !important; } }
 </style>
 <script src="/js/config.js"></script><script src="/js/supabase.js"></script>
 </head>
@@ -147,15 +169,13 @@
 <header>
   <div class="wrap">
     <div class="logo">TikTok Kit <span>2027</span></div>
-    <nav>
-      <a href="#offres">Offres</a>
+    <nav aria-label="Menu">
+      <a href="#offres">Formules</a>
       <a href="#transparence">Comment ça marche</a>
       <a href="#faq">FAQ</a>
-      <a href="/compte.html">👤 Mon compte</a>
+      <a class="account" href="/compte.html">👤&nbsp;<span class="my">Mon&nbsp;compte</span><span class="tiny">Compte</span></a>
+      <a class="btn-wa" href="https://wa.me/2250170670704?text=Salut%20!%20Je%20veux%20cr%C3%A9er%20mon%20compte%20TikTok.%20Peux-tu%20me%20dire%20comment%20%C3%A7a%20marche%20%3F" target="_blank" rel="noopener">💬 <span class="big">&nbsp;WhatsApp</span><span class="short">&nbsp;Aide</span></a>
     </nav>
-    <div class="header-actions">
-      <a class="btn-wa" href="https://wa.me/2250170670704?text=Salut%20!%20Je%20veux%20cr%C3%A9er%20mon%20compte%20TikTok.%20Peux-tu%20me%20dire%20comment%20%C3%A7a%20marche%20%3F" target="_blank" rel="noopener">💬 WhatsApp</a>
-    </div>
   </div>
 </header>
 
@@ -163,53 +183,53 @@
 <div class="wrap">
   <div class="hero">
     <div>
-      <div class="badge">Pour l'Afrique de l'Ouest, le Cameroun et le Congo</div>
-      <h1>Ton compte TikTok <span class="grad">créé et sécurisé</span>, avec ton propre e-mail, livré sous 48 h</h1>
-      <p class="lead">On crée ton compte sur ton e-mail neuf, on soigne ton profil et on active la double authentification. Tu reçois les preuves de création et un guide pour démarrer. À partir de 25 000 FCFA, payés une seule fois.</p>
+      <div class="badge">🌍 Pour l'Afrique de l'Ouest, le Cameroun et le Congo</div>
+      <h1>Ton compte TikTok créé dans un pays <span class="grad">éligible à la monétisation</span>, livré sous 48 h</h1>
+      <p class="lead">Créé en France, aux États-Unis ou dans un autre pays éligible, sur ton propre e-mail, avec les preuves. À partir de 25&nbsp;000&nbsp;FCFA, payés une seule fois.</p>
+      <p class="hero-note">⚠️ <span><b>TikTok ne paie pas les vues des personnes qui vivent en Afrique.</b> Il faut aussi vivre dans un pays éligible. Aucun gain n'est garanti.</span></p>
       <div class="hero-btns">
-        <a class="btn-wa2" href="#offres">Voir les formules</a>
-        <a class="btn-ghost" href="https://wa.me/2250170670704?text=Bonjour%20!%20J'ai%20une%20question%20avant%20de%20cr%C3%A9er%20mon%20compte%20TikTok." target="_blank" rel="noopener">💬 Poser une question</a>
+        <a class="btn btn-main" id="heroCta" href="#offres">🚀 Voir les formules</a>
+        <a class="btn btn-ghost" href="https://wa.me/2250170670704?text=Bonjour%20!%20J'ai%20une%20question%20avant%20de%20cr%C3%A9er%20mon%20compte%20TikTok." target="_blank" rel="noopener">💬 Poser une question</a>
       </div>
-      <p class="hero-note">Aucun gain n'est garanti. La rémunération dépend de TikTok et de ton pays de résidence.</p>
     </div>
     <div class="recu">
-      <h2>Ce que tu reçois</h2>
+      <h2>🎁 Ce que tu reçois</h2>
       <ul>
-        <li>Ton compte TikTok, créé avec tes informations</li>
-        <li>Un nom d'utilisateur, une photo et une bio soignés</li>
-        <li>La double authentification activée</li>
-        <li>Les captures qui prouvent la création</li>
-        <li>Un guide de démarrage en PDF</li>
+        <li><span aria-hidden="true">📱</span>Ton compte TikTok, créé dans un pays éligible à la monétisation</li>
+        <li><span aria-hidden="true">👤</span>Un nom d'utilisateur, une photo et une bio soignés</li>
+        <li><span aria-hidden="true">🔐</span>La double authentification activée</li>
+        <li><span aria-hidden="true">📸</span>Les captures qui prouvent la création</li>
+        <li><span aria-hidden="true">📘</span>Un guide de démarrage en PDF</li>
       </ul>
-      <p>Tu changes le mot de passe à la livraison. Le compte est à toi.</p>
+      <p>Tu changes le mot de passe à la livraison. Le compte est à toi. 🔑</p>
     </div>
   </div>
 </div>
 
 <!-- ============ VIDÉO RASSURANTE ============ -->
-<section id="video" style="padding-top:0;">
+<section id="video">
   <div class="wrap">
     <h2>« Et si je paie, et que je ne reçois rien ? »</h2>
     <p class="sub">48 secondes pour voir ce qui se passe après ton paiement, avant de choisir ta formule.</p>
-    <video controls playsinline preload="none" poster="/video/landing-video-rassurante-image.jpg" width="1920" height="1080" style="display:block;width:100%;max-width:960px;height:auto;margin:24px auto 0;border-radius:20px;background:#0f172a;">
+    <video controls playsinline preload="none" poster="/video/landing-video-rassurante-image.jpg" width="1920" height="1080">
       <source src="/video/landing-video-rassurante-48s-paysage-16x9.mp4" type="video/mp4">
     </video>
   </div>
 </section>
 
 <!-- ============ COMMENT ÇA MARCHE ============ -->
-<section id="transparence" style="padding-top:0;">
+<section id="transparence">
   <div class="wrap">
-    <h2>Comment ça se passe</h2>
+    <h2>Comment on crée ton compte dans un pays éligible</h2>
     <p class="sub">Quatre étapes, et tu sais toujours où en est ta commande.</p>
-    <div class="steps-proof">
-      <div class="step-proof"><div class="n">1</div><h3>Tu choisis ta formule</h3><p>Tu crées ton espace client, puis tu choisis la formule qui te convient.</p></div>
-      <div class="step-proof"><div class="n">2</div><h3>Tu paies avec GeniusPay</h3><p>Par Mobile Money ou carte bancaire. Tu reçois une référence de commande.</p></div>
-      <div class="step-proof"><div class="n">3</div><h3>Tu remplis ton formulaire</h3><p>Tu donnes ton e-mail neuf, le nom de ta chaîne et le pays souhaité pour ton compte.</p></div>
-      <div class="step-proof"><div class="n">4</div><h3>On te livre sous 48 h</h3><p>Tu reçois ton compte, les preuves de création et ton guide de démarrage.</p></div>
+    <div class="steps">
+      <div class="step"><span class="ic" aria-hidden="true">👆</span><h3>1. Tu choisis ta formule</h3><p>Tu crées ton espace client, puis tu choisis la formule qui te convient.</p></div>
+      <div class="step"><span class="ic" aria-hidden="true">💳</span><h3>2. Tu paies avec GeniusPay</h3><p>Par Mobile Money ou carte bancaire. Tu reçois une référence de commande.</p></div>
+      <div class="step"><span class="ic" aria-hidden="true">📝</span><h3>3. Tu remplis ton formulaire</h3><p>Tu donnes ton e-mail neuf, le nom de ta chaîne et le pays éligible à la monétisation que tu veux pour ton compte.</p></div>
+      <div class="step"><span class="ic" aria-hidden="true">🎉</span><h3>4. On te livre sous 48 h</h3><p>Tu reçois ton compte créé dans le pays éligible choisi, les preuves de création et ton guide.</p></div>
     </div>
 
-    <div class="warn"><b>À savoir avant de payer :</b> Creator Rewards, le programme de TikTok qui paie les vues, est réservé aux personnes qui vivent dans un pays ouvert par TikTok et dont le compte y est enregistré. Aucun pays d'Afrique n'est ouvert aujourd'hui. Tu peux commander depuis ton pays, mais ce programme ne paiera pas tes vues tant que tu n'habites pas dans un pays ouvert.</div>
+    <div class="warn">⚠️ <b>À savoir avant de payer :</b> Creator Rewards, le programme de TikTok qui paie les vues, demande deux choses : un compte enregistré dans un pays éligible, et vivre dans un pays éligible. On s'occupe de la première. Aucun pays d'Afrique n'est éligible aujourd'hui. Tu peux commander depuis ton pays, mais ce programme ne paiera pas tes vues tant que tu n'habites pas dans un pays éligible.</div>
 
     <div class="not-do">
       <h3>Ce qu'on ne fait pas</h3>
@@ -223,58 +243,99 @@
 </section>
 
 <!-- ============ COMPARATIF DES FORMULES ============ -->
-<section id="offres" style="padding-top:0;">
+<section id="offres">
   <div class="wrap">
-    <h2>Choisis ta formule</h2>
-    <p class="sub">Le compte livré est le même dans les trois formules. Ce qui change, c'est l'aide que tu reçois ensuite.</p>
-    <div class="table-wrap">
+    <h2>Choisis ta formule pour ton compte TikTok</h2>
+    <p class="sub">Dans les trois formules, ton compte est créé dans un pays éligible à la monétisation. Ce qui change, c'est l'aide que tu reçois ensuite.</p>
+    <div class="plans">
+      <article class="plan">
+        <h3><span class="em" aria-hidden="true">🌱</span>Essentiel</h3>
+        <p class="for">Tu veux ton compte, et tu te débrouilles ensuite.</p>
+        <p class="price">25&nbsp;000 FCFA</p>
+        <p class="once">Payé une seule fois</p>
+        <ul>
+          <li><span aria-hidden="true">🌍</span><b>Compte créé dans un pays éligible à la monétisation</b></li>
+          <li><span aria-hidden="true">📧</span>Créé sur ton e-mail neuf</li>
+          <li><span aria-hidden="true">🔐</span>Profil soigné et double authentification</li>
+          <li><span aria-hidden="true">📸</span>Preuves de création et guide PDF</li>
+        </ul>
+        <a class="btn pick" href="/compte.html?next=checkout&amp;pack=essentiel&amp;rail=geniuspay" data-geniuspay="essentiel"><span class="shine" aria-hidden="true"></span><span class="label">Choisir Essentiel</span><i class="arrow" aria-hidden="true">👉</i></a>
+      </article>
+      <article class="plan hot">
+        <div class="flag">⭐ Recommandé</div>
+        <h3><span class="em" aria-hidden="true">🚀</span>Lancement</h3>
+        <p class="for">Tu veux ton compte et un plan pour publier.</p>
+        <p class="price">49&nbsp;000 FCFA</p>
+        <p class="once">Payé une seule fois</p>
+        <ul>
+          <li><span aria-hidden="true">✅</span><b>Tout ce qui est dans Essentiel</b></li>
+          <li><span aria-hidden="true">🎯</span>Atelier niche de 30 minutes</li>
+          <li><span aria-hidden="true">📅</span>Plan de contenu sur 30 jours</li>
+          <li><span aria-hidden="true">🎬</span>3 scripts prêts à tourner</li>
+          <li><span aria-hidden="true">💬</span>Suivi WhatsApp pendant 30 jours</li>
+        </ul>
+        <a class="btn pick" href="/compte.html?next=checkout&amp;pack=lancement&amp;rail=geniuspay" data-geniuspay="lancement"><span class="shine" aria-hidden="true"></span><span class="label">Choisir Lancement</span><i class="arrow" aria-hidden="true">👉</i></a>
+      </article>
+      <article class="plan">
+        <h3><span class="em" aria-hidden="true">👑</span>Accompagnement</h3>
+        <p class="for">Tu veux être suivi chaque semaine.</p>
+        <p class="price">99&nbsp;000 FCFA</p>
+        <p class="once">Payé une seule fois</p>
+        <ul>
+          <li><span aria-hidden="true">✅</span><b>Tout ce qui est dans Lancement</b></li>
+          <li><span aria-hidden="true">📈</span>Suivi hebdomadaire et analyse de tes statistiques</li>
+          <li><span aria-hidden="true">🤖</span>Premières vidéos créées ensemble, ou formation aux outils IA</li>
+          <li><span aria-hidden="true">📂</span>Aide au dépôt de candidature, si tu vis dans un pays éligible</li>
+        </ul>
+        <a class="btn pick" href="/compte.html?next=checkout&amp;pack=accompagnement&amp;rail=geniuspay" data-geniuspay="accompagnement"><span class="shine" aria-hidden="true"></span><span class="label">Choisir Accompagnement</span><i class="arrow" aria-hidden="true">👉</i></a>
+      </article>
+    </div>
+    <p class="small">🔒 Paiement sur la page sécurisée de GeniusPay, par Mobile Money ou carte bancaire.</p>
+    <details class="compare"><summary>📊 Comparer les trois formules</summary>
       <table>
-        <thead><tr><th class="first" scope="col">Ce qui est inclus</th><th scope="col">Essentiel</th><th class="hot" scope="col">Lancement<br><small>Recommandé</small></th><th scope="col">Accompa&shy;gnement</th></tr></thead>
+        <thead><tr><th class="first" scope="col">Ce qui est inclus</th><th scope="col">🌱<small>Essentiel</small></th><th class="col-hot" scope="col">🚀<small>Lancement</small></th><th scope="col">👑<small>Accompa&shy;gnement</small></th></tr></thead>
         <tbody>
-          <tr><td class="first"><b>Prix, payé une seule fois</b></td><td class="prix">25 000 FCFA</td><td class="prix hot">49 000 FCFA</td><td class="prix">99 000 FCFA</td></tr>
-          <tr><td class="first">Compte créé sur ton e-mail neuf</td><td>✅</td><td class="hot">✅</td><td>✅</td></tr>
-          <tr><td class="first">Profil soigné et double authentification</td><td>✅</td><td class="hot">✅</td><td>✅</td></tr>
-          <tr><td class="first">Preuves de création et guide PDF</td><td>✅</td><td class="hot">✅</td><td>✅</td></tr>
-          <tr><td class="first">Atelier niche de 30 minutes</td><td>➖</td><td class="hot">✅</td><td>✅</td></tr>
-          <tr><td class="first">Plan de contenu sur 30 jours</td><td>➖</td><td class="hot">✅</td><td>✅</td></tr>
-          <tr><td class="first">3 scripts prêts à tourner</td><td>➖</td><td class="hot">✅</td><td>✅</td></tr>
-          <tr><td class="first">Suivi WhatsApp pendant 30 jours</td><td>➖</td><td class="hot">✅</td><td>✅</td></tr>
-          <tr><td class="first">Suivi hebdomadaire et analyse de tes statistiques</td><td>➖</td><td class="hot">➖</td><td>✅</td></tr>
-          <tr><td class="first">Premières vidéos créées ensemble, ou formation aux outils IA</td><td>➖</td><td class="hot">➖</td><td>✅</td></tr>
-          <tr><td class="first">Aide au dépôt de candidature, si tu vis dans un pays ouvert</td><td>➖</td><td class="hot">➖</td><td>✅</td></tr>
+          <tr><th class="first" scope="row"><b>Prix en FCFA</b></th><td class="prix">25 000</td><td class="prix col-hot">49 000</td><td class="prix">99 000</td></tr>
+          <tr><th class="first" scope="row">Compte créé dans un pays éligible</th><td><span role="img" aria-label="Oui">✅</span></td><td class="col-hot"><span role="img" aria-label="Oui">✅</span></td><td><span role="img" aria-label="Oui">✅</span></td></tr>
+          <tr><th class="first" scope="row">Compte créé sur ton e-mail neuf</th><td><span role="img" aria-label="Oui">✅</span></td><td class="col-hot"><span role="img" aria-label="Oui">✅</span></td><td><span role="img" aria-label="Oui">✅</span></td></tr>
+          <tr><th class="first" scope="row">Profil soigné et double authentification</th><td><span role="img" aria-label="Oui">✅</span></td><td class="col-hot"><span role="img" aria-label="Oui">✅</span></td><td><span role="img" aria-label="Oui">✅</span></td></tr>
+          <tr><th class="first" scope="row">Preuves de création et guide PDF</th><td><span role="img" aria-label="Oui">✅</span></td><td class="col-hot"><span role="img" aria-label="Oui">✅</span></td><td><span role="img" aria-label="Oui">✅</span></td></tr>
+          <tr><th class="first" scope="row">Atelier niche de 30 minutes</th><td><span role="img" aria-label="Non">➖</span></td><td class="col-hot"><span role="img" aria-label="Oui">✅</span></td><td><span role="img" aria-label="Oui">✅</span></td></tr>
+          <tr><th class="first" scope="row">Plan de contenu sur 30 jours</th><td><span role="img" aria-label="Non">➖</span></td><td class="col-hot"><span role="img" aria-label="Oui">✅</span></td><td><span role="img" aria-label="Oui">✅</span></td></tr>
+          <tr><th class="first" scope="row">3 scripts prêts à tourner</th><td><span role="img" aria-label="Non">➖</span></td><td class="col-hot"><span role="img" aria-label="Oui">✅</span></td><td><span role="img" aria-label="Oui">✅</span></td></tr>
+          <tr><th class="first" scope="row">Suivi WhatsApp pendant 30 jours</th><td><span role="img" aria-label="Non">➖</span></td><td class="col-hot"><span role="img" aria-label="Oui">✅</span></td><td><span role="img" aria-label="Oui">✅</span></td></tr>
+          <tr><th class="first" scope="row">Suivi hebdomadaire et analyse de tes statistiques</th><td><span role="img" aria-label="Non">➖</span></td><td class="col-hot"><span role="img" aria-label="Non">➖</span></td><td><span role="img" aria-label="Oui">✅</span></td></tr>
+          <tr><th class="first" scope="row">Premières vidéos créées ensemble, ou formation aux outils IA</th><td><span role="img" aria-label="Non">➖</span></td><td class="col-hot"><span role="img" aria-label="Non">➖</span></td><td><span role="img" aria-label="Oui">✅</span></td></tr>
+          <tr><th class="first" scope="row">Aide au dépôt de candidature, si tu vis dans un pays éligible</th><td><span role="img" aria-label="Non">➖</span></td><td class="col-hot"><span role="img" aria-label="Non">➖</span></td><td><span role="img" aria-label="Oui">✅</span></td></tr>
         </tbody>
       </table>
-    </div>
-    <p class="justify">Creator Rewards ne paie pas les vues des personnes qui vivent en Afrique. Aucun gain n'est garanti.</p>
-    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px;">
-      <a class="btn-ghost" href="#" data-geniuspay="essentiel">Essentiel : 25 000 FCFA</a>
-      <a class="btn-wa2" href="#" data-geniuspay="lancement">Lancement : 49 000 FCFA</a>
-      <a class="btn-ghost" href="#" data-geniuspay="accompagnement">Accompagnement : 99 000 FCFA</a>
-    </div>
+    </details>
+    <p class="small">⚠️ Creator Rewards ne paie pas les vues des personnes qui vivent en Afrique. Aucun gain n'est garanti.</p>
   </div>
 </section>
 
 <!-- ============ FAQ ============ -->
-<section id="faq" class="faq" style="padding-top:0;">
+<section id="faq" class="faq">
   <div class="wrap">
     <h2>Questions fréquentes</h2>
     <p class="sub">Les réponses à lire avant de payer.</p>
-    <details><summary>Est-ce que je vais gagner de l'argent avec ce compte ?</summary><p>On ne peut pas te le promettre. Creator Rewards, le programme qui paie les vues, demande de vivre dans un pays ouvert par TikTok, et aucun pays d'Afrique ne l'est aujourd'hui. Les autres programmes ont leurs propres conditions, fixées par TikTok.</p></details>
-    <details><summary>Le compte sera-t-il à moi ?</summary><p>Oui. Il est créé avec ton e-mail et tes informations. À la livraison, tu changes le mot de passe avec notre guide.</p></details>
-    <details><summary>Pourquoi un e-mail neuf ?</summary><p>L'e-mail ne doit jamais avoir servi sur TikTok, pour que ton compte parte de zéro. C'est toi qui le crées et qui le gardes. Si tu ne sais pas comment faire, écris-nous et on t'explique.</p></details>
-    <details><summary>Comment je paie ?</summary><p>Avec GeniusPay, par Mobile Money ou carte bancaire. Tu paies sur la page sécurisée de GeniusPay et tu reçois une référence de commande.</p></details>
-    <details><summary>Et si je change d'avis, ou si la création échoue ?</summary><p>Tu peux annuler tant que la création de ton compte n'a pas commencé. Si on n'arrive pas à créer ton compte, tu es remboursé. On répond à ta demande sous 48 h et le remboursement est versé sous 14 jours.</p></details>
-    <details><summary>Êtes-vous TikTok ?</summary><p>Non. TikTok Kit 2027 est un service indépendant, sans lien avec TikTok.</p></details>
+    <details><summary>🌍 Mon compte sera-t-il éligible à la monétisation ?</summary><p>Ton compte est créé dans un pays où la monétisation existe, comme la France ou les États-Unis. C'est une condition nécessaire, mais elle ne suffit pas : TikTok demande aussi de vivre dans un pays éligible, d'avoir 18 ans, et d'atteindre ses seuils d'abonnés et de vues. C'est TikTok qui accepte ou refuse.</p></details>
+    <details><summary>💰 Est-ce que je vais gagner de l'argent avec ce compte ?</summary><p>On ne peut pas te le promettre. Creator Rewards, le programme qui paie les vues, demande de vivre dans un pays éligible, et aucun pays d'Afrique ne l'est aujourd'hui. Les autres programmes ont leurs propres conditions, fixées par TikTok.</p></details>
+    <details><summary>🔑 Le compte sera-t-il à moi ?</summary><p>Oui. Il est créé avec ton e-mail et tes informations. À la livraison, tu changes le mot de passe avec notre guide.</p></details>
+    <details><summary>📧 Pourquoi un e-mail neuf ?</summary><p>L'e-mail ne doit jamais avoir servi sur TikTok, pour que ton compte parte de zéro. C'est toi qui le crées et qui le gardes. Si tu ne sais pas comment faire, écris-nous et on t'explique.</p></details>
+    <details><summary>💳 Comment je paie ?</summary><p>Avec GeniusPay, par Mobile Money ou carte bancaire. Tu paies sur la page sécurisée de GeniusPay et tu reçois une référence de commande.</p></details>
+    <details><summary>↩️ Et si je change d'avis, ou si la création échoue ?</summary><p>Tu peux annuler tant que la création de ton compte n'a pas commencé. Si on n'arrive pas à créer ton compte, tu es remboursé. On répond à ta demande sous 48 h et le remboursement est versé sous 14 jours.</p></details>
+    <details><summary>🤝 Êtes-vous TikTok ?</summary><p>Non. TikTok Kit 2027 est un service indépendant, sans lien avec TikTok.</p></details>
   </div>
 </section>
 
 <!-- ============ CTA FINAL ============ -->
-<section style="padding-top:0;">
+<section>
   <div class="wrap">
     <div class="final">
       <h2>Une question avant de commander ?</h2>
       <p>Écris-nous sur WhatsApp. On te dit quelle formule convient à ton cas, et si le service n'est pas fait pour toi, on te le dit aussi.</p>
-      <a class="btn-wa2" href="https://wa.me/2250170670704?text=Salut%20!%20J'ai%20une%20question%20sur%20le%20TikTok%20Kit%202027." target="_blank" rel="noopener">💬 Écrire sur WhatsApp</a>
+      <a class="btn btn-wa" href="https://wa.me/2250170670704?text=Salut%20!%20J'ai%20une%20question%20sur%20le%20TikTok%20Kit%202027." target="_blank" rel="noopener">💬 Écrire sur WhatsApp</a>
     </div>
   </div>
 </section>
@@ -287,9 +348,9 @@
 </footer>
 
 <!-- ============ Barre fixe (mobile) ============ -->
-<div class="sticky-wa">
-  <div class="lbl"><b>À partir de 25 000 FCFA</b>Livré sous 48 h</div>
-  <a href="#offres">Voir les formules</a>
+<div class="bar off" id="bar">
+  <div><b>Dès 25&nbsp;000 FCFA</b>Pays éligible, 48 h</div>
+  <a class="btn btn-main" href="#offres"><span aria-hidden="true">🚀</span>Voir les formules</a>
 </div>
 
 <script>
@@ -367,6 +428,33 @@
       });
     }).observe(offres);
   }
+</script>
+<script>
+  /* ============ Boutons des formules et barre du téléphone ============ */
+  (function(){
+    var picks = document.querySelectorAll('.pick'), bar = document.getElementById('bar');
+    function reset(){ picks.forEach(function(b){ b.removeAttribute('aria-busy'); if (b.dataset.text) b.querySelector('.label').textContent = b.dataset.text; }); }
+    picks.forEach(function(b){
+      b.addEventListener('click', function(){
+        var label = b.querySelector('.label');
+        b.dataset.text = b.dataset.text || label.textContent;
+        b.setAttribute('aria-busy', 'true');
+        label.textContent = 'Un instant…';
+        setTimeout(reset, 8000);
+      });
+    });
+    addEventListener('pageshow', reset); // retour depuis la page de paiement
+    if (!('IntersectionObserver' in window)) { bar.classList.remove('off'); return; }
+    // Les animations ne tournent que pour les cartes visibles, pour ménager la batterie.
+    var cards = new IntersectionObserver(function(es){ es.forEach(function(e){ e.target.classList.toggle('in', e.isIntersecting); }); }, { threshold:.2 });
+    document.querySelectorAll('.plan').forEach(function(p){ cards.observe(p); });
+    var seen = new Map(), hide = new IntersectionObserver(function(es){
+      es.forEach(function(e){ seen.set(e.target, e.isIntersecting); });
+      bar.classList.toggle('off', Array.from(seen.values()).some(Boolean));
+    });
+    hide.observe(document.getElementById('heroCta'));
+    hide.observe(document.querySelector('.plans'));
+  })();
 </script>
 <script src="/js/auth.js"></script>
 <script src="/js/pay.js"></script>
