@@ -1,7 +1,5 @@
--- TikTok Kit 2027 — schéma Supabase v4 (comptes + RLS) — projet partagé bkpzxexltcptppgolvgo
--- ⚠️ Projet PARTAGÉ avec l'ancien e-commerce : ne JAMAIS toucher/renommer ses tables
---    admin_users, expenses, orders (colonne ref), products. Tables TKK préfixées tkk2027_.
--- Ce fichier décrit l'état LIVE (migration v4 déjà exécutée le 22/12/2026).
+-- TikTok Kit 2027 — schéma Supabase v4 (comptes + RLS) — projet Tiktokkit2027 vuxmprozgnochxxrymrt
+-- Migration appliquée le 26/12/2026 (tkk2027_site_tables).
 -- Pour une installation neuve sur un projet vide, exécuter tout ce fichier.
 
 create extension if not exists pgcrypto;
@@ -13,8 +11,7 @@ create table if not exists public.profiles (
   full_name text,
   whatsapp text,
   is_admin boolean not null default false,
-  created_at timestamptz not null default now(),
-  updated_at timestamptz not null default now()
+  created_at timestamptz not null default now()
 );
 
 create or replace function public.is_admin(uid uuid)
@@ -36,6 +33,8 @@ begin
   return new;
 end; $$;
 
+revoke execute on function public.handle_new_user() from public, anon, authenticated;
+
 drop trigger if exists on_auth_user_created on auth.users;
 create trigger on_auth_user_created
   after insert on auth.users
@@ -43,10 +42,12 @@ create trigger on_auth_user_created
 
 -- Un non-admin ne peut pas se passer is_admin lui-même
 create or replace function public.guard_profile_admin()
-returns trigger language plpgsql security definer set search_path = public as $$
+returns trigger language plpgsql set search_path = public as $$
 begin
-  if new.is_admin is distinct from old.is_admin and not public.is_admin(auth.uid()) then
-    raise exception 'Seul un administrateur peut modifier les droits admin';
+  if new.is_admin is distinct from old.is_admin
+     and current_user not in ('postgres','service_role','supabase_admin')
+     and not public.is_admin(auth.uid()) then
+    raise exception 'seul un admin peut modifier les droits';
   end if;
   return new;
 end; $$;
@@ -123,14 +124,13 @@ create policy "profiles update own" on public.profiles
   for update to authenticated using (id = auth.uid()) with check (id = auth.uid());
 drop policy if exists "profiles insert own" on public.profiles;
 create policy "profiles insert own" on public.profiles
-  for insert to authenticated with check (id = auth.uid());
+  for insert to authenticated with check (id = auth.uid() and is_admin = false);
 
--- orders : INSERT authentifié uniquement pour soi ; SELECT soi ou admin ; UPDATE admin seulement
+-- orders : INSERT réservé au serveur ; SELECT soi ou admin ; UPDATE admin seulement
 -- (les webhooks/checkout écrivent via la clé service_role, qui contourne la RLS)
 drop policy if exists "anon insert orders" on public.tkk2027_orders;
 drop policy if exists "orders insert own" on public.tkk2027_orders;
-create policy "orders insert own" on public.tkk2027_orders
-  for insert to authenticated with check (user_id = auth.uid());
+-- aucune insertion depuis le navigateur : seul le serveur (service_role) crée les commandes
 drop policy if exists "orders select own or admin" on public.tkk2027_orders;
 create policy "orders select own or admin" on public.tkk2027_orders
   for select to authenticated using (user_id = auth.uid() or public.is_admin(auth.uid()));

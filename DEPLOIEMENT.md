@@ -11,7 +11,7 @@ Variables à ajouter dans Vercel (projet tiktok-kit-2027-c2my, Settings, Environ
 - `GENIUSPAY_API_KEY` : clé publique `pk_live_…` (ou `pk_sandbox_…` pour les tests)
 - `GENIUSPAY_API_SECRET` : clé secrète `sk_live_…` (ou `sk_sandbox_…`)
 - `GENIUSPAY_WEBHOOK_SECRET` : secret `whsec_…` du webhook
-- `SUPABASE_SERVICE_ROLE_KEY` : clé secrète du projet Supabase `bkpzxexltcptppgolvgo` (ou `TKK_SUPABASE_SERVICE_KEY`, prioritaire)
+- `SUPABASE_SECRET_KEY` : clé secrète du projet Supabase « Tiktokkit2027 » (`vuxmprozgnochxxrymrt`), posée par l'intégration Supabase de Vercel. `TKK_SUPABASE_SERVICE_KEY` passe avant, `SUPABASE_SERVICE_ROLE_KEY` après
 
 Webhook à déclarer dans GeniusPay : `https://tiktokit2027.vercel.app/webhook/geniuspay`
 

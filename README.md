@@ -17,9 +17,9 @@ Stack : **Vercel** (hébergement + fonctions serveur `api/`) · **Supabase** (Au
 Si les clés API d'un rail ne sont pas encore dans Vercel, `/api/checkout` renvoie une erreur propre et le navigateur bascule sur WhatsApp avec la référence — le parcours ne casse jamais.
 
 ## Base de données (Supabase)
-Schéma complet dans `supabase/schema.sql` (déjà appliqué en base). Projet `bkpzxexltcptppgolvgo` **partagé** avec l'ancien e-commerce : ses tables `orders`/`products`/`admin_users`/`expenses` sont intactes ; TikTok Kit utilise `public.profiles` + les tables préfixées `tkk2027_orders`, `tkk2027_intake_submissions`, `tkk2027_leads`, `tkk2027_payments`.
+Schéma complet dans `supabase/schema.sql` (déjà appliqué en base). Projet « Tiktokkit2027 » (`vuxmprozgnochxxrymrt`), réservé au kit depuis le 26/12/2026. Les tables `orders`, `order_*`, `admins` et `task_templates` y viennent d'une autre version du site ; celui-ci utilise `public.profiles` + les tables préfixées `tkk2027_orders`, `tkk2027_intake_submissions`, `tkk2027_leads`, `tkk2027_payments`.
 
-RLS (v4) : un client ne voit/écrit que ses propres lignes ; les commandes ne se créent en direct qu'authentifié pour soi (le checkout serveur, via service_role, reste la voie normale) ; lecture admin via `profiles.is_admin` (fonction `is_admin(uid)`) ; un non-admin ne peut pas s'auto-passer admin (trigger `guard_profile_admin`).
+RLS (v4) : un client ne voit/écrit que ses propres lignes ; les commandes ne se créent que par le serveur (service_role), jamais depuis le navigateur ; lecture admin via `profiles.is_admin` (fonction `is_admin(uid)`) ; un non-admin ne peut pas s'auto-passer admin (trigger `guard_profile_admin`).
 
 **Créer le compte admin :** s'inscrire sur `/compte.html` avec l'email admin, puis exécuter dans le SQL Editor :
 ```sql
@@ -30,8 +30,8 @@ Le panneau admin (statistiques, commandes, formulaires dépliables, journal paie
 ## Variables d'environnement (Vercel → Settings → Environment Variables)
 | Variable | Rôle |
 |---|---|
-| `SUPABASE_SERVICE_ROLE_KEY` | clé secrète service — **serveur uniquement** (checkout + webhooks) |
-| `TKK_SUPABASE_SERVICE_KEY` | facultatif : passe avant la précédente, si l'intégration Supabase de Vercel la remplit avec un autre projet |
+| `SUPABASE_SECRET_KEY` | clé secrète du projet Tiktokkit2027, posée par l'intégration Supabase — **serveur uniquement** |
+| `TKK_SUPABASE_SERVICE_KEY` | facultatif : passe avant la précédente, si l'intégration relie un autre projet |
 | `GENIUSPAY_API_KEY` / `GENIUSPAY_API_SECRET` | clés API GeniusPay (`pk_…`/`sk_…` ; tester en `pk_test_`/`sk_test_`) |
 | `GENIUSPAY_WEBHOOK_SECRET` | secret webhook GeniusPay (`whsec_…`) |
 | `SASPAY_SECRET_KEY` | clé API SasPay (`sk_…`) |
@@ -49,7 +49,7 @@ Dans `js/config.js` (publique, protégée par RLS) : `supabaseUrl`, `supabaseAno
 
 ## Avant lancement (bloqueurs)
 1. Vrai numéro WhatsApp dans `js/config.js` (`whatsappNumber`) — remplace le placeholder `225000000000`
-2. `SUPABASE_SERVICE_ROLE_KEY` complète dans Vercel (valeur secrète, à copier depuis le dashboard Supabase — le connecteur la masque)
+2. `SUPABASE_SECRET_KEY` complète dans Vercel (valeur secrète, à copier depuis le dashboard Supabase — le connecteur la masque)
 3. Clés API GeniusPay + SasPay dans Vercel (test puis live) + webhooks déclarés dans leurs dashboards
 4. Compte admin créé puis promu (`is_admin = true`, voir ci-dessus)
 5. ID Meta Pixel dans `js/config.js` (`metaPixelId`), puis brancher les UTM des pubs Facebook vers la landing

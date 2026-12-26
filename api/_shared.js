@@ -3,16 +3,16 @@
 const crypto = require('crypto');
 
 // Valeurs publiques du projet, les mêmes que dans js/config.js. Seule la clé de service est secrète.
-const PUBLIC_URL = 'https://bkpzxexltcptppgolvgo.supabase.co';
-const PUBLIC_KEY = 'sb_publishable_qVyjMjLYjnB3NQXebKNrEQ_bKiPGXq5';
+const PUBLIC_URL = 'https://vuxmprozgnochxxrymrt.supabase.co';
+const PUBLIC_KEY = 'sb_publishable_55j8tnE6qZTPnDdl5y1XpQ_gTekdSTC';
 
 // L'adresse est toujours celle du projet utilisé par le site : l'intégration Supabase de Vercel
 // remplit SUPABASE_URL avec le projet qu'elle relie, qui peut être un autre.
-// TKK_SUPABASE_SERVICE_KEY passe avant les clés posées par cette intégration.
+// SUPABASE_SECRET_KEY, posée par l'intégration, passe avant SUPABASE_SERVICE_ROLE_KEY.
 function supabaseCfg() {
   return {
     url: (process.env.TKK_SUPABASE_URL || PUBLIC_URL).replace(/\/$/, ''),
-    serviceKey: (process.env.TKK_SUPABASE_SERVICE_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY || '').trim(),
+    serviceKey: (process.env.TKK_SUPABASE_SERVICE_KEY || process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim(),
     anonKey: process.env.TKK_SUPABASE_ANON_KEY || PUBLIC_KEY
   };
 }
@@ -100,6 +100,7 @@ async function handleWebhook(req, res, rail, secretEnv) {
       supabase_configured: !!(url && serviceKey),
       supabase_same_project: sameProject,
       supabase_access: access,
+      integration_same_project: !!process.env.SUPABASE_URL && process.env.SUPABASE_URL.replace(/\/$/, '') === PUBLIC_URL,
       signature_configured: !!secret
     });
   }

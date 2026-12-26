@@ -3,8 +3,8 @@
 // Paiement : AUCUN lien statique — API GeniusPay/SasPay côté serveur (/api/checkout),
 // clés secrètes uniquement dans les variables d'environnement Vercel.
 window.TKK2027_CONFIG = {
-  supabaseUrl: "https://bkpzxexltcptppgolvgo.supabase.co",
-  supabaseAnonKey: "sb_publishable_qVyjMjLYjnB3NQXebKNrEQ_bKiPGXq5",
+  supabaseUrl: "https://vuxmprozgnochxxrymrt.supabase.co",
+  supabaseAnonKey: "sb_publishable_55j8tnE6qZTPnDdl5y1XpQ_gTekdSTC",
   whatsappNumber: "2250170670704",
   metaPixelId: "",
   // Logos des moyens de paiement (page « Choisis ta formule »).
