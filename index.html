@@ -1,20 +1,11 @@
 <!DOCTYPE html>
-<!--
-  ============================================================
-  LANDING PAGE — Produit "Compte TikTok éligible à la monétisation"
-  VERSION REFONTE UX/UI + COPYWRITING DE CONVERSION (2026-12)
-  Structure : Héros + engagements → Problème → Preuve et Transparence
-              → Comparatif des formules → Témoignages → FAQ → CTA
-  Paiement : AUCUN lien statique — API GeniusPay/SasPay côté serveur
-  (/api/checkout). Les boutons data-geniuspay / data-saspay exigent un
-  compte client, puis redirigent vers le checkout du prestataire.
-  ============================================================
--->
+<!-- TikTok Kit 2027 : page d'accueil, version du 26 décembre 2026 (sans promesse de gain) -->
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TikTok Kit 2027 — Compte TikTok éligible à la monétisation (France / USA / UK / Allemagne)</title>
+<title>TikTok Kit 2027 : ton compte TikTok créé et sécurisé sous 48 h</title>
+<meta name="description" content="Ton compte TikTok créé sur ton propre e-mail, sécurisé et livré sous 48 h, avec les preuves de création. À partir de 25 000 FCFA.">
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
   body { font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; background:#0a0a0f; color:#f2f2f5; line-height:1.6; }
@@ -139,6 +130,14 @@
     .sticky-wa a { background:#25D366; color:#052e16; font-weight:800; padding:12px 20px; border-radius:999px; text-decoration:none; font-size:15px; white-space:nowrap; }
   }
   @media (max-width:640px){ .hero{padding-top:40px;} h2{font-size:24px;} }
+  .hero-note { font-size:13.5px; color:#a7a7bb; }
+  .recu { background:#13131d; border:1px solid #2b2b3d; border-radius:20px; padding:30px; }
+  .recu h2 { text-align:left; font-size:21px; margin-bottom:14px; }
+  .recu li { list-style:none; padding:9px 0 9px 30px; position:relative; border-bottom:1px solid #20202f; font-size:15px; }
+  .recu li::before { content:"✓"; position:absolute; left:4px; color:#25F4EE; font-weight:900; }
+  .recu p { margin-top:16px; color:#a7a7bb; font-size:14px; }
+  @media (max-width:640px){ table{min-width:0;table-layout:fixed} th,td{padding:10px 4px;font-size:11.5px} th{font-size:10.5px;overflow-wrap:anywhere} th.first,td.first{width:37%;padding-left:10px} .prix{font-size:12.5px} }
+  html { scroll-behavior:smooth; } #offres,#transparence,#faq { scroll-margin-top:70px; }
 </style>
 <script src="/js/config.js"></script><script src="/js/supabase.js"></script>
 </head>
@@ -150,12 +149,12 @@
     <div class="logo">TikTok Kit <span>2027</span></div>
     <nav>
       <a href="#offres">Offres</a>
-      <a href="#transparence">Transparence</a>
+      <a href="#transparence">Comment ça marche</a>
       <a href="#faq">FAQ</a>
       <a href="/compte.html">👤 Mon compte</a>
     </nav>
     <div class="header-actions">
-      <a class="btn-wa" href="https://wa.me/2250170670704?text=Salut%20!%20Je%20veux%20cr%C3%A9er%20mon%20compte%20TikTok%20%C3%A9ligible.%20Peux-tu%20me%20dire%20comment%20%C3%A7a%20marche%20%3F" target="_blank">💬 WhatsApp</a>
+      <a class="btn-wa" href="https://wa.me/2250170670704?text=Salut%20!%20Je%20veux%20cr%C3%A9er%20mon%20compte%20TikTok.%20Peux-tu%20me%20dire%20comment%20%C3%A7a%20marche%20%3F" target="_blank" rel="noopener">💬 WhatsApp</a>
     </div>
   </div>
 </header>
@@ -164,146 +163,29 @@
 <div class="wrap">
   <div class="hero">
     <div>
-      <div class="badge">🇨🇮 🇧🇯 🇨🇲 🇨🇬 — Pour la Côte d'Ivoire, le Bénin, le Cameroun et le Congo</div>
-      <h1>Un compte TikTok <span class="grad">éligible à la monétisation</span>, créé dans le pays qui paie, et accompagné jusqu'à ton premier retrait</h1>
-      <p class="lead">On crée ton compte TikTok dans un pays éligible (France, USA, Royaume-Uni, Allemagne), on choisit ta niche ensemble, et on te guide pas à pas jusqu'à la candidature et au retrait de tes gains. Avec ton email neuf, tes informations, et <b>aucun secret entre nous</b>.</p>
+      <div class="badge">Pour l'Afrique de l'Ouest, le Cameroun et le Congo</div>
+      <h1>Ton compte TikTok <span class="grad">créé et sécurisé</span>, avec ton propre e-mail, livré sous 48 h</h1>
+      <p class="lead">On crée ton compte sur ton e-mail neuf, on soigne ton profil et on active la double authentification. Tu reçois les preuves de création et un guide pour démarrer. À partir de 25 000 FCFA, payés une seule fois.</p>
       <div class="hero-btns">
-        <a class="btn-wa2" href="https://wa.me/2250170670704?text=Bonjour%20!%20Je%20veux%20cr%C3%A9er%20mon%20compte%20TikTok%20%C3%A9ligible.%20Quel%20pays%20me%20conseilles-tu%20%3F" target="_blank">💬 Je commence sur WhatsApp</a>
-        <a class="btn-ghost" href="#offres">Voir les formules</a>
+        <a class="btn-wa2" href="#offres">Voir les formules</a>
+        <a class="btn-ghost" href="https://wa.me/2250170670704?text=Bonjour%20!%20J'ai%20une%20question%20avant%20de%20cr%C3%A9er%20mon%20compte%20TikTok." target="_blank" rel="noopener">💬 Poser une question</a>
       </div>
-      <div class="trust-strip">
-        <span>⚡ Réponse en quelques heures</span>
-        <span>🔐 Compte sécurisé à ton nom</span>
-        <span>💳 Paiement Mobile Money sécurisé</span>
-        <span>📦 Comptes livrés avec preuves</span>
-      </div>
+      <p class="hero-note">Aucun gain n'est garanti. La rémunération dépend de TikTok et de ton pays de résidence.</p>
     </div>
-    <div>
-      <img class="hero-img" src="/img/hero-proof.png" alt="Compte TikTok éligible à la monétisation — preuve de livraison">
+    <div class="recu">
+      <h2>Ce que tu reçois</h2>
+      <ul>
+        <li>Ton compte TikTok, créé avec tes informations</li>
+        <li>Un nom d'utilisateur, une photo et une bio soignés</li>
+        <li>La double authentification activée</li>
+        <li>Les captures qui prouvent la création</li>
+        <li>Un guide de démarrage en PDF</li>
+      </ul>
+      <p>Tu changes le mot de passe à la livraison. Le compte est à toi.</p>
     </div>
   </div>
 </div>
 
-<!-- ============ ENGAGEMENTS ============ -->
-<section style="padding-top:40px;">
-  <div class="wrap">
-    <h2>Nos 4 engagements</h2>
-    <p class="sub">Ce que tu peux retenir avant même de lire la suite.</p>
-    <div class="engagements">
-      <div class="engagement">
-        <span class="ic">✅</span>
-        <h3>Le compte est à ton nom, à 100 %</h3>
-        <p>Créé avec tes informations, te restitué avec les preuves. Après livraison, il est entièrement ton.</p>
-      </div>
-      <div class="engagement">
-        <span class="ic">💸</span>
-        <h3>Tes gains, sans intermédiaire</h3>
-        <p>On te montre les routes officielles : Payoneer (partenaire TikTok LIVE) et PayPal (Creator Rewards).</p>
-      </div>
-      <div class="engagement">
-        <span class="ic">🔒</span>
-        <h3>Aucun paiement sans confirmation</h3>
-        <p>Tu paies sur un lien sécurisé, avec une référence de commande claire. Pas de « j'envoie et j'espère ».</p>
-      </div>
-      <div class="engagement">
-        <span class="ic">🤝</span>
-        <h3>Un accompagnement humain</h3>
-        <p>Un vrai guide qui te répond et te suit. Pas de robots, pas d'automatisation invisible.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ PROBLÈME ============ -->
-<section style="padding-top:0;">
-  <div class="wrap">
-    <h2>Pourquoi ton compte actuel ne monétise pas ?</h2>
-    <p class="sub">La Côte d'Ivoire, le Sénégal, le Cameroun… ne font pas partie des pays éligibles du programme Creator Rewards. Peu importe tes abonnés : sans compte enregistré dans un pays éligible, TikTok refuse la candidature.</p>
-    <div class="cards">
-      <div class="card">
-        <span class="ic">🌍</span>
-        <h3>Le mauvais pays d'enregistrement</h3>
-        <p>Ton compte créé depuis ton pays est bloqué dès le départ. On repart sur un email neuf, jamais utilisé, enregistré dans le pays de ton choix.</p>
-      </div>
-      <div class="card">
-        <span class="ic">🎯</span>
-        <h3>Pas de niche = pas de vues</h3>
-        <p>Sans niche claire, l'algorithme ne pousse pas tes vidéos. On choisit ensemble une niche avec une demande réelle dans le pays visé.</p>
-      </div>
-      <div class="card">
-        <span class="ic">⏱</span>
-        <h3>Des vidéos trop courtes</h3>
-        <p>En dessous d'1 minute, TikTok ne paie rien — même avec des millions de vues. Nos plans de contenu sont pensés pour des vidéos de plus d'1 minute dès le jour 1.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ PREUVE ET TRANSPARENCE ============ -->
-<section id="transparence">
-  <div class="wrap">
-    <h2>La vérité, sans filtre : comment on crée ton compte et comment tu recevras tes gains</h2>
-    <p class="proof-intro">Avant de te décider, vois exactement ce que nous faisons et comment tu recevras tes gains. Pas de promesses floues : tout est expliqué, étape par étape.</p>
-
-    <div class="steps-proof">
-      <div class="step-proof">
-        <div class="n">1</div>
-        <h3>Tu choisis ton pays et ta niche</h3>
-        <p>5 minutes sur WhatsApp : pays souhaité (France, USA, Royaume-Uni, Allemagne), ton âge (18+), tes envies. On vérifie que le produit est adapté à ton cas <b>avant</b> tout paiement.</p>
-      </div>
-      <div class="step-proof">
-        <div class="n">2</div>
-        <h3>Tu paies en toute sécurité</h3>
-        <p>Via GeniusPay (Mobile Money : Wave, Orange, MTN, Moov), avec SasPay en secours. Tu reçois une référence de commande claire.</p>
-      </div>
-      <div class="step-proof">
-        <div class="n">3</div>
-        <h3>On crée ton compte (24-48 h)</h3>
-        <p>À partir de ton email neuf jamais utilisé : profil complet, username, photo, bio. Sécurisation complète (mot de passe + 2FA). Captures de preuve de création remises.</p>
-      </div>
-      <div class="step-proof">
-        <div class="n">4</div>
-        <h3>Tu publies, on t'accompagne</h3>
-        <p>Niche choisie ensemble, plan de vidéos de plus d'1 minute. On vise les seuils, puis on dépose la candidature avec toi.</p>
-      </div>
-    </div>
-    <img class="proof-img" src="/img/creation-steps.png" alt="Mécanisme de création du compte TikTok éligible, étape par étape">
-
-    <h2 style="margin-top:44px;">Les deux routes de paiement — et comment tu recevras tes gains</h2>
-    <p class="sub">TikTok propose deux manières de recevoir tes gains. On vérifie avec toi, avant que tu paies, celle qui correspond à ton cas.</p>
-    <div class="routes">
-      <div class="route r1">
-        <span class="tag">Route 1 — TikTok LIVE (cadeaux)</span>
-        <h3>Payoneer, partenaire officiel</h3>
-        <p>Payoneer est le <b>partenaire officiel de TikTok LIVE</b>, disponible dans 120+ pays, dont la Côte d'Ivoire, le Bénin, le Cameroun et le Congo. Tu crées ton compte Payoneer vérifié à ton nom et tu retires vers ta banque locale ou ta carte Mastercard — <b>directement, sans passer par nous</b>.</p>
-      </div>
-      <div class="route r2">
-        <span class="tag">Route 2 — Creator Rewards (vues)</span>
-        <h3>PayPal pour les comptes éligibles</h3>
-        <p>Pour les comptes France / USA / UK / Allemagne, TikTok affiche <b>PayPal</b> comme méthode de paiement, avec tes informations fiscales à compléter dans l'app. Dans l'accompagnement, on prépare la route adaptée à ton compte dès le départ.</p>
-      </div>
-    </div>
-    <img class="proof-img" src="/img/payment-routes.png" alt="Les deux routes de paiement officielles : Payoneer pour TikTok LIVE et PayPal pour Creator Rewards">
-
-    <div class="warn">⚠️ <b>Transparence totale :</b> nous créons le compte, on t'aide à atteindre les seuils et on prépare ta candidature. L'acceptation et le paiement dépendent de TikTok et de tes informations fiscales. Si ta situation ne permet pas le paiement dans le pays choisi, <b>on te le dit avant que tu paies</b>.</div>
-
-    <div class="why">
-      <h3>Et pourquoi ne pas simplement acheter un compte déjà créé ?</h3>
-      <p>Les comptes « prêts à l'emploi » vendus ailleurs posent trois problèmes graves : ils ne sont <b>pas créés à ton nom</b>, l'identité de paiement est souvent incohérente avec ton cas fiscal, et ils sont <b>risqués</b> (blocage, perte, arnaque). Ici, tout est fait avec tes informations, dans la durée, avec un accompagnement et des preuves. Le compte est ta propriété, pas un produit jetable.</p>
-    </div>
-
-    <div class="not-do">
-      <h3>Ce qu'on ne fait pas</h3>
-      <ul>
-        <li>Pas de faux témoignages, pas de promesses de revenus garantis — TikTok ne garantit aucun tarif, et nous non plus.</li>
-        <li>Pas de comptes pré-faits vendus à l'autre — chaque compte est créé avec l'email et les informations du client.</li>
-        <li>Pas de « secret » technique — tous les outils efficaces sont montrés, même dans le pack d'entrée.</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- ============ COMPARATIF DES FORMULES ============ -->
 <!-- ============ VIDÉO RASSURANTE ============ -->
 <section id="video" style="padding-top:0;">
   <div class="wrap">
@@ -315,76 +197,60 @@
   </div>
 </section>
 
-<section id="offres" style="padding-top:0;">
+<!-- ============ COMMENT ÇA MARCHE ============ -->
+<section id="transparence" style="padding-top:0;">
   <div class="wrap">
-    <h2>Choisis ta formule — le prix reflète exactement ce que tu reçois</h2>
-    <p class="sub">Chaque formule inclut la création du compte dans le pays éligible (France, USA, Royaume-Uni ou Allemagne), la sécurisation et les preuves de création. La différence entre les formules, c'est le niveau d'accompagnement — pas la qualité de base du compte.</p>
-
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th class="first">Fonction</th>
-            <th>🥉 Essentiel</th>
-            <th class="hot">🥈 Lancement ⭐</th>
-            <th>🥇 Accompagnement</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td class="first"><b>Prix</b></td><td class="prix">25 000 FCFA</td><td class="prix hot">49 000 FCFA</td><td class="prix">99 000 FCFA</td></tr>
-          <tr><td class="first">Création du compte dans le pays éligible</td><td>✅</td><td class="hot">✅</td><td>✅</td></tr>
-          <tr><td class="first">Email neuf dédié</td><td>✅</td><td class="hot">✅</td><td>✅</td></tr>
-          <tr><td class="first">Username, photo, bio optimisés</td><td>✅</td><td class="hot">✅</td><td>✅</td></tr>
-          <tr><td class="first">Sécurisation (mot de passe + 2FA)</td><td>✅</td><td class="hot">✅</td><td>✅</td></tr>
-          <tr><td class="first">Preuves de création + guide PDF</td><td>✅</td><td class="hot">✅</td><td>✅</td></tr>
-          <tr><td class="first">Atelier niche ensemble (30 min)</td><td>➖</td><td class="hot">✅</td><td>✅</td></tr>
-          <tr><td class="first">Plan de contenu 30 jours (15-20 vidéos &gt;1 min)</td><td>➖</td><td class="hot">✅</td><td>✅</td></tr>
-          <tr><td class="first">3 scripts prêts à filmer</td><td>➖</td><td class="hot">✅</td><td>✅</td></tr>
-          <tr><td class="first">Support WhatsApp 30 jours</td><td>➖</td><td class="hot">✅</td><td>✅</td></tr>
-          <tr><td class="first">Outils de création montrés avec toi</td><td>➖</td><td class="hot">✅</td><td>✅</td></tr>
-          <tr><td class="first">Suivi hebdomadaire jusqu'aux seuils (max 90 jours)</td><td>➖</td><td class="hot">➖</td><td>✅</td></tr>
-          <tr><td class="first">Analyse des stats et correction des vidéos</td><td>➖</td><td class="hot">➖</td><td>✅</td></tr>
-          <tr><td class="first">Préparation + dépôt de la candidature</td><td>➖</td><td class="hot">➖</td><td>✅</td></tr>
-          <tr><td class="first">Module paiement complet : Payoneer + Creator Rewards</td><td>➖</td><td class="hot">➖</td><td>✅</td></tr>
-          <tr><td class="first">Vidéos générées avec toi — ou pour toi</td><td>➖</td><td class="hot">➖</td><td>✅</td></tr>
-          <tr><td class="first">Accompagnement jusqu'au retrait des gains</td><td>➖</td><td class="hot">➖</td><td>✅</td></tr>
-        </tbody>
-      </table>
+    <h2>Comment ça se passe</h2>
+    <p class="sub">Quatre étapes, et tu sais toujours où en est ta commande.</p>
+    <div class="steps-proof">
+      <div class="step-proof"><div class="n">1</div><h3>Tu choisis ta formule</h3><p>Tu crées ton espace client, puis tu choisis la formule qui te convient.</p></div>
+      <div class="step-proof"><div class="n">2</div><h3>Tu paies avec GeniusPay</h3><p>Par Mobile Money ou carte bancaire. Tu reçois une référence de commande.</p></div>
+      <div class="step-proof"><div class="n">3</div><h3>Tu remplis ton formulaire</h3><p>Tu donnes ton e-mail neuf, le nom de ta chaîne et le pays souhaité pour ton compte.</p></div>
+      <div class="step-proof"><div class="n">4</div><h3>On te livre sous 48 h</h3><p>Tu reçois ton compte, les preuves de création et ton guide de démarrage.</p></div>
     </div>
 
-    <p class="justify">Ce qui est inclus dans <b>Lancement</b> représente un accompagnement sur 30 jours — atelier niche, plan de contenu, scripts et support — un accompagnement individuel sur plusieurs semaines, bien au-delà du prix de la formule. <b>Accompagnement</b> ajoute le suivi hebdomadaire jusqu'aux seuils, la préparation de la candidature et le module complet de paiement : c'est le pack « jusqu'au retrait ».</p>
+    <div class="warn"><b>À savoir avant de payer :</b> Creator Rewards, le programme de TikTok qui paie les vues, est réservé aux personnes qui vivent dans un pays ouvert par TikTok et dont le compte y est enregistré. Aucun pays d'Afrique n'est ouvert aujourd'hui. Tu peux commander depuis ton pays, mais ce programme ne paiera pas tes vues tant que tu n'habites pas dans un pays ouvert.</div>
 
-    <p class="beta-note">🎁 <b>Béta</b> : 10 places à <b>-30 % sur Lancement</b> (<b>34 300 FCFA</b>) contre témoignage honnête. Écris-nous pour vérifier s'il en reste.</p>
-
-    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px;">
-      <a class="btn-wa2" href="#" data-geniuspay="essentiel">💳 Payer — 25 000 FCFA</a>
-      <a class="btn-wa2" href="#" data-geniuspay="lancement" style="outline:3px solid #FE2C55;outline-offset:3px;">💳 Payer — 49 000 FCFA ⭐</a>
-      <a class="btn-wa2" href="#" data-geniuspay="accompagnement">💳 Payer — 99 000 FCFA</a>
+    <div class="not-do">
+      <h3>Ce qu'on ne fait pas</h3>
+      <ul>
+        <li>On ne promet aucun revenu.</li>
+        <li>On ne vend pas de comptes déjà créés : chaque compte est fait avec l'e-mail et les informations du client.</li>
+        <li>On ne décide pas à la place de TikTok : c'est TikTok seul qui accepte ou refuse une candidature.</li>
+      </ul>
     </div>
-    <p class="justify" style="margin-top:14px;"><a href="#" data-saspay="essentiel" style="color:#25F4EE;font-weight:600;">Essentiel via SasPay</a> · <a href="#" data-saspay="lancement" style="color:#25F4EE;font-weight:600;">Lancement via SasPay</a> · <a href="#" data-saspay="accompagnement" style="color:#25F4EE;font-weight:600;">Accompagnement via SasPay</a></p>
   </div>
 </section>
 
-<!-- ============ TÉMOIGNAGES ============ -->
-<section style="padding-top:0;">
+<!-- ============ COMPARATIF DES FORMULES ============ -->
+<section id="offres" style="padding-top:0;">
   <div class="wrap">
-    <h2>La parole à ceux qui ont déjà commencé</h2>
-    <p class="sub">Des témoignages réels, consentis — jamais de faux témoignage, jamais de chiffre inventé. La confiance ne se fabrique pas.</p>
-    <div class="testi">
-      <div class="card">
-        <div class="quote">« J'ai reçu mon compte en 2 jours avec toutes les preuves. Le suivi sur la niche m'a permis de lancer mes premières vidéos sans me demander par où commencer. »</div>
-        <div class="who">— Prénom, Côte d'Ivoire <i>(témoignage à remplacer par un vrai témoignage client)</i></div>
-      </div>
-      <div class="card">
-        <div class="quote">« J'ai compris enfin comment les gains étaient versés : Payoneer est officiel, mon compte est à mon nom, pas d'intermédiaire. Ça rassure. »</div>
-        <div class="who">— Prénom, Bénin <i>(témoignage à remplacer par un vrai témoignage client)</i></div>
-      </div>
-      <div class="card">
-        <div class="quote">« On m'a dit la vérité sur mon cas avant que je paie. C'est la première fois que je tolère une offre comme ça. »</div>
-        <div class="who">— Prénom, Cameroun <i>(témoignage à remplacer par un vrai témoignage client)</i></div>
-      </div>
+    <h2>Choisis ta formule</h2>
+    <p class="sub">Le compte livré est le même dans les trois formules. Ce qui change, c'est l'aide que tu reçois ensuite.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th class="first" scope="col">Ce qui est inclus</th><th scope="col">Essentiel</th><th class="hot" scope="col">Lancement<br><small>Recommandé</small></th><th scope="col">Accompa&shy;gnement</th></tr></thead>
+        <tbody>
+          <tr><td class="first"><b>Prix, payé une seule fois</b></td><td class="prix">25 000 FCFA</td><td class="prix hot">49 000 FCFA</td><td class="prix">99 000 FCFA</td></tr>
+          <tr><td class="first">Compte créé sur ton e-mail neuf</td><td>✅</td><td class="hot">✅</td><td>✅</td></tr>
+          <tr><td class="first">Profil soigné et double authentification</td><td>✅</td><td class="hot">✅</td><td>✅</td></tr>
+          <tr><td class="first">Preuves de création et guide PDF</td><td>✅</td><td class="hot">✅</td><td>✅</td></tr>
+          <tr><td class="first">Atelier niche de 30 minutes</td><td>➖</td><td class="hot">✅</td><td>✅</td></tr>
+          <tr><td class="first">Plan de contenu sur 30 jours</td><td>➖</td><td class="hot">✅</td><td>✅</td></tr>
+          <tr><td class="first">3 scripts prêts à tourner</td><td>➖</td><td class="hot">✅</td><td>✅</td></tr>
+          <tr><td class="first">Suivi WhatsApp pendant 30 jours</td><td>➖</td><td class="hot">✅</td><td>✅</td></tr>
+          <tr><td class="first">Suivi hebdomadaire et analyse de tes statistiques</td><td>➖</td><td class="hot">➖</td><td>✅</td></tr>
+          <tr><td class="first">Premières vidéos créées ensemble, ou formation aux outils IA</td><td>➖</td><td class="hot">➖</td><td>✅</td></tr>
+          <tr><td class="first">Aide au dépôt de candidature, si tu vis dans un pays ouvert</td><td>➖</td><td class="hot">➖</td><td>✅</td></tr>
+        </tbody>
+      </table>
     </div>
-    <p class="proof-note">📦 <b>Preuve de livraison</b> : chaque compte est livré avec captures de preuve de création, guide de démarrage et accès sécurisé.</p>
+    <p class="justify">Creator Rewards ne paie pas les vues des personnes qui vivent en Afrique. Aucun gain n'est garanti.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px;">
+      <a class="btn-ghost" href="#" data-geniuspay="essentiel">Essentiel : 25 000 FCFA</a>
+      <a class="btn-wa2" href="#" data-geniuspay="lancement">Lancement : 49 000 FCFA</a>
+      <a class="btn-ghost" href="#" data-geniuspay="accompagnement">Accompagnement : 99 000 FCFA</a>
+    </div>
   </div>
 </section>
 
@@ -392,48 +258,13 @@
 <section id="faq" class="faq" style="padding-top:0;">
   <div class="wrap">
     <h2>Questions fréquentes</h2>
-    <p class="sub">Les réponses honnêtes, avant que tu poses la question.</p>
-
-    <details>
-      <summary>Est-ce légal et conforme aux règles de TikTok ?</summary>
-      <p>Oui. Nous sommes un service indépendant de création et d'accompagnement. Nous créons un compte TikTok selon les conditions du service, à partir d'un email neuf fourni par le client, et nous accompagnons jusqu'à la candidature au programme. Nous ne vendons pas d'influence, ni de données, ni de comptes pré-existants.</p>
-    </details>
-    <details>
-      <summary>Le compte sera-t-il vraiment à mon nom ?</summary>
-      <p>Oui, à 100 %. Le compte est créé avec tes informations, sécurisé, et les preuves te sont remises. Après livraison, tu changes le mot de passe avec notre guide et le compte est entièrement à toi — pour toujours.</p>
-    </details>
-    <details>
-      <summary>Je serai vraiment payé par TikTok ? Quelles sont les deux routes ?</summary>
-      <p>Il y a deux routes, et on vérifie la tienne avec toi avant que tu paies : <b>(1) TikTok LIVE</b> — Payoneer, partenaire officiel, disponible dans 120+ pays dont la Côte d'Ivoire, le Bénin, le Cameroun et le Congo : retrait vers banque locale ou carte Mastercard, sans intermédiaire. <b>(2) Creator Rewards</b> — TikTok affiche PayPal pour les comptes France / USA / UK / Allemagne, avec informations fiscales dans l'app.</p>
-    </details>
-    <details>
-      <summary>Pourquoi un email neuf jamais utilisé ?</summary>
-      <p>Un email déjà lié à un compte TikTok (même supprimé) peut conserver l'ancien pays d'enregistrement. Un email neuf garantit un compte propre, créé dans le pays choisi, sans mélanger tes affaires personnelles. Si tu n'en as pas, dis-le-nous : on t'explique en 2 minutes.</p>
-    </details>
-    <details>
-      <summary>Mes vues depuis l'Afrique comptent-elles ?</summary>
-      <p>Seules les vues venant des pays éligibles sont payées. C'est pourquoi ton contenu doit parler au public du pays de ton compte — langue, sujets, horaires. C'est intégré dans le plan de contenu des formules Lancement et Accompagnement.</p>
-    </details>
-    <details>
-      <summary>En combien de temps je peux être payé ?</summary>
-      <p>Ça dépend de ta régularité : vidéos originales de plus d'1 minute, 1 à 2 par jour, dans une niche qui parle au public du pays choisi. Certains atteignent les seuils en 30-60 jours, d'autres prennent plus de temps. L'accompagnement existe pour raccourcir ce chemin.</p>
-    </details>
-    <details>
-      <summary>Quels sont les frais (Payoneer, TikTok) ?</summary>
-      <p>Le prix de la formule est tout ce que tu paies à nous — pas de frais cachés. Ensuite, les frais sont ceux des services officiels eux-mêmes : Payoneer et PayPal appliquent leurs propres tarifs de retrait, et TikTok applique les conditions de son programme. <b>Aucune commission sur tes gains.</b></p>
-    </details>
-    <details>
-      <summary>Et si mon cas ne permet pas le paiement ?</summary>
-      <p>On vérifie ton cas <b>avant</b> que tu paies : âge, informations fiscales, disponibilité de la route de paiement. Si ta situation ne permet pas le paiement dans le pays choisi, on te le dit et on t'oriente — sans engagement.</p>
-    </details>
-    <details>
-      <summary>Comment je paie ? Est-ce sécurisé ?</summary>
-      <p>Via <b>GeniusPay</b> (Mobile Money : Wave, Orange, MTN, Moov) avec <b>SasPay</b> en secours. Tu paies sur un lien de paiement sécurisé du prestataire, et tu reçois une référence de commande. Aucun paiement par transfert « j'envoie et j'espère ».</p>
-    </details>
-    <details>
-      <summary>Quelle garantie si je ne suis pas satisfait ?</summary>
-      <p>Le compte est livré avec preuves de création, guide et accès sécurisé. Si la création n'est pas livrée comme convenu, on reprend le dossier avec toi — et on ne te laisse pas sans solution. Notre intérêt est que tu démarres, pas de te prendre ton argent pour rien.</p>
-    </details>
+    <p class="sub">Les réponses à lire avant de payer.</p>
+    <details><summary>Est-ce que je vais gagner de l'argent avec ce compte ?</summary><p>On ne peut pas te le promettre. Creator Rewards, le programme qui paie les vues, demande de vivre dans un pays ouvert par TikTok, et aucun pays d'Afrique ne l'est aujourd'hui. Les autres programmes ont leurs propres conditions, fixées par TikTok.</p></details>
+    <details><summary>Le compte sera-t-il à moi ?</summary><p>Oui. Il est créé avec ton e-mail et tes informations. À la livraison, tu changes le mot de passe avec notre guide.</p></details>
+    <details><summary>Pourquoi un e-mail neuf ?</summary><p>L'e-mail ne doit jamais avoir servi sur TikTok, pour que ton compte parte de zéro. C'est toi qui le crées et qui le gardes. Si tu ne sais pas comment faire, écris-nous et on t'explique.</p></details>
+    <details><summary>Comment je paie ?</summary><p>Avec GeniusPay, par Mobile Money ou carte bancaire. Tu paies sur la page sécurisée de GeniusPay et tu reçois une référence de commande.</p></details>
+    <details><summary>Et si je change d'avis, ou si la création échoue ?</summary><p>Tu peux annuler tant que la création de ton compte n'a pas commencé. Si on n'arrive pas à créer ton compte, tu es remboursé. On répond à ta demande sous 48 h et le remboursement est versé sous 14 jours.</p></details>
+    <details><summary>Êtes-vous TikTok ?</summary><p>Non. TikTok Kit 2027 est un service indépendant, sans lien avec TikTok.</p></details>
   </div>
 </section>
 
@@ -441,35 +272,38 @@
 <section style="padding-top:0;">
   <div class="wrap">
     <div class="final">
-      <h2>Prêt à créer ton compte éligible ?</h2>
-      <p>Écris-nous sur WhatsApp avec ton pays préféré (France, USA, UK ou Allemagne). On te répond avec la formule adaptée à ton cas — sans engagement, sans pression, et en te disant la vérité si ton profil n'est pas adapté.</p>
-      <a class="btn-wa2" href="https://wa.me/2250170670704?text=Salut%20!%20Je%20veux%20cr%C3%A9er%20mon%20compte%20TikTok%20%C3%A9ligible.%20Voici%20mon%20pays%20%3A%20" target="_blank">💬 Démarrer sur WhatsApp</a>
+      <h2>Une question avant de commander ?</h2>
+      <p>Écris-nous sur WhatsApp. On te dit quelle formule convient à ton cas, et si le service n'est pas fait pour toi, on te le dit aussi.</p>
+      <a class="btn-wa2" href="https://wa.me/2250170670704?text=Salut%20!%20J'ai%20une%20question%20sur%20le%20TikTok%20Kit%202027." target="_blank" rel="noopener">💬 Écrire sur WhatsApp</a>
     </div>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    TikTok Kit 2027 — Service indépendant de création et d'accompagnement. Non affilié à TikTok.<br>
-    Les revenus TikTok dépendent de l'acceptation au programme Creator Rewards et des vues qualifiées générées.
+    TikTok Kit 2027 est un service indépendant de création et d'accompagnement, non affilié à TikTok.<br>
+    Aucun gain n'est garanti. La rémunération dépend de TikTok et de ton pays de résidence.
   </div>
 </footer>
 
-<!-- ============ Barre WhatsApp fixe (mobile) ============ -->
+<!-- ============ Barre fixe (mobile) ============ -->
 <div class="sticky-wa">
-  <div class="lbl"><b>Compte TikTok éligible 🇫🇷🇺🇸</b>Je te réponds personnellement</div>
-  <a href="https://wa.me/2250170670704?text=Bonjour%20!%20Je%20viens%20de%20la%20page%20TikTok%20%C3%A9ligible.%20Je%20veux%20cr%C3%A9er%20mon%20compte.%20Quel%20pack%20me%20conseilles-tu%20%3F" target="_blank">💬 WhatsApp</a>
+  <div class="lbl"><b>À partir de 25 000 FCFA</b>Livré sous 48 h</div>
+  <a href="#offres">Voir les formules</a>
 </div>
 
 <script>
-  /* ============ CONFIG META PIXEL (Facebook Ads) ============
-     1) Crée un pixel dans Meta Events Manager.
-     2) Colle son ID ci-dessous entre les guillemets.
-     3) Teste les événements (PageView, ViewContent, InitiateCheckout, Contact).
-     Tant que l'ID est vide, rien ne se charge (page rapide, aucun tracking). */
-  var META_PIXEL_ID = (window.TKK2027_CONFIG || {}).metaPixelId || '';
-
-  if (META_PIXEL_ID) {
+  /* ============ PIXEL META ============
+     Le numéro vient de l'onglet « Pixel » de l'admin (table tkk2027_public_settings).
+     S'il n'y en a pas, la page prend metaPixelId dans /js/config.js.
+     Les événements déclenchés avant le chargement attendent dans pixelQueue. */
+  var pixelQueue = [], pixelReady = false;
+  function trackEvent(name, data){
+    if (!pixelReady) { pixelQueue.push([name, data]); return; }
+    try { fbq('track', name, data || {}); } catch(e){}
+  }
+  function startPixel(id){
+    if (pixelReady || !/^\d{10,20}$/.test(id || '')) return;
     !function(f,b,e,v,n,t,s){
       if(f.fbq) return; n=f.fbq=function(){ n.callMethod ?
       n.callMethod.apply(n,arguments) : n.queue.push(arguments) };
@@ -477,12 +311,21 @@
       n.queue=[]; t=b.createElement(e); t.async=!0; t.src=v;
       s=b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t,s);
     }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', META_PIXEL_ID);
+    fbq('init', id);
     fbq('track', 'PageView');
+    pixelReady = true;
+    pixelQueue.splice(0).forEach(function(e){ trackEvent(e[0], e[1]); });
   }
-  function trackEvent(name, data){
-    if (typeof fbq === 'function') { try { fbq('track', name, data || {}); } catch(e){} }
-  }
+  (function(){
+    var cfg = window.TKK2027_CONFIG || {}, fallback = String(cfg.metaPixelId || '').trim();
+    if (!cfg.supabaseUrl || !window.fetch) { startPixel(fallback); return; }
+    var timer = setTimeout(function(){ startPixel(fallback); }, 1500);
+    fetch(cfg.supabaseUrl + '/rest/v1/tkk2027_public_settings?key=eq.meta_pixel_id&select=value', { headers: { apikey: cfg.supabaseAnonKey } })
+      .then(function(r){ return r.ok ? r.json() : []; })
+      .then(function(rows){ return String((rows[0] && rows[0].value) || '').trim(); })
+      .catch(function(){ return ''; })
+      .then(function(id){ clearTimeout(timer); startPixel(/^\d{10,20}$/.test(id) ? id : fallback); });
+  })();
 
   /* ============ UTM : la provenance voyage jusqu'à WhatsApp ============ */
   (function(){
@@ -506,9 +349,9 @@
 
   /* ============ Événements de conversion ============ */
   var PRIX = { essentiel:25000, lancement:49000, accompagnement:99000 };
-  document.querySelectorAll('[data-geniuspay],[data-saspay]').forEach(function(btn){
+  document.querySelectorAll('[data-geniuspay]').forEach(function(btn){
     btn.addEventListener('click', function(){
-      var pack = btn.getAttribute('data-geniuspay') || btn.getAttribute('data-saspay');
+      var pack = btn.getAttribute('data-geniuspay');
       trackEvent('InitiateCheckout', { content_name: pack, value: PRIX[pack] || 0, currency: 'XOF' });
     });
   });
