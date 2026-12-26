@@ -2,190 +2,610 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mon compte — TikTok Kit 2027</title>
-<meta name="description" content="Ton espace TikTok Kit 2027 : ta formule, tes paiements et le suivi de la création de ton compte TikTok éligible.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon espace TikTok Kit</title>
+<meta name="description" content="Ton espace TikTok Kit 2027 : connexion, avancement de ton dossier, formule, paiements et documents.">
+<link rel="icon" href="data:image/png;base64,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">
+<!--SCRIPTS-->
 <script src="/js/config.js"></script>
 <script src="/js/supabase.js"></script>
 <script src="/js/auth.js"></script>
+<!--/SCRIPTS-->
 <style>
-  *{box-sizing:border-box}
-  body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#0b0f16;color:#e8ecf3;line-height:1.55}
-  a{color:#3ddc84}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 18px 60px}
-  header{border-bottom:1px solid #1e293b;padding:16px 0}
-  header .wrap{display:flex;justify-content:space-between;align-items:center;padding-bottom:0}
-  .logo{font-weight:800;font-size:20px;color:#fff;text-decoration:none}
-  .logo span{color:#fe2c55}
-  .topbtn{background:#1e2a3d;color:#fff;border:1px solid #2b3b52;border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none;display:inline-block}
-  h1{font-size:28px;margin:26px 0 6px}
-  h2{font-size:20px;margin:26px 0 10px}
-  .sub{color:#9fb0c3;margin-top:0}
-  .card{background:#121a28;border:1px solid #1e293b;border-radius:16px;padding:20px;margin:16px 0}
-  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-  @media(max-width:760px){.grid2,.grid4{grid-template-columns:1fr}}
-  label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
-  input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #2b3b52;background:#0d1420;color:#fff;font-size:15px}
-  .btn{display:inline-block;background:#25d366;color:#052e16;font-weight:800;border:none;border-radius:999px;padding:13px 22px;font-size:15px;cursor:pointer;text-decoration:none;margin:6px 6px 6px 0}
-  .btn:disabled{opacity:.55;cursor:wait}
-  .btn-pink{background:#fe2c55;color:#fff}
-  .btn-dark{background:#1e2a3d;color:#fff;border:1px solid #33475f}
-  .btn-small{padding:8px 14px;font-size:13px}
-  .msg{border-radius:12px;padding:12px 16px;margin:14px 0;display:none}
-  .msg.err{background:#3a1414;border:1px solid #7f1d1d;color:#fecaca;display:block}
-  .msg.ok{background:#0f2e1d;border:1px solid #166534;color:#bbf7d0;display:block}
-  .msg.info{background:#172554;border:1px solid #1d4ed8;color:#bfdbfe;display:block}
-  .badge{display:inline-block;border-radius:999px;padding:3px 12px;font-size:12px;font-weight:800;background:#1e2a3d;color:#cbd5e1}
-  .badge.paye,.badge.livré{background:#14532d;color:#bbf7d0}
-  .badge.attente{background:#713f12;color:#fde68a}
-  .badge.echec{background:#7f1d1d;color:#fecaca}
-  .badge.admin{background:#fe2c55;color:#fff}
-  .steps{list-style:none;padding:0;margin:10px 0}
-  .steps li{padding:9px 12px;border:1px solid #1e293b;border-radius:10px;margin:7px 0;background:#0d1420;color:#8fa3ba}
-  .steps li.done{color:#e8ecf3;border-color:#166534}
-  .steps li.done::before{content:"✓ ";color:#25d366;font-weight:900}
-  .steps li.todo::before{content:"○ "}
-  table{width:100%;border-collapse:collapse;font-size:14px}
-  th,td{border-bottom:1px solid #1e293b;padding:9px 8px;text-align:left;vertical-align:top}
-  th{color:#9fb0c3;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
-  .stat-num{font-size:26px;font-weight:900}
-  .stat-lab{color:#9fb0c3;font-size:13px}
-  pre{background:#0d1420;border:1px solid #1e293b;border-radius:10px;padding:12px;overflow:auto;font-size:12px;max-height:320px}
-  details summary{cursor:pointer;font-weight:700}
-  .note{background:#172554;border:1px solid #1d4ed8;border-radius:12px;padding:12px 16px;margin:12px 0}
-  .hidden{display:none!important}
-  .tabs{display:flex;gap:8px;margin-bottom:6px}
-  .tabs button{flex:1;padding:12px;border-radius:12px;border:1px solid #2b3b52;background:#0d1420;color:#9fb0c3;font-weight:800;cursor:pointer}
-  .tabs button.on{background:#25d366;color:#052e16;border-color:#25d366}
-  .rowline{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-  .rowline select{width:auto}
+:root{color-scheme:light;--ink:#0f172a;--muted:#475569;--navy:#0f172a;--cyan:#25f4ee;--pink:#fe2c55;--press:#df1842;--line:rgba(15,23,42,.1);--accent:#0e9aa7;--ok:#047857;--warn:#b45309;--glass:#fff;--strong:rgba(255,255,255,.92);--r:20px;--shadow:0 12px 32px rgba(15,23,42,.07)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#f4f5f9;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(28px,3.4vw,38px);line-height:1.1;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:19px;letter-spacing:-.01em;line-height:1.25}
+a{color:var(--navy)}
+.muted{color:var(--muted);font-size:14px}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:8px 20px;line-height:1.3;text-align:center;border-radius:13px;border:1px solid var(--line);background:#fff;font-weight:650;cursor:pointer;text-decoration:none;color:var(--ink)}
+.btn:hover{border-color:var(--navy)}
+.btn.main{border:0;color:#fff;background:var(--press)}
+.btn.main:hover{background:#c01038}
+.btn:disabled{opacity:.6;cursor:wait}
+.link{border:0;background:none;padding:10px 0;color:var(--navy);font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.brand,.brand img{display:block}
+label{display:block;font-weight:600;font-size:14px;margin:16px 0 6px}
+input,select{width:100%;height:48px;padding:0 14px;border-radius:13px;border:1px solid #b6bccb;background:#fff}
+.pw{position:relative}.pw input{padding-right:92px}
+.pw button{position:absolute;right:4px;top:4px;height:40px;padding:0 12px;border:0;border-radius:10px;background:none;color:var(--navy);font-size:14px;font-weight:600;cursor:pointer}
+.err{color:#be123c;font-size:14px;margin-top:12px}.err:empty{display:none}
+.notice{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-bottom:18px;padding:13px 18px;border-radius:14px;background:#d9f3ea;color:#065f46;font-size:15px}
+.notice.bad{background:#fde3e8;color:#9f1239}.notice.info{background:#d5f8f7;color:var(--navy)}
+.notice a{color:inherit;font-weight:700}
+
+/* Connexion */
+.auth{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+.scene{position:relative;overflow:hidden;color:#fff;background:var(--navy);padding:clamp(22px,3vw,44px);display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.scene>svg{position:absolute;inset:0;width:100%;height:100%}
+.scene>*:not(svg){position:relative}
+.scene h1{font-size:clamp(32px,4vw,52px);line-height:1.05;max-width:13ch;margin-top:clamp(20px,6vh,72px)}
+.scene .lead{margin-top:14px;max-width:38ch;color:#d6dbe8;font-size:17px}
+.trail{list-style:none;margin:0;padding:8px 20px;border-radius:18px;background:rgba(15,23,42,.88);max-width:440px}
+.trail li{display:flex;gap:14px;padding:11px 0;align-items:flex-start}
+.trail li+li{border-top:1px solid rgba(255,255,255,.14)}
+.trail b{display:block;font-size:15px}.trail small{font-size:14px;color:#c3cad9}
+.trail svg{flex:none;width:24px;height:24px;margin-top:1px}
+.panel{display:grid;place-items:center;padding:32px clamp(18px,4vw,56px)}
+.panel form{width:100%;max-width:410px}
+.panel .btn{width:100%;margin-top:20px}
+.panel .btn.alt{margin-top:10px}
+.pick{margin-top:18px;padding:12px 16px;border-radius:13px;background:#d5f8f7;font-size:15px}
+.sep{margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:0 16px;justify-content:space-between;align-items:center}
+
+/* Espace */
+.app{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh}
+aside{position:sticky;top:0;height:100vh;padding:26px 16px;display:flex;flex-direction:column;gap:24px;background:#fff;border-right:1px solid var(--line)}
+aside .brand{padding:0 8px}
+nav{display:grid;gap:4px}
+nav a{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 12px;border-radius:13px;text-decoration:none;color:var(--muted);font-weight:600;font-size:15px}
+nav a svg{width:21px;height:21px;flex:none}
+nav a:hover{background:#f4f5f9}
+nav a[aria-current]{background:var(--navy);color:#fff}nav a[aria-current] svg{color:var(--cyan)}
+.foot{margin-top:auto;display:grid;gap:8px}
+.foot .btn{font-size:15px}
+main{padding:26px clamp(16px,3vw,40px) 60px;max-width:1240px;width:100%;margin:0 auto;align-self:start}
+.top{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between;align-items:center;margin-bottom:20px}
+.card{background:var(--glass);border:1px solid #e6e8ef;border-radius:var(--r);box-shadow:var(--shadow);padding:22px 24px}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start;margin-top:18px}
+.stack{display:grid;gap:18px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);border-radius:24px;overflow:hidden;background:var(--navy);color:#fff;min-height:330px;box-shadow:0 18px 44px rgba(15,23,42,.2)}
+.hero .say{padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:12px}
+.hero h1{font-size:clamp(26px,2.9vw,36px)}
+.hero p{color:#d6dbe8;max-width:44ch}
+.hero .btn{margin-top:8px;border:0}
+.hero .btn.ghost{background:rgba(255,255,255,.14);color:#fff}
+.acts{display:flex;flex-wrap:wrap;gap:0 10px}
+.climb{position:relative;min-height:250px}
+.climb svg{position:absolute;inset:0;width:100%;height:100%}
+.pt{position:absolute;width:30px;height:30px;margin:-15px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:700;background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.pt.done{background:var(--cyan);color:var(--navy)}
+.pt.now{width:42px;height:42px;margin:-21px;font-size:17px;background:var(--press);color:#fff;border-color:#fff;box-shadow:0 0 0 7px rgba(254,44,85,.35)}
+.steps{list-style:none;margin:14px 0 0;padding:0}
+.steps li{position:relative;display:flex;gap:14px;padding:0 0 18px;color:var(--muted)}
+.steps li:last-child{padding-bottom:0}
+.steps li:not(:last-child)::before{content:"";position:absolute;left:12px;top:26px;bottom:0;width:2px;background:#d5d9e3}
+.steps li.done:not(:last-child)::before{background:var(--navy)}
+.steps i{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid #b6bccb;background:#fff;display:grid;place-items:center;font:700 13px/1 inherit;font-style:normal}
+.steps .done i{background:var(--navy);border-color:var(--navy);color:var(--cyan)}
+.steps .now i{background:var(--press);border-color:var(--press);color:#fff}
+.steps .done b,.steps .now b{color:var(--ink)}
+.steps b{display:block;font-weight:650}.steps small{font-size:14px}
+.pill{display:inline-block;padding:3px 11px;border-radius:99px;font-size:13px;font-weight:700;background:#e2e8f0;color:#334155;white-space:nowrap}
+.pill.ok{background:#d3f2e6;color:#065f46}.pill.warn{background:#fdeccb;color:#92400e}.pill.bad{background:#fde3e8;color:#9f1239}
+.note{white-space:pre-line;margin-top:10px;font-size:17px}
+.big{font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1.15}
+.ticks{margin:14px 0 0;padding:0;list-style:none}
+.ticks li{padding:7px 0 7px 28px;position:relative}
+.ticks li::before{content:"";position:absolute;left:4px;top:13px;width:12px;height:6px;border:solid var(--pink);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
+.packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px;border:0;padding:0}
+.packs label{margin:0;padding:16px;border-radius:16px;border:2px solid #dfe2ea;background:#fff;cursor:pointer;font-weight:400}
+.packs label:has(:checked){border-color:var(--pink);background:#fff3f5}
+.packs label:has(:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+.packs input{position:absolute;opacity:0;width:1px;height:1px}
+.packs b{display:block;font-size:16px}.packs .big{font-size:22px;margin:4px 0 6px}
+.lines{margin-top:8px}
+.line{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;align-items:center;padding:15px 0;border-top:1px solid var(--line)}
+.line:first-child{border-top:0}
+.line>div:first-child{flex:1 1 210px;overflow-wrap:anywhere}
+.line .btn{min-height:44px;padding:0 16px;font-size:15px}
+.line strong{font-size:18px;white-space:nowrap}
+dl{margin:12px 0 0;display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:9px 20px}
+dt{color:var(--muted);font-size:14px}dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;align-items:start}
+.wide{margin-top:18px}
+.gap{margin-top:18px}
+.maker{max-width:680px}.maker h2{margin-top:30px}.maker>h2:first-child{margin-top:0}
+.maker .btn.main{width:100%}
+.ask{width:100%;margin-top:18px}.ask[aria-pressed=true]{border-color:var(--navy);background:var(--navy);color:#fff}
+.tick{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:15px;margin-top:16px;cursor:pointer}.tick input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--press)}
+.opts{border:0;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.opts legend{font-weight:600;font-size:14px;margin-bottom:8px;padding:0}.opts p{grid-column:1/-1;font-size:14px;color:var(--muted);margin-top:6px}
+.opts label{margin:0;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;padding:8px 14px;border-radius:13px;border:2px solid #dfe2ea;background:#fff;font-size:15px;cursor:pointer;line-height:1.3}
+.opts input{position:absolute;opacity:0;width:1px;height:1px}
+.opts label:has(:checked){border-color:var(--pink);background:#fff3f5}.opts label:has(:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+.tag{flex:none;padding:2px 9px;border-radius:99px;background:#d5f8f7;font-size:13px;font-weight:700}
+.ideas{display:grid;gap:10px;margin-top:14px}.ideas button{display:block;width:100%;text-align:left;padding:11px 14px;border-radius:13px;border:2px solid #dfe2ea;background:#fff;cursor:pointer}
+.ideas button[aria-pressed=true]{border-color:var(--pink);background:#fff3f5}.ideas b,.ideas span{display:block}
+.at{position:relative}.at input{padding-left:34px}.at::before{content:"@";position:absolute;left:14px;top:11px;color:var(--muted)}
+details{margin-top:22px;border-top:1px solid var(--line);padding-top:8px}summary{cursor:pointer;font-weight:600;padding:10px 0}
+@media(max-width:940px){
+ .auth{grid-template-columns:minmax(0,1fr)}
+ .scene{padding:20px 20px 30px;gap:0}.scene h1{margin-top:26px;font-size:32px;max-width:16ch}.scene .lead{font-size:16px;margin-top:10px}.trail{display:none}.scene>svg{opacity:.32}
+ .panel{padding:28px 18px 48px;place-items:start center}
+ .app{display:block;padding-bottom:78px}
+ aside{position:static;height:auto;flex-direction:row;align-items:center;justify-content:space-between;padding:12px 16px;border:0}
+ aside .brand{padding:0}.foot{margin:0;display:flex}.foot .btn{min-height:44px;padding:0 14px}.foot .out{display:none}
+ nav{position:fixed;z-index:9;inset:auto 0 0;grid-template-columns:repeat(5,1fr);gap:0;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid var(--line)}
+ nav a{flex-direction:column;justify-content:center;gap:3px;min-height:54px;padding:0;font-size:12px}
+ nav a[aria-current]{background:var(--navy)}
+ main{padding-top:12px}
+ .grid{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:720px){.hero{grid-template-columns:minmax(0,1fr)}.climb{min-height:200px}.hero .acts,.hero .acts .btn{width:100%}.card{padding:20px 18px}}
 </style>
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <a class="logo" href="/">TikTok Kit <span>2027</span></a>
-    <span>
-      <a class="topbtn" href="/">← Retour au site</a>
-      <button class="topbtn hidden" id="btnLogout" type="button">Se déconnecter</button>
-    </span>
+
+<section class="auth" id="auth" hidden>
+  <div class="scene">
+    <svg viewBox="0 0 800 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs><linearGradient id="peak" x2="0" y2="1"><stop stop-color="#25f4ee"/><stop offset="1" stop-color="#fe2c55"/></linearGradient></defs>
+      <path fill="#0f172a" d="M0 0h800v900H0z"/>
+      <path fill="#1c2742" d="M0 640 130 520l90 70 150-190 120 130 90-70 220 200v300H0z"/>
+      <path fill="url(#peak)" d="M250 900 560 330l240 330v240z"/>
+      <path fill="#0f172a" fill-opacity=".34" d="M560 330 520 480l50 90-60 120 40 210h250V660z"/>
+      <path fill="#fff" d="m560 330-92 170 40-22 22 40 34-52 40 34 30-32z"/>
+      <path fill="#28355a" d="M0 720 170 610l130 130 160-60 340 150v70H0z"/>
+      <path fill="#1c2742" d="m170 610 40 110-60 60 90 120h220l-160-160z"/>
+      <path fill="#0f172a" d="M0 850c160-50 300 10 440-14s250-30 360 4v60H0z"/>
+      <path d="M560 330v-62" stroke="#fff" stroke-width="5"/><path fill="#fe2c55" d="m562 268 58 18-58 20z"/>
+    </svg>
+    <div>
+      <a class="brand" href="/"><img src="data:image/png;base64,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" alt="TikTok Kit 2027" width="184" height="40"></a>
+      <h1>Ton dossier, étape par étape</h1>
+      <p class="lead">Un seul endroit pour payer ta formule, envoyer tes informations et suivre la création de ton compte.</p>
+    </div>
+    <ol class="trail" id="trail"></ol>
   </div>
-</header>
-<div class="wrap">
-  <div class="msg" id="globalMsg"></div>
+  <div class="panel">
+    <form id="fLogin" novalidate>
+      <h1>Connexion</h1>
+      <p class="muted">Retrouve ton dossier là où tu l'as laissé.</p>
+      <p class="pick" data-pick hidden></p>
+      <label for="liEmail">E-mail</label><input id="liEmail" type="email" autocomplete="email" required>
+      <label for="liPass">Mot de passe</label>
+      <div class="pw"><input id="liPass" type="password" autocomplete="current-password" required><button type="button" data-eye="liPass">Afficher</button></div>
+      <button class="link" type="button" data-auth="forgot">Mot de passe oublié ?</button>
+      <p class="err" role="alert"></p>
+      <button class="btn main" style="margin-top:8px">Se connecter</button>
+      <div class="sep"><p class="muted">Première visite ?</p><button class="btn alt" type="button" data-auth="signup">Créer mon compte</button></div>
+    </form>
+    <form id="fSignup" novalidate hidden>
+      <h1>Créer mon compte</h1>
+      <p class="muted">Une minute suffit. Tu paies ensuite, depuis ton espace.</p>
+      <p class="pick" data-pick hidden></p>
+      <label for="suName">Nom complet</label><input id="suName" autocomplete="name" required>
+      <label for="suWa">Numéro WhatsApp</label><input id="suWa" type="tel" autocomplete="tel" placeholder="+225 07 00 00 00 00" required>
+      <label for="suEmail">E-mail</label><input id="suEmail" type="email" autocomplete="email" required>
+      <label for="suPass">Mot de passe</label>
+      <div class="pw"><input id="suPass" type="password" autocomplete="new-password" minlength="8" aria-describedby="suHint" required><button type="button" data-eye="suPass">Afficher</button></div>
+      <p class="muted" id="suHint" style="margin-top:6px">8 caractères minimum. N'utilise pas celui de ton compte TikTok.</p>
+      <p class="err" role="alert"></p>
+      <button class="btn main">Créer mon compte</button>
+      <div class="sep"><button class="btn alt" type="button" data-auth="login" style="margin-top:0">J'ai déjà un compte</button></div>
+    </form>
+    <form id="fForgot" novalidate hidden>
+      <h1>Mot de passe oublié</h1>
+      <p class="muted">Indique ton e-mail : tu recevras un lien pour en choisir un nouveau.</p>
+      <label for="foEmail">E-mail</label><input id="foEmail" type="email" autocomplete="email" required>
+      <p class="err" role="alert"></p>
+      <button class="btn main">Recevoir le lien</button>
+      <button class="btn alt" type="button" data-auth="login">Retour à la connexion</button>
+    </form>
+    <form id="fReset" novalidate hidden>
+      <h1>Nouveau mot de passe</h1>
+      <label for="rePass">Choisis ton nouveau mot de passe</label>
+      <div class="pw"><input id="rePass" type="password" autocomplete="new-password" minlength="8" required><button type="button" data-eye="rePass">Afficher</button></div>
+      <p class="err" role="alert"></p>
+      <button class="btn main">Enregistrer</button>
+    </form>
+  </div>
+</section>
 
-  <!-- ====== AUTH ====== -->
-  <section id="authView">
-    <h1>Bienvenue 👋</h1>
-    <p class="sub">Crée ton compte pour payer ta formule en toute sécurité et suivre l'avancement de ton compte TikTok depuis ton espace personnel.</p>
-    <div class="tabs">
-      <button type="button" id="tabLogin" class="on">J'ai déjà un compte</button>
-      <button type="button" id="tabSignup">Créer mon compte</button>
+<div class="app" id="app" hidden>
+  <aside>
+    <a class="brand" href="/"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXEAAABQCAYAAADvAEWDAAAxz0lEQVR4nO29eXxdV5Hv+6taax8NtnQ8xJKdERwTW7IdBifQNAEZuOQGHiHjMWFMX6bb3NyEprmvX/ft3KuogX5ANw9ugNANdDOFIT5JyAAdIAH7NCF0QkxCbEtxbCdxJlvyIEuWNZy9V9X7Y+19dDRakiV52t/PR5840j5rr1pn71q1alXVIkyAJlVbIIqS/1/Z390Q9RevJGtfJ+LqlfAqIspAdSLNHXsUCmtJnXuSVHcT0x8V+oveA4cLL5x9dh8ANG3YYAtr1zoQnSBCpaSknIrQuH9VJRABgGLDBttw4SvfAzIfUnEXmqqqOaoKRBG0WIRX4OM3d9xA8P3NZEDGgDIZSE+PqOpOcnoHKX+9dcGC5wAAqgZE7th2OCUlJWV0xta669cbrFvnAKCxa9+1hu0nqarylXAO0tsLFXFlSp79f08ko5UAEQWRQlXBbLiiAlxdDXews5uUvlU81PvFbeec81L5WKSkpKQcT4yuxGPrc8Wzzy7JzK38F5PNvl0HBiC9vQ4AgYj8Z080xX1ERBXC1ljOZqG9fc9K7+E/f6L+jF/ELiWHk0zglJSUE5sRSjzxf6/etWNNkJ1/N2WCM1xXtwNAxMwnvw4jqKpC1XFFhaUggB4+/Ld/WHzG36eKPCUl5XhjiBLPqZo8kXvNjh1rzILsz0F0mvT2RiC23uY+NXQXAQARVETADFtby1FX542bTj/ns8kYHes+pqSkpACATf6RW7/e5Inc617atYaCyp/DudOkr98ZZgs9VXUWMcJItfOgq6jNfubCXc8gT5Qq8pSUlOMGb4mrMgB9/c6di5CxW7iycpHr7XXEbE6YsMGZgsh7ypmdnZe10b4DH/zd0qXfz+l6k6d0szMlJeXYQiBCswi3EMkbdu74ha2tvTjq7o6I2aau3wSCiihZqyDqQxi95sGlS7c3A9RCJMe6dykpKacutknEthBFFz311Psr5mUvLnYejAzIwqVG5hCISItFCbLZOVH/wZtBdAlUT5DA+JSUlJMVam5u5p9eeqmpranZylWVy1xvn/oolJSh+GQmVThbXWWigYGLNi5b9tvUP56SknIsIQB4a2vrtcH8+d8pdnY6Tv3g46KAC+bO5fBQ169/1bjybc2aulRSUlKOHQQAF2/e8h+2pua1UU+PgMgc604d96gqBwG5vmj1/a9q3NKsyqkiT0lJORbYS/6wpZHZrEbPYRjRVIFPCHVBZZWJ+g9eDmDLxo0bGUCqxFNSUmYda+AuDyqqq8NDPY6JTKqLjowqiPsHiFUvBfCZwtq1qU88JSXlmGCN6louRjAiJ0oNwuMBRl8f2EnjFY+2LvkJ0e64GFi6mZCSkjKrWHZax2EIduLLWqVMAAIkggHmUNQ/FwCaAWpJA+tTUlJmGWtVVqK/H9ZnbaZMFGKoitog9j/ddGy7k5KScmpijRMLVZx49cCPMXEZcvSnc19KSsqxwxrnS4TP3oZm4rM5wScMIqgqhBIlftOx7E1KSsopimWZTeWtIFDpKIlBNX4CKvRYiQdpUGZKSsoxxBo3iyGFRBAVDDiHSmvB8AUCT0jrPFbiiPqPdU9SUlJOYayR2VGcBKDfRVhaW4Ol2Ro88PxLAIAqa6CqZQdOnCAhMgRviachPSkpKccQy7NUrZCZQc5hrmH8WcMr8Nq603D3zmfRuq8TgWFkjIGoQvUESTZKLHFrj3xtSkpKygwxa5Y4q8A6hUYOCqBx4Xw0LpyP3zz/Eu566hnsPdyL6owFE2GWunR0xJY4BgaOdU/GgjH6sma0WXsy154snAoyE7ycwzmZZDzlmTWfOBPBOIFR/2Q5VRgivPGs0/HKutPws+3P4KHnXsLhMMScwPqNz+O5mmJsidupRxjOxJaoYjDMaDJf7HQ+BGMpx6OhXK7p4nhY8o31DBxJyY43xoLBzSWdQFvHDAUIuRyjo4NQV6fI58u+k2ZC00ZOfk9T2DDzqibHaOogFNYK0BK3Mfg7QsuEnwPfXtwvAEPbHNou0KJH6rOimZFrJeQnK9lQ6Pp7HpgVTclE6AsjLF+0AH950QWl0HRRBcd+5ee7DuGeth3440sdMMyosCbe+Czf/DwuUBCRqgpZOu8r73jrzubmZm5pmfgDMYMQAJ1Xt+p8YnemI44AAKpMSv1d7Y2/AfKu/Nr5dctXg/msI1x7skAAtOb01cutC5c5NiFKZ2OLW1Qd/mbHjh3H7fIKXoEf6TljAJKtW72UKWwolxGAVon5bXv7E4cBDEsOabJAz7AXbalM9zOgTU0WhYKbjGLWXM5MRplrLmcof+R+K5r5SAo3UbYTaW/o53KGZuH9mT2fOBHYCYaHNDJRyeo+K1uD6/7k1Xj0hd342dYdeKn7ECoDC8MMVYnLnB8n1nlsiWs0FZ94k83W77tISSvhS9ge7QylRlzAbHfu373lKQCqcH8DBNeQRL55YiikfcmSp5fu3o1eJFYK8k6I/x9C8L7ya6Gyd9GirUv37kUPRrzsY0LzlzS+IVKtIeIkAeHo5FKxEHm+s2Pb5kn0YxyaDFCIyEV/rpz5i5LMAFRp4OBB+3IAu6fnXuPQ2JjJ7sdFSsggKWOsyqQodi3Eg2htLY7yKQPAzVvccA6prhoyATlxYMlaCrbGzwAU0XuVM58ulxEADnN/A4AnR8pYiEbectO0iFsOFfx99Pwr6qC8BsKrQHiZQOtZqRpQFUIXE54DzCY4+RXl8we8TKCJWLiUb3EKMFave4uormXoUlGax6QRwHucSqthuo82t2wrfWYMq5zQIsgD2pjLFFVekbF8gaieB9CZgM5nUCCKIjPtgegOBLSRHl//e0LejdZuIsPA6tzqjNJZkboIMJN+VywAkIo1sxQnzkQw4jCaD54AULJRSIQLzlyCVfWL8O87duFX257G4b4BVAQ2fuKOk5DEuL+GJmW0EQBdsODFaqeZ9US8aHo2ABTKGRRd+BUAN8R3coAqoBG8ZcYARnlJAYAkvtYhWeKTOkz89LlYGTQZkb3fZTJLp00uCuA0/AGA9yeTzjQ0DADDZaZ4rGYaAqBzO6Nahf0JKdcOHsLCUMihuZ3R0h5gH4Yo2SYLFKL5dctXi/K9IDqHSmOsIGOhLmqLQO9EDskSXcqeAZO0R6MWalsT1NT1XU+MGggUEGW2rC7c0rV32x2YpklNm5os9td9BODLRNyfMnEtbOClL626Ea/OyX89TLujVe/+JyPyOWrNF8dT5N76bXHamLtEDP8dAxeyCQBo3D4AYhgo4KLP6+p1t/Ui/J+0ueWF4QpX/TujaMw1wNB/FZW3ZcicCzIZf/iZIvnuGOR7xQpxkdNV7/4tXPR31NbyK21uZipfpedyjHzeWdG/QpB5v4kUUw1yc6oyaz5xin3iNM6kkVTgElVUBhYXN5yLV5+5GD974kk88cIeuPj3ovGzOcPG0riUolOmOPqEKH7BxvIVjfa7MYTVCFBLR3dMHI3x78mSyCUYfVNttuUaj2PqoyNoMtGW/VZHkdUr8Ozpja8SR/cR0WJVicdXIyJjRdwfHMw7DndsbsfWxgzQOtExIwBaXx9m+oDPMgeVIN80UQAV9zMAdxztBFpSvJ0LFojia2wtsyhEReAGiv6FgvGFnkn8vwGQMpNZYjhoES2+5WBj7kq0Nh5U3ATC0MkocV9EK6/8v2HsF1gB0UgRDUSDbQ62z4QMOPOBaqU3DJy/7jJ6omWLAkyJu6qpialQiCKSy01QewMXewEViIQhE0WiagEiEMSft0uxWw4WbN4ECh7Qxtz11NLy1VEtfYKDqqoiUugRl/Q07Hn10xyFs5axOWiJH/l+5S6WRTVz8GdvWIOd7fvx08db8XTHPlRYi8AYiAo0zgLV2VbmScbmwHGasqkwflakIPm6MYEH5QRiEpPBcU25JTKKTF6B1y5eeSEEPyWiOlWJVw9egau4R4Qr3nm4/fG9ABiti5KXjL1iSZ4Bfw8d5YBv5kAhUbtKeDoUAqiAYEHaOe0SA51wxawolNkEYFsJFT9/kfHuPBdCACUQiYrCDYQcVDTVFPu/QWi5umQlxyQKXFfl3g8TfAEucqIKEJiJApgAEBfrWYJIqAqCRgMhm2CplejfdNU1F2LLjzsUSkMnCA4RFSNRCUGoZGMDkAlYIt8FtoAqREIh+DoczkXOEBGs+Uq4et2TtLnlgYn66UdjuAIvia2ws2yJK7hsCTieITToYvHjfm79Qtxw8UV46KmnsXHLduzvPozqyozfHJVyt/IsvceJJc5TVOIKGy89aPgfxllhjPFdIgAIqqWTmRgWX4CGP2YghAqpGoZq3+6Llg4gf7R+zuEbYH0EVCnwIgMZG78pwwZm3O9lgnJ1EJAz8L6C0V4Gin3egmmPPhlt0w8ANskYfZkG1ligENbUrXg9K+5VwsKhCtxaVfc7sXppz0uP70fsMwcKfrCVfqwItzChqCoMeAdFJrIv9PgbqB+vHurvR4AMAq/wNR4/slAEwJoA6DDAmrKV1SaHqY+xgo1lYogL93BUvAfAI2B5yUU6zxi3FsBHmIjFzzikQIBwIGJjr9LG3EXU2vJgSXH7zUnRV19zuoTyVRYnAiEQEYMggOMo/HIE2UjKtYbxQWb7n8VFSkSBuDBkW3GWuOL/Z4D3KdbF4+gxgIKUmU0VoIDIQ06j+wxMK5j6IOFSgN7HHLw+UeRMME7VGZCyaosCv0Jjow4bBQMiIkIwbh1wBQQqVLayVagQWQLctlnziVNsiU/W8k9kS6JY3rD8XDScsRgPbt2OR7c/i4EwQlUm4zc+Z9Nfnmxs8qTS7hUADhw4ozdbv2+dQirBgxubqsIsCAFZBeIvYYhGJwL0KWVcjxEaj5SlGKixO5P7dL3U9hiAx0b0IN82pC9TgEbfAPMwN17rVOaWy+UPzBBHDi8D8T9jyCxFBOiLQvIx8tExZbKRsobWkjwPwAy7Ly9ZsqayWOwxzEb3ZoshduwYKLsmsdSm40EYV+YZgoFN4bwlDW+E0D1KmAfVoQpc5DcYMJcd6mrtREmBA4hl7t7bugPAjnHuoYlcnZ3oqq1vHDEZEagP2BQCCKdHKqsQLBTRDkb4eRZ8h1r9pmUZP9KVV90LsnlAKxRQQuzkYaNQuQzAgz6cD/CRIxANo0+yqchKNBARkVWowPv1b6Ctt99SJvSPZNW6B9gEbxYXORBZuNCB6JqB86/6R3oi/5jmcgYdHQAAB1QYDhiu9z4w/hGb12+ww105a9Z8QwbO/T5z5t3iQkcEwwQDiZQVF/avfPfSqpaWnQpwEkoZMX0hE4U/cioRdPSNTcvEkWo/E/47sb1SJHJU2rcCseBzs2uJRyOjUyYKl/nLF8ydg3e97lU4/5wz8evHtmL7C3tgjUFgbZzxOQv+ciJAFcZNxa1aiLrasXGsv1YvesXegA0GN7ygREQq2tm9e+svj9QzAJpd3Hg11JwPRLEyZQLk0LIzq7+8adOm8pCziVKaHWsXr/w4g+pEBERKqoiYqQaiD3Xubr17rAay9ctfNuxXft2q6Dm0p+3fJtAHk12y6l0QuRiqrzksfWfA8lxSRNlDmf2oa9ymhN9lnN6+b1/b9vLxmKSsCclKSbL1DR8C+GxVFSJlVY6IMVdFn+juaP3hUd5nCBJyAECydQ1vVeE7QagdrsBF3AYT9l/R2fV0F/yEVaaAvWU6b3HDm5TM2yDOocyKc+xu7tn91D4AqKlreL9hc65qZBXIxs8cAWBVgRLW1NY1NqsqE5EAIsyWReW+7vbWRzCxkMdB+gYCBBVfZ5HPU2v+OcC7QrxCrlPkAGyFoa35n7pVV93KpvIjEhUjEKzvl5JAzwMAFOr8Qj2fd7rmY9UY6HwPJFIQsUJ9P1203Vy98p+0kQzyHYRlVYZ2/HxAyf09YN4SP4IkqsomYzJOrwXwGDri/gCAwR6E/dfTlvxXvRDkN2jr4r9vhaFN+aKef/YNIvp2IqrV2EkuUGUTBFaipQB2IpcjipV4xeb8ZgCbjzRkCrCszP2LXyApKUiYLIlEbdwzJ295tmqnEMBD3ClTg2MXi0LxssWn4UNvb8Lmnc9h46at2HPgICozAZh5cPNzpmqbEHz7POX2R/PDGACOQXNH/4jaMT5XugDIEZB3EL2WrX2nJvumfuk68MIL4S2YvFVFQDOAFqmpa7jZkLleAXBsPDAZSFTcZpi/E/tw476UYADCoLljvO0MLKsAdiSWeNlnGw3QWszWNbwVRJ8jxQVIJriSbAAIC4noPCK6NFR347z6lV8/WNlzI3bt6h/Z5kRl9nlpNfUNf0ds/xdA8UwmYLIQV9xNxlyKad0gJdO7b1VHtt68GaR3A5gTWyZlLhS5v0Jx5d7Op3swqhLdGNeWo4vZBH+rJXE8KsXb4KNfwITriO2f+HSqUjOU7EMS8WpiXj3YNoM4gET9fQAeAZo4dl+NL1Uy/ttevceg5ToAZfHieecfGQB5QJuaSNHM0LZfAfoRjBhf9eEsaNQkZBTRwdeBzRmQSAjEqhSBDIOijdTSItrUZAmFSHfEk12GH5X+cB8znyYqykQEdRDgbYqcQSFfimO3T+T/BcBg8hDykoRJxvhQwidaOtzKq7aSybxeJYq/M1IAauGC4WMybrJPDsBjhyx2vC7Eqrbr2AQvl6joiMiowsEY5ij6Ku36bn9cT3zmmao7ZfS2/OuUhCSuPvdsLD97CX7zWBse2bwN/b39qKzwY6Yz5S6KLfGAp7zKHGvgHRGP1Wkd53MJya5+p0oYqroIIAY5BrSdOZjCLJojoMXV1DV8xRj730Wi0IdXISI2VeKKP51XdTi3a2yFqQCEiGVsVXqGA3YkseXxVTkD5IvZ+oYPE8w3QUqqIoPLLYqtMwCqkSZ3IqoG86eyfXMuQPaVl3d1/bG7rB8TpImBQpStX/FpYnOjivNRN4nMUvwN+s1lXV2bO8eQeUoQ0FOzeMt7ofw1gBIFzmU+8Puquerq3e2benEEK1iBHpUw9H0fDDFkY8sVUIe4sFchQqA5GK4wVZyIDJRkJDjykR2HpiZfi3gfNkCFlnFcVC0Kzg2PbvLuMeXdADCYOQk40dcaNhB1QjS46mClrUPvH5t2m/JdbtXVz4DMafChPsziAGAZlvNZtA3PlkeqDCbujLUxeZMCLcAw5zZDWdURkd0DAOUKO4k/H5W893tj2dszojXXsToFxVY4M8MV92BOxa0KkDVu9ixxMw2W+NA2B10smSDAW197PlYtPRuFR57AU88+DyhQkQl81ud0i+ltneMjeXtUyPhNKr809lv+mFR0inPFOL0777J1DV8lY6+LFYIF4IhtlWh0e3dt+P6uHbsGMNml9fgYIO+y9Y1vAdE3VSWujkYGICJi8vsg6IYiYDZVZcXTVCUKydgmqQy/jS5cgWHRDGMRR26QV+CNnyHiv1VJNhO9zKruAS5WXd3ZtakLQ33RR4M3/FQXMui7QGKlgAF13gfu7u2qOryua1drPyYy1qo8+AxQSYkPi06pYxNUq0ajGzzEhpmryxoFcYAwcjVTF/QImc09PUSAOpU3c7xdVPooQKz6wPCPGGD5sJv48WT15VIT1weAJFySgT1JxDlR7Pogm0GlvBzAs/GqNm5u7KgSPykRdNU1dQK3En4yYAWEyJJq9CwdpLYjtTO0zSZLoEgrc5exCZYjChMrPIKxFtHAN+mRH3RrU5OdtRBDIgKLgGdgzkj85aqK+tPmYd073oQdz76I3zz8BF7c3YFMJgNjeMhDetTdkNj4mnyi1YmBgo3JCADN1jXeQsZ8fNCiU0dsrbjo290dbR9GO2JlM20KnHxbyyqguJmISCGxAlchMqwq9xPpZ9CXeYKrw1pRyQH4NECVsTmeUYlCZnt5dvHKK7v2bL3Tu3rGv6+q/2Kz9Y2fJTL/069kYpnJWlH3k9qg+30vtLf2YYQvejokp4z/R+IrUiEyBuru6joN70brriKOcqzLkn1IFF8jiX7ufeJ8AwG1QJLFwqwqm1X0jiE+cQUzaKNv4siulMmgTU2WCoVQG3ONYL5GXFFBMAo4NsZIFD6zD7hXAUKh4IBmAgoQxRL2k3j8QipBBZFo14ib5ADkAVF0xSZ7sskuYDYI3ZLy647Imt2GNiFUuL9hE9RI5Dc2VTWCsQFH8nV6YX1fLNsEN8jXiqLAovgUqyZftjKREVc8xJb+2Y/BWplVS9w6xUy6b0pZnyAse9kZePmZi/H7x9vwyKNbcLinFxUVmZIbZHrcmAobnqRKnMjt7VjZl63Tm4cqcAixterczd0dbZ9AydKfzjWJ93PW1Ff+JyKsVHUuUeAgQyqyqes0vBOtbT41vQsHAXwxW9/QScT/ot4k9/1SVRW9AcCdwFqJ/cWjCQxANQiqDtbWNTYPVeDwk5a473W3t36o2yvuaZZ5CMkD6kDGQNyGgx1tV6A9Z4DWaZ0sD3W03Zr8T21947Ugqo1fIiFiJpFNBztaW8ZpY9rGQOGVnL7qkkUS4TYGzYWqxPkOAAhCuL5+a75nMLzwJgAtAOBXBjSkQVg2PnysXBl3dPiriPqHfEC929sxaodcN2Z/QWhqMlT4Rqgrr/4giD8BF8UKHBHbTAA38Ahq8BVFM6PQMjErPJczlG9x4eqr3mrJvFZcKCUr3AYW0cAP6I+3v5hkp7JPwJm9H5rhjVQiKhXWMtbgTy5YhQ++5//C6y9YBSN+EjGi0ybPSYn/iqLa+q3fJmOvVx/dYAAQsTEq7rNdHa2fwGDEw4woM4a8M9kYSnpGRKSk/+BrizRmUJpEmmxXe9t3VGQbwLGiI/aWtV5YtXD56UCLAHvHrDtJRP19Gt1MzDepunhjCiA2Vp27pbu99dpY1plU4MCgZmFARInPy9avfLP3xzZN88ncTRZYE8yfvyaLUTbNFVrl48SbKv1/k59Rs3GnjHcfFCJdfeVSiWp/yWxXiYsSBS5srHES/o9gS/5nQwtLlYKmRl9lubEPKGAa4zskOWLyR7LJSYVCpKtyfw423/a+dWWBODbWiot2QZCj/8j3xT2dmPKL48lZ+FPeC0rJ3rQRiYoMc7O/f3ydcYJZ/Zkt9w1QKmU7L1uDMxefhkpmcNyH6ZIHOJ4L3k2J5Fk7i4k+oOLK0+cjcdHfdrW33gj/wk9XHPYwCvELqqviEOHYd8VGnRsgyMO+n61hfP9S+V0FfktMAErWuDBzdcZa7zNdVhzNukpkXshMH4LKYIwqkRN1/9DV0XodBkvAzvRDnIwrxQnJZ4Donmxdw3/ycd1HdAtNgoIDNoWVlUjGcihE4uPE60L/3+RnGi3wOHKk2HDV6wTBBmbzKpHIxZteysYaROGNdsvtX/TKvtyvHHdZaWTBMAIiEj9WuZH3FRlL8fNoxcfK7tjMBCgh79zq3P8Ltl8XFRIoQeEMZ4yo7GJEl1Br/jltHru41oi2czlDLS0ysGLda0B8MVwoJcveBASVe2nrbW3I5Uptzq5P3Llp3dgcCxUFxaF/Lz2/Bw9ueBgvvdCOIGNhfTW/o75HkuqfiabZMDqO0MHYZEdkjKpb393R9vfeAm4d/aWfplsDzQxdvzA2QuLlL6DQzgox+zDochje5+dHtkVQYNGEblySGY6Ijarc393e+lcAAvgCYjP8AGsUR90AJUWuAsJcMN81f8nKqzp3F36RpOPPbF9mFgUIuRxTPh/p6tzVAH8boLkiRQcQMZjAhhCGf0mt+S/FFvgwmdf5fQnSg6W5uOypsGKrRtw4if/2FRMHf08gqMAYPTh2n+MCW3+Sq8JhfBOceZ+4ogOUoeTYBlYkaguj6LLKtju3x0p50kt2a+STbDJGIomIwAwwxCkDXxx+7Sxb4mWVxGaAZOOSmNDV2Y1f3vUA7rr1Xux9oR3VGQurACfulGmzxE9qYmubOI7Cemdt3fL3Aq1F77eeSTZyHFExnMjaqjEHnmh4DHxiqcmION0xSFYYrCoKUFNt/Yrr4GPrZ1LmuJQd7SXoJwBE8QrEr4S8n3+OCH4yf3HDO6bfIp9dNFa1lM87XZX7S4DzUJ0rEgmUwWQZRH3Q6H3Umv+S5saozd3k/dYMeiHOCfEuBiUBDJyRhQCG+bcbE/fEQgwJolcGBBB9EUB86EN5n2M//KuvOV166JfgzPskKvoqoUqObcaKC/+9LwzfWtl253bF5GqlKJoZ+bz0rXz3uUx8lbhI2VvhDtaySPTvtCX/O21u5vJ22UjsXpiVHweeAcWncQghMSMshnj8t4/hzm/dgZ1PbEeGCJWGwZEM+sOdmzaZTkJ3CgBAFf3wG3jJw08Aaons97KLV17plciaiSrGKVCIiLR32MYToJjbQ4dHWlelPtK8Eb8CwETdIy8fhmoR0BBDMsS0ksl+NVu34iMAZlZx+sd4zsH2tq+C8B4QZBRFXiXKd8yrX37piarIB90RUF217sswwRdFRQSiIPXuE8WLoZOLaXP+h9rUZI+kDB1hSDx4KU5FcbaOWLG1qA8L1NO94lBSQJmYnEgPKNiJYXiXT97pqqvOh9Nfs7EX+eqIagASthkLKX6fF1b/57lP/mT3lA6EyLUSAVpJeh1MUKWxFREPGtgYb4VvHLo5P+ulaM00HoQ8qLy9nDu3bMemjb/HgfZ9yFRkUBVYb52XPJzTGKPuaz8jiE666BSNw3x2A/g7AN/0Meaa5EkwlH5UU7/y6kPtm+6dmWV9zgB5p6BdBLwS/p00gCoxZ0ndywB0lrJTAQB1Ch9XtmqodQVWiIZCz40rs1eW3UL6SVbcAqK5ySkkqqIg+815i1cUD+4pfG9mXRkq1aetqO/a03p7bX3Dewl8aykyx8eMC0CViiCfrWu4pqujcNcMu1YUgPHFx4bHfkylMe8f1mWX1EpFzXdhgsslKjoQmEBEttIgKm6F6LpMa75Vz7m2Ej0VTtcsHzQY5m7TUqhe7BoxIf0ONtRYqZYuNcCrCFCN48STRCO8ettihPRyH9MdT5RkmDTcQlt+3O4fCO9zjuuBR+H5uUtE+VZWXihuwBGxZWKArUFU/Bxtzf+NrvlYoMsuqUB2vig+NqhsNy1x4/nFvRXeInr+FXXi5M/YhUoEVoWwMSwufOKxymd+rlCiAg35rmc9Tny6olNUBMQMENC+6yX8YcPDeHHHc2BrMaeyAioKjaLpzIcegveI6xgr/hMfgs7tam/7Ts2iFWKM/W7sK+Z4JgwYWF+7uPGK7j2Fn0+/EkmWvvpbEF0Wh4QSoBHBWIi8D8AmoMP61UAfAfnivMUN56jQG1Wdn2x8hAqpyPO9ew9vAwDsOMONVRNKgbkLKnpvPzBQvZ/B9yKJawMIEFE136mtWxF2dxR+NJOKkwMJAXB3e9tt2UXLI7D9kfeTlytyZEDmtuyiFe/p2lu482j7s3tOl6s9FMhwo1WBufCVEY9KprgtIrSInp97OQS3sclcGCtwH7pKJkRU/CFtWf9fks/Qru/2Y9fYbfowQyXM+a+b0d/ZymwbRZ0DqYGLAKK1uuySWsrnu7Uxl0HxYaIdPx/QgdzbOAiqB2O6oSAmVboXANDUZFAoRAp/oEPUeOXHSPkWBozfdGVWkCqwhyX6OG3N3w0AtOkbU0vhbtrIVECkYj7MtmK+T7GH0XhyYZIvX7BpU6hNay0KQw93mVVL3E5DdEqivIkZPQe60PrQY3hqUyvCgSKqKisAVWgYDWa/zpAPPkn7t8HJqcRBkGz2nHlde5/83ry6hvnE5stlZVAFRJUEuj17esPlXS8VHphepRYnkKi9Q0U+DZ91qAAZH/rHH59X11A42FG4O/lE9uzV83XAfYOY5/hryGc6srEqeiewq99b+B1j3FMBqOsuzqk7tKf1vnmLV34I4O+qN9XiqBRVIvP97OLGsGtP4fYZtoAFaMx07W29I1vXsA5kfgygYpgiD8Dmtuzixvd27Snkp9gf/4Ls2FGkRY0HyeCseCFjVJ0S6I3z6ldeqhX8oOnpcwBgTEb27m09jElY45pkaLzysnlw+CU4s2yw2iDUF+Rzh6F4TldefSOADAhOlMjXqiH1oXaGHMJOs+WOr5RC9prWGioUQl217p/B5mZEkRIRiYpjGyxCVe3nAXycWvNFAOhbfeVSKG6COAWBFKpMzOKKhw34+wCAQkGSTcyoMfdnJgj+WVwooupjtgFhJhbntgN0nluV+zQrHEhV1OcT+2+RBDZguIH7aesdD2n5oRNlY4NCwWljbi6gH/dFvEAKCBtmccVdXNF322CC01DsaMelzQS+7reOe7LPeKhqnHPLcGGEbb97HG0PPY5D+w6ioroSNhNAo3L5ZjgeHernh/5JlaI9kVBrKx0APtjR9n9q6xrmMtvPqEY+8cYnYcyB4zvnLV5x6cE9hcI0KjUBYLo6Nj+drW/8J2L7CZWwCJSyGSuV6K5sfePdIvo4MddiIHoXyJwbuxEZcXSJiOsKrfkiAALyCjSNuzgzobeCD+7Z+r15i1fMJdivxZNXosgJSj+cV9cQ+klkJhV5awg02a6Owl3z6lfmFFgPn5Fa7loxUPpRbf0K091e+PHUfOTefQXCkyBa6X2QSYQMzVfgHh1wh6IgIyCiSOSlJUvWrNm9e1N8VutEXrZmAloUUeVCITmXXVFAfhlLcVgJK81HkPnf5Z8aGvulAFlQMeoEcl/zLrdYAaKZwQ/9q4vm/TdjghXioogIFi4UsPlztyq3CopfAzoPgneDTb1opARiBRVhMxmOBr5AW297Pjm8QZs6LAoAEVYDpFA4IgriPrOKgI19Ezh4E5cNwZA+qwK2ApBQADyEpiZGYViWa1OToUIhUoP3gCvOKlnhCgeyrNL/ddr0096xMj6ZncOs/Yxxxua4qPqQQfLhwrsefxIPfP3H2HTXrxB292BOdQWMCCiM4o3T2f2ZQXSMn5n4/CjXkTKbOAa7yXZ3tH1WRT5PbA18qB1BxYG0RpTvml+36vUT3GibaL8EaOaM4EaV6CGiIOPD7wavJ+LLjLXNzPxJEJ87WFdBQ68giEjw0b4XN7+AkQk6I/tApX4I0Jg5uOfJW1Tlr4nYoHRsmgqgRol/XLO44e1e5txUl2Mj+jAyIcSP6cH2rfcKyVUA+kCUWOLkSw8qEcyttXWN7wUKEZa9aMa7x8huePeVALfGEyBieSWWVwmoISAbp+VnRaaYqpwxEaADSQy4lv0IVCTsDyUaKI7x049ooAigvbxJP2atRE/cf1hAH4RqD7OxqhoKQCKRMNuLOKj432wrbmDmetFI4G3DiG1FBmHxfgg+p83NpXrfZTfoS4ZNh/fZOSdR/1j9LUpU7EU0UAShZ8wxKRScrvlYIKI3wOdlQKHCRCyueKA3w//qJ6u1o1rA7LMXZ+knmlwBLG8QEIgJB1/swIP/+hP87nv34OBzezCnqgoBCBS6OIFHwW4WZYl/KiYszSQonddHyfFaBiDSwfjhibQRn7BDQfJ5jFkAS03Ztf6eirLIk4IAOdPVsfWvVdwtxCZumw0UYOJ5QnpfTd2KWJGPns0XH9LCZbKN1y8FWnTv3tYeMfIuleheImOJuJRwoyID4qI+da4P6i1ogIjYBlDsF3XXdO1tzWP0IlWjyExlMrdGQM50tbd+3ql8ltgOyuzPxa1kNXd5RZ4fUq97oqi/dzIW7L9jjBLx4xX5oT1t/6aMKwA9jNI4lPpjmPkH2fqGD/nDMYBkPIbICOKRx7MVIgB0qKP1HpHoW8TWElnjJ4vkc9OEOAKQARExEbP/b/LDzBwwUWaMn0oQZUCoHN4sIe+0uZkzW9f/HlJ8lwAvsq0IOLb+RKKihAN9cMU+EY386TuW2WYsooF7YQfWoTUfouWmkROpkgUxESEY1l9iJjNOfzNEqAZRBkKjRnL5qBcoip2Xsa1YBRVmJkMghs0QE75d+3h+b3lyz3BmtXaKOJmQEk+SdYgZAz29ePKXD+GZ329B8XA/Kqv996ehG3y0ZkeEIZSCXWbAGCc2kUK7MVjkRQBlQI8cJhej4B5/vd/lg1cyXcaMVoqWD+vgtQyAiPQgU+la9a6InOlqz1+XrW+YAzJXxL5no+ocEVsD/v6CxY3vOrCntRWjpKYzG+dEujC4BFf4am9dY4oB0KGXntwP4F21dY3vJaKPA7iAiCrBXFHSLqpJyY92dXqHKr7UvbdtB8YoUkWg3uEyg7SXiEfIfKg9f2O2vnEuiP9LfECxgYoDyLDytxbUN1x5oL3t4dFkHgt/H+3UwcLoiMelq6wPZXhF3r278ItsXcPlIPqO33RUAGCoiE/u5C/V1q883N2+9TZSDIyQEVBiM9pTqwCou73to7X1DQ8w+GpAXwnV05RKu/dJ9m7X1EoaA7AicNQJlcDHjY0873MchCGMMZ4Xamnxfuyt+Q268t2vhxb/GsA6Jj4NbDJJIUtWgYhzCt3CEn6VtuS/FQ/AsLM1PUrog0i3qjqFTm7VpXAkYkA6ut917VrRQoEh+BDIdUtp34lAUdjbT+4WBQj5xjHHm+7+1D/MigokIoT9A1h03svwxuvf633cwyf4skMcVBVP//uj2P7r36Nnbycy1RUg5jgj+hho7aH4c/8U4ljPu/If/2pnc3Mzt7RMLLV2ApgFC5bNGf7LIKh27e1PHJ5IA2eeeWZVb29lQGRU1R8/NNaG1CSuLfk/Fyx4bS1R15Dri1UmyPS5cO/e1rGWjrxgwbIRB17E9xp7uTnM73ra6SvOKzq8hojPUMGceOm/n4i3cbHyD52dm5KXfOwyseecU7ngUJApl5nI6P7923pGkRkAdMGCZbXDx6hYHVhz6LAcOLBjwhNs0u7ChcvnJm2Vfjl6H8rxE8WSJdULBubY4f1XzVJU3WO7X2g9gGXLKhYcQEX5NQBw4MCOHow92QyO9bJlFQs7TWZ4H6eysZmgaGYsf2wOXM3UrftMUag1P+bzUh6jrSsuXxjZzOtI9RUg1ELhDLQjBP8x2Nr+GMX7GcnG66jtLbukAgsWVqCrQuEGJtdvU6HIDhB6iv3JxurI/oKwJleLrkMKLMR+AAsXAOjvcPTE/Ud83+nev/j87ChxQwh7i1i0/By84RPvH6KwvaNpMFV+3/ZdaL1rA/bvfB62IoAJrA8ZTD4zg1mfE6SkxE1A571j+pV4yqjEG3BHJsm6nM7vY4IbeLPCDBfgyhkgLzh+5J00CiVgHR8p4eZoTqCfDcabXBJm76DkeB9suDulFDJIhJ49+7Htng3Y8/g2qCqqqiq84g4j0HH1DpW5UwZmLMRwrBl/ooMwmc9P5V5T7d9RyJVPMkjJJ/p00OAJ9HM1PuVdMDEn12T7kbi2JvOZ6e5DQlLcazzKXTSTbL+k1Ma7x5RfRj1y34/IkRRb7BbxrsRcjtHRQehZ7u87d5v6TcIWnagCP9o+H6m/Y7V/pM8BsxknrgSNNyCB2O9tvN877OvH0/c9iOc2PoqwfwBBUvc7jGLRKN6MP35IlLg1M1aD6GhnrMl8fir3mmr/pkMunVi1/mnvx3RbEUfT3kQ/Oxv3mBQTUUzTeq+Soi6U/aUw6vXjtjODHE37s5exCYIRBYkDVEHGb+bveXgzdty9AT2798JWVqAiEwAuWcn5vMjjkZIlfpLm+qSkpJwYzJ4lDoY6BxNHLHW2PY1n7t2I/Vt2wmQsKqsqAPHZlicCpSBXOXlL0aakpBz/zJpPHKqwCmhPL7Z/9x688OuHAQUqy/zeZYEAs9Ono8ArcYUxqRJPSUk5dsyaJQ4Axhr07XoJPU/tQqaqoszvnUSpHF9+7/FIlDjCkzbtPiUl5QTAzsZJO4P4TXVbmYEOmTyOf8t7OIkSzxzrjqSkpJzSWOPc7ETAJveI8w9PQL09hJIlbtKdzZSUlGPHrFUxPNkoKfF4H/YmAC3HsD8pKSmnJkOVeKrPJwyRj3W3dHIez5aSknJiYNlF2zNsXzEgTmkaMqlOFQgAFCiSS8csJSXlmGGNk70B4RVR5JRGVKRKGQvyiUgyx/BxW3chJSXl5MdyJA9lWP+0KKo0sgpjyiioQiuNpQEn25evrtkF+DKYx7pfKSkppx6Wle4qFoufMhAuHWieMg4EQGSOraBQwl9SS4tsaGq2by60nBippikpKScVlkP3qJI+OdfaFb0uEqLJn1ByqqGqHBWLBBfeCQBr61rTmS8lJeWYYM/7+VcGdl7y8R/Mocxn+p0Ic2qNjw1BIVJtM3w4HNhyaG/0O1UlIkr94ikpKccEC4AqKvmfunp7P1kFnh9GLrXGx4SgqpphRb/gcxds+ka4Ye02i1K0eEpKSsrsQhuamuybC4Xo+Td/9KbTKqub9xX7Iiaymlrjw/BW+ByTocNR+GTXniWvWplDhJaWUU4oT0lJSZkdSFUJN91Ez//ihXmZSn60wpiX97nIEZEZ/zCTU4VSXXMlwM3ljO2JipcuKXzrp8f70U4pKSknP5aIdH0ux+v+I39g91s+fA07eiijSpGIsj+j/lj38RhDAAlEEdVnqoL2gb4vLPnNv6YKPCUl5bigZGYnSmn3G6798DyT+Va/OBepEBPxqeor8DW7FKqIFgaVtjPq/8mCJYdzAIB8XlI3SkpKyrFmiK9Em5otFVqijj/9wEfnccU3+iQSpwoG8fF6TNrMEatwRTQ/qLDdrviTPwTPrFtbKLj4r6fagKSkpByHjHB4J4p8/4Uf+Gittd+IVDEgLiLAnDpp+QpVOABUG1TwYVe84/f/seuatSg4IPUxpaSkHD+MqpS1qclSoRAdWvP+t2WYvp0xwRm9rghVjeCPBiaalSLks4vGx2YCwFwTsKqiT9xnqx+99X/Fl6QKPCUl5bhiTMtakTOEvNv76mtOn0P8GVL9QKXN2MhFCNUfzOnjyU8C41xVFKSGYDJsAQCRyoMRSUvVoz98QAEGkIYSpqSkHHeMq4HLIzAGzl+3Son/goGrA+YswHAaQTQJQzxx9VvABgAjEukjxsMq+n+CP/7oLgBQNDMhLW6VkpJyfHJEM1oBQi7HiTLXFVcscUFwBSlfrHBvZqJagSrhxPSXK6AEehSk97PiDtq8/g+lv6VhhCkpKcc5/z8+Olkzk1nXJQAAAABJRU5ErkJggg==" alt="TikTok Kit 2027" width="175" height="38"></a>
+    <nav id="nav" aria-label="Mon espace"></nav>
+    <div class="foot">
+      <a class="btn" id="toAdmin" href="/admin" hidden>Administration</a>
+      <a class="btn" data-wa target="_blank" rel="noopener">Aide WhatsApp</a>
+      <button class="link out" type="button" data-out>Se déconnecter</button>
     </div>
-    <div class="grid2">
-      <form class="card" id="formLogin">
-        <h2 style="margin-top:0">Connexion</h2>
-        <label for="loginEmail">Email</label>
-        <input id="loginEmail" type="email" required autocomplete="email" placeholder="ton@email.com">
-        <label for="loginPassword">Mot de passe</label>
-        <input id="loginPassword" type="password" required autocomplete="current-password" placeholder="••••••••">
-        <div class="msg err" id="loginError"></div>
-        <button class="btn" type="submit" style="width:100%">Se connecter</button>
-      </form>
-      <form class="card hidden" id="formSignup">
-        <h2 style="margin-top:0">Inscription</h2>
-        <label for="suName">Ton nom complet</label>
-        <input id="suName" type="text" required autocomplete="name" placeholder="Ex. Awa Koné">
-        <label for="suWhatsapp">Ton WhatsApp</label>
-        <input id="suWhatsapp" type="tel" required autocomplete="tel" placeholder="Ex. +225 07 XX XX XX XX">
-        <label for="suEmail">Email</label>
-        <input id="suEmail" type="email" required autocomplete="email" placeholder="ton@email.com">
-        <label for="suPassword">Mot de passe (6 caractères minimum)</label>
-        <input id="suPassword" type="password" required minlength="6" autocomplete="new-password" placeholder="••••••••">
-        <div class="msg err" id="suError"></div>
-        <div class="msg ok" id="suMsg"></div>
-        <button class="btn btn-pink" type="submit" style="width:100%">Créer mon compte</button>
-      </form>
-    </div>
-    <p class="sub">Ton compte te donne accès au paiement de ta formule (GeniusPay / SasPay) et au suivi de ta commande.</p>
-  </section>
-
-  <!-- ====== ESPACE CLIENT ====== -->
-  <section id="appView" class="hidden">
-    <h1 id="welcomeName">Mon espace</h1>
-    <p class="sub"><span id="userEmail"></span> <span class="badge admin hidden" id="adminBadge">ADMIN</span></p>
-
-    <div class="card">
-      <h2 style="margin-top:0">🎯 Ma formule</h2>
-      <div class="rowline"><strong id="packTitle">Aucune formule pour l'instant</strong> <span id="packStatus"></span></div>
-      <p class="sub" id="packDesc">Choisis ta formule ci-dessous, paie-la en toute sécurité, puis complète le formulaire : on s'occupe du reste.</p>
-      <ul id="packList"></ul>
-      <h3>Avancement de mon dossier</h3>
-      <ol class="steps" id="roadmap"></ol>
-      <div class="note hidden" id="adminNoteBox">💬 <strong>Message de ton accompagnateur :</strong> <span id="adminNoteText"></span></div>
-    </div>
-
-    <div class="card">
-      <h2 style="margin-top:0">💳 Payer / changer de formule</h2>
-      <div class="grid2">
-        <div>
-          <label for="newPack">Formule</label>
-          <select id="newPack">
-            <option value="essentiel">Essentiel — 25 000 FCFA (création simple)</option>
-            <option value="lancement" selected>Lancement — 49 000 FCFA ⭐ (accompagnement niche)</option>
-            <option value="accompagnement">Accompagnement complet — 99 000 FCFA</option>
-            <option value="beta">Lancement bêta BETA30 — 34 300 FCFA</option>
-          </select>
-        </div>
-        <div>
-          <label for="newRail">Moyen de paiement</label>
-          <select id="newRail">
-            <option value="geniuspay">Mobile Money via GeniusPay (Wave, Orange, MTN, Moov)</option>
-            <option value="saspay">Mobile Money via SasPay (secours)</option>
-          </select>
-        </div>
-      </div>
-      <p>
-        <button class="btn" id="btnCheckout" type="button">Payer en toute sécurité</button>
-        <button class="btn btn-dark hidden" id="btnVerify" type="button">J'ai payé — vérifier</button>
-      </p>
-      <p class="sub">Le paiement se fait sur la page sécurisée GeniusPay ou SasPay. Ton espace se met à jour automatiquement dès la confirmation.</p>
-    </div>
-
-    <div class="card">
-      <h2 style="margin-top:0">📝 Mon formulaire de création</h2>
-      <p class="sub" id="formStatus">Après le paiement, envoie-moi l'email neuf dédié à ton compte, ton mot de passe temporaire (ou créons le compte ensemble en direct) et le nom de ta chaîne.</p>
-      <a class="btn btn-pink" id="btnForm" href="/formulaire.html">Compléter mon formulaire</a>
-      <a class="btn btn-dark" id="btnSupport" href="#" target="_blank" rel="noopener">💬 Écris-moi sur WhatsApp</a>
-    </div>
-
-    <h2>Mes commandes</h2>
-    <div class="card" id="myOrders"><p class="sub">Chargement…</p></div>
-    <h2>Mes formulaires envoyés</h2>
-    <div class="card" id="myIntakes"><p class="sub">Chargement…</p></div>
-  </section>
-
-  <!-- ====== ESPACE ADMIN ====== -->
-  <section id="adminView" class="hidden">
-    <h1>🛠️ Administration</h1>
-    <p class="sub">Commandes, formulaires, paiements et leads TikTok Kit 2027. Mets à jour le statut et l'avancement : le client voit tout dans son espace.</p>
-    <div class="grid4">
-      <div class="card"><div class="stat-num" id="statOrders">–</div><div class="stat-lab">Commandes</div></div>
-      <div class="card"><div class="stat-num" id="statRevenue">–</div><div class="stat-lab">Revenus confirmés (FCFA)</div></div>
-      <div class="card"><div class="stat-num" id="statIntakes">–</div><div class="stat-lab">Formulaires reçus</div></div>
-      <div class="card"><div class="stat-num" id="statLeads">–</div><div class="stat-lab">Leads WhatsApp</div></div>
-    </div>
-    <h2>Commandes</h2>
-    <div class="card" id="adminOrders"><p class="sub">Chargement…</p></div>
-    <h2>Formulaires clients reçus</h2>
-    <div class="card" id="adminIntakes"><p class="sub">Chargement…</p></div>
-    <h2>Journal des paiements</h2>
-    <div class="card" id="adminPayments"><p class="sub">Chargement…</p></div>
-    <h2>Leads (clics WhatsApp)</h2>
-    <div class="card" id="adminLeads"><p class="sub">Chargement…</p></div>
-  </section>
+  </aside>
+  <main>
+    <div id="notice" role="status"></div>
+    <div id="view" tabindex="-1" style="outline:0"></div>
+  </main>
 </div>
-<script src="/js/compte.js"></script>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const cfg=window.TKK2027_CONFIG||{}, A=window.TKKAuth;
+const WA=cfg.whatsappNumber||'2250170670704';
+const PACKS={
+  essentiel:{name:'Essentiel',price:25000,desc:'Création simple de ton compte, en autonomie ensuite.',items:['Compte créé sur ton e-mail neuf (France, États-Unis, Royaume-Uni ou Allemagne)','Profil optimisé et double authentification','Preuves de création et guide de démarrage PDF']},
+  lancement:{name:'Lancement',price:49000,desc:"La création, plus l'accompagnement pour démarrer.",items:['Tout le pack Essentiel','Atelier niche de 30 minutes','Plan 30 jours : 15 à 20 vidéos de plus d\'une minute','3 scripts prêts à tourner','30 jours de suivi WhatsApp']},
+  accompagnement:{name:'Accompagnement complet',price:99000,desc:"Un suivi jusqu'au dépôt de ta candidature.",items:['Tout le pack Lancement','Suivi hebdomadaire et analyse de tes statistiques','Dépôt de ta candidature Creator Rewards','Module paiement : Payoneer et PayPal','Premières vidéos créées ensemble, ou formation aux outils IA']},
+  beta:{name:'Lancement, offre bêta',price:34300,desc:'Le pack Lancement au tarif bêta, contre ton témoignage.',items:['Tout le pack Lancement','Tarif limité aux 10 premières places']}
+};
+const RAILS={geniuspay:'GeniusPay',saspay:'SasPay'};
+const STATUS={en_attente:['En attente de paiement','warn'],'payé':['Payé','ok'],'échoué':['Paiement échoué','bad'],'abandonné':['Abandonné','bad'],'intake_reçu':['Informations reçues','ok'],en_cours:['En cours de création','ok'],'livré':['Livré','ok']};
+const PAID=['payé','intake_reçu','en_cours','livré'], DEAD=['échoué','abandonné'];
+const STAGES=['','compte_créé','niche_validée','plan_envoyé','suivi','seuils_atteints','candidature','terminé'];
+// Champs du formulaire montrés au client. Le mot de passe temporaire n'est jamais affiché.
+// [libellé, recommandé]
+const COUNTRIES=[['France 🇫🇷',1],['États-Unis 🇺🇸',1],['Royaume-Uni 🇬🇧'],['Allemagne 🇩🇪']];
+// [libellé, recommandé, mots pour composer les noms]
+const NICHES=[
+  ['Business et argent',1,['Business','Conseils Business','Le Déclic Business']],
+  ['Tech et outils IA',1,['Tech','Astuces IA','Le Labo IA']],
+  ['Éducation et astuces',1,['Explique','Astuces Utiles','Une Minute Utile']],
+  ['Beauté et mode',1,['Beauté','Beauté et Style','Le Miroir Beauté']],
+  ['Cuisine africaine',0,['Cuisine','Recettes Afro','Saveurs du Pays']],
+  ['Santé et sport',0,['Fitness','Sport et Forme','Le Coin Forme']],
+  ['Voyage et culture',0,['Voyage','Cultures Afro','Carnet de Route']],
+  ['Motivation',0,['Motivation','Mental Fort','Un Pas de Plus']],
+  ['Humour',0,['Humour','Le Coin du Rire','Rire Garanti']],
+  ['Famille et couple',0,['Famille','Vie de Famille','La Maison Heureuse']]
+];
+const HELP='À choisir ensemble',OTHER='Autre niche';
+const FIELDS={email:'Nouvel e-mail',paystiktok:'Pays du compte',nomcompte:'Nom affiché',username1:"Nom d'utilisateur",proposer:'Noms à proposer',username2:'2e choix',username3:'3e choix',bio:'Bio',niche:'Niche',experience:'Expérience vidéo',frequence:'Rythme prévu',dispo:'Disponibilités'};
+const ic=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const VIEWS={
+  accueil:['Accueil',ic('<path d="m3 11 9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>')],
+  dossier:['Dossier',ic('<path d="M3 6a1 1 0 0 1 1-1h5l2 3h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/>')],
+  formule:['Formule',ic('<path d="m12 3 9 5-9 5-9-5zM3 13l9 5 9-5"/>')],
+  paiements:['Paiements',ic('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/>')],
+  profil:['Profil',ic('<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/>')]
+};
+const S={user:null,profile:{},orders:[],forms:[],docs:null,failed:false};
+
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>Number(n||0).toLocaleString('fr-FR')+' FCFA';
+const day=v=>v?new Date(v).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}):'';
+const pill=s=>{const [t,c]=STATUS[s]||[s,''];return `<span class="pill ${c}">${esc(t)}</span>`};
+const wa=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+const https=u=>/^https:\/\//i.test(u||'')?u:'';
+const store={get(k){try{return sessionStorage.getItem(k)}catch{return null}},del(k){try{sessionStorage.removeItem(k)}catch{}}};
+const params=new URLSearchParams(location.search);
+const wanted=()=>{const p=params.get('pack')||store.get('tkk_pending_pack');return Object.hasOwn(PACKS,p||'')?p:null};
+const cleanUrl=()=>{try{history.replaceState({},'',location.pathname+(Object.hasOwn(RENDER,location.hash.slice(1))?location.hash:''))}catch{}};
+
+/* ---------- Connexion ---------- */
+$('trail').innerHTML=[['Crée ton compte','Nom, WhatsApp, e-mail et mot de passe.'],['Paie ta formule','Mobile Money, sur une page sécurisée.'],['Demande ton nouveau compte','Nouvel e-mail, pays, niche et nom souhaités.'],['Suis la création','Chaque étape validée apparaît dans ton espace.']]
+  .map(([b,s],i)=>`<li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#fff"/><text x="12" y="16.5" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">${i+1}</text></svg><div><b>${b}</b><small>${s}</small></div></li>`).join('');
+
+function showAuth(which='login'){
+  $('app').hidden=true;$('auth').hidden=false;
+  for(const [id,k] of [['fLogin','login'],['fSignup','signup'],['fForgot','forgot'],['fReset','reset']]){$(id).hidden=k!==which;$(id).querySelector('.err').textContent=''}
+  const p=wanted();
+  document.querySelectorAll('[data-pick]').forEach(e=>{e.hidden=!p;if(p)e.innerHTML=`Formule choisie : <b>${esc(PACKS[p].name)}, ${money(PACKS[p].price)}</b>`});
+}
+function onForm(id,run){
+  $(id).addEventListener('submit',async e=>{
+    e.preventDefault();
+    const f=e.currentTarget,err=f.querySelector('.err'),b=f.querySelector('.btn.main');
+    err.textContent='';
+    const bad=[...f.elements].find(x=>x.willValidate&&!x.checkValidity());
+    if(bad?.dataset.err){err.textContent=bad.dataset.err;return bad.focus()}
+    if(bad?.type==='checkbox'){err.textContent='Coche la case de confirmation pour continuer.';return bad.focus()}
+    if(bad){
+      err.textContent=bad.type==='email'&&bad.value?'Cet e-mail ne semble pas correct.':bad.minLength>0&&bad.value?`Il faut au moins ${bad.minLength} caractères.`:`Remplis le champ « ${f.querySelector(`label[for="${bad.id}"]`).textContent} ».`;
+      return bad.focus();
+    }
+    b.disabled=true;
+    try{await run()}catch(x){err.textContent=x.nice||'Impossible pour le moment. Vérifie ta connexion internet et réessaie.'}
+    b.disabled=false;
+  });
+}
+const nice=t=>Object.assign(new Error(t),{nice:t});
+onForm('fLogin',async()=>{
+  let s;try{s=await A.login($('liEmail').value.trim(),$('liPass').value)}catch(x){throw x.status===400?nice('E-mail ou mot de passe incorrect.'):x}
+  $('liPass').value='';await enter(s);
+});
+onForm('fSignup',async()=>{
+  let r;
+  try{r=await A.signup($('suEmail').value.trim(),$('suPass').value,{full_name:$('suName').value.trim(),whatsapp:$('suWa').value.trim()})}
+  catch(x){throw /already|registered|exists/i.test(x.message)?nice('Un compte existe déjà avec cet e-mail. Connecte-toi.'):/password/i.test(x.message)?nice('Ce mot de passe est trop simple. Choisis-en un autre.'):x}
+  $('suPass').value='';
+  if(r.needsConfirmation){showAuth('login');$('fLogin').querySelector('.err').textContent='Compte créé. Confirme ton e-mail depuis ta boîte de réception, puis connecte-toi.';return}
+  await enter(r.session);
+});
+onForm('fForgot',async()=>{
+  const r=await fetch(`${cfg.supabaseUrl}/auth/v1/recover?redirect_to=${encodeURIComponent(location.origin+'/compte.html')}`,{method:'POST',headers:{apikey:cfg.supabaseAnonKey,'Content-Type':'application/json'},body:JSON.stringify({email:$('foEmail').value.trim()})});
+  if(!r.ok)throw nice(r.status===429?'Trop de demandes. Réessaie dans quelques minutes.':"L'e-mail n'a pas pu partir. Écris-nous sur WhatsApp.");
+  showAuth('login');$('fLogin').querySelector('.err').textContent='Si un compte existe avec cet e-mail, le lien vient de partir. Pense à regarder les indésirables.';
+});
+onForm('fReset',async()=>{
+  await A.fetch('/auth/v1/user','PUT',{password:$('rePass').value});
+  $('rePass').value='';await enter(await A.getSession());say('Ton nouveau mot de passe est enregistré.');
+});
+// Retour du lien « mot de passe oublié » envoyé par e-mail
+async function recovery(){
+  const h=new URLSearchParams(location.hash.slice(1));
+  if(h.get('type')!=='recovery'||!h.get('access_token'))return false;
+  const token=h.get('access_token');
+  try{history.replaceState({},'',location.pathname)}catch{}
+  const r=await fetch(cfg.supabaseUrl+'/auth/v1/user',{headers:{apikey:cfg.supabaseAnonKey,Authorization:'Bearer '+token}});
+  if(!r.ok)return false;
+  localStorage.setItem('tkk2027_session',JSON.stringify({access_token:token,refresh_token:h.get('refresh_token')||'',expires_at:Date.now()+Number(h.get('expires_in')||3600)*1000,user:await r.json()}));
+  showAuth('reset');return true;
+}
+
+/* ---------- Données ---------- */
+async function load(){
+  const id=encodeURIComponent(S.user.id);
+  const get=p=>A.fetch('/rest/v1/'+p);
+  const [p,o,f,d]=await Promise.allSettled([
+    get(`profiles?select=full_name,whatsapp,is_admin&id=eq.${id}`),
+    get(`tkk2027_orders?select=id,reference,pack,amount_xof,rail,status,progress_stage,admin_note,created_at,paid_at&user_id=eq.${id}&order=created_at.desc`),
+    get(`tkk2027_intake_submissions?select=id,order_reference,pack,channel_name,dedicated_email,payload,created_at&user_id=eq.${id}&order=created_at.desc`),
+    get(`tkk2027_documents?select=title,url,created_at&user_id=eq.${id}&order=created_at.desc`)
+  ]);
+  if(p.value?.[0])S.profile=p.value[0];
+  if(o.value)S.orders=o.value;
+  if(f.value)S.forms=f.value;
+  S.docs=d.value||null; // la table n'existe pas encore : la rubrique reste masquée
+  S.failed=[p,o,f].some(x=>x.status==='rejected');
+}
+const order=()=>S.orders.find(o=>!DEAD.includes(o.status))||S.orders[0]||null;
+const formOf=o=>o&&S.forms.find(f=>f.order_reference===o.reference);
+
+function steps(o){
+  const st=o?.status,at=STAGES.indexOf(o?.progress_stage||''),paid=PAID.includes(st);
+  const s=[
+    ['Paiement confirmé',paid,'Mobile Money, via GeniusPay ou SasPay'],
+    ['Nouveau compte demandé',paid&&(!!formOf(o)||['intake_reçu','en_cours','livré'].includes(st)),'Nouvel e-mail, pays, niche et nom souhaités'],
+    ['Compte créé et sécurisé',paid&&(at>=1||st==='livré'),'Sous 48 h après réception du formulaire']
+  ];
+  if(o&&o.pack!=='essentiel')s.push(['Niche validée',paid&&at>=2,'Atelier de 30 minutes ensemble'],['Plan de vidéos envoyé',paid&&at>=3,'Ton plan sur 30 jours']);
+  if(o?.pack==='accompagnement')s.push(['Suivi hebdomadaire',paid&&at>=5,'Point régulier sur tes statistiques'],['Seuils atteints',paid&&at>=5,'10 000 abonnés et 100 000 vues'],['Candidature déposée',paid&&at>=6,'Dossier Creator Rewards transmis à TikTok']);
+  const now=s.findIndex(x=>!x[1]);
+  return s.map(([label,done,hint],i)=>({label,done,hint,now:i===now}));
+}
+function next(o){
+  const first=(S.profile.full_name||'').trim().split(/\s+/)[0],hi=first?`Bonjour ${first}. `:'';
+  if(!o)return{t:hi+'Choisis ta formule',p:'Ton dossier démarre dès que ton paiement est confirmé.',b:[['Voir les formules','#formule']]};
+  if(o.status==='en_attente')return{t:hi+'Termine ton paiement',p:`Ta commande ${PACKS[o.pack]?.name||o.pack} de ${money(o.amount_xof)} est enregistrée. Il reste à la payer.`,b:[['Payer maintenant','pay'],["J'ai déjà payé",'verify']]};
+  if(DEAD.includes(o.status))return{t:hi+"Le paiement n'a pas abouti",p:'Tu peux relancer la commande quand tu veux.',b:[['Réessayer','#formule']]};
+  const n=steps(o).find(s=>s.now);
+  if(!n)return{t:hi+'Toutes les étapes sont validées',p:'Tes informations et tes documents restent disponibles ici.',b:[['Voir mon dossier','#dossier']]};
+  if(n.label==='Nouveau compte demandé')return{t:hi+'Crée ton nouveau compte',p:'Ton paiement est confirmé. Donne-nous les informations de ton nouveau compte TikTok et on le crée pour toi.',b:[['Créer mon nouveau compte','#creation']]};
+  return{t:hi+'On avance sur ton dossier',p:`Prochaine étape : ${n.label.toLowerCase()}. Tu n'as rien à faire pour le moment.`,b:[['Voir mon dossier','#dossier']]};
+}
+const action=([t,a],i)=>{const c=`btn ${i?'ghost':'main'}`;return a[0]==='#'?`<a class="${c}" href="${a}">${esc(t)}</a>`:`<button class="${c}" type="button" data-do="${a}">${esc(t)}</button>`};
+
+/* ---------- Écrans ---------- */
+function climb(list){
+  const n=list.length,pts=list.map((s,i)=>{const t=n>1?i/(n-1):0;return[9+t*62,85-t*58+(i%2&&i<n-1?5:0)]});
+  const line=p=>p.map(x=>x.join(',')).join(' ');
+  const last=list.findIndex(s=>s.now),upto=last<0?n:last+1;
+  return `<div class="climb" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none">
+    <path fill="#18223b" d="M0 0h100v100H0z"/><path fill="#243152" d="M0 62 18 40l12 12 22-30 16 20 14-12 18 26v44H0z"/>
+    <path fill="#e9ecf4" d="M0 100 72 16l28 40v44z"/><path fill="#c3cada" d="m72 16-6 22 8 12-9 18 7 32h28V56z"/><path fill="#fff" d="M72 16 58 32l7-1 4 6 5-7 7 5 3-3z"/>
+    <path d="M72 16V4" stroke="#fff" stroke-width="3" vector-effect="non-scaling-stroke"/><path fill="#fe2c55" d="m72 4 9 3-9 4z"/>
+    <polyline points="${line(pts)}" fill="none" stroke="#0f172a" stroke-opacity=".45" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+    <polyline points="${line(pts.slice(0,upto))}" fill="none" stroke="#0f172a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>
+    ${pts.map(([x,y],i)=>`<span class="pt ${list[i].done?'done':list[i].now?'now':''}" style="left:${x}%;top:${y}%">${list[i].done?'✓':i+1}</span>`).join('')}</div>`;
+}
+const RENDER={
+  accueil(){
+    const o=order(),n=next(o),list=steps(o),done=list.filter(s=>s.done).length;
+    return `<section class="hero"><div class="say"><h1>${esc(n.t)}</h1><p>${esc(n.p)}</p><div class="acts">${n.b.map((b,i)=>action(b,i)).join('')}</div></div>${climb(list)}</section>
+    <div class="grid"><section class="card"><div class="row"><h2>Mes étapes</h2><span class="muted">${done} sur ${list.length}</span></div>
+      <ol class="steps">${list.map((s,i)=>`<li class="${s.done?'done':s.now?'now':''}"${s.now?' aria-current="step"':''}><i>${s.done?'✓':i+1}</i><div><b>${esc(s.label)}</b><small>${s.done?'Validé':esc(s.hint)}</small></div></li>`).join('')}</ol></section>
+      <div class="stack">
+      ${o?.admin_note?`<section class="card"><h2>Message de ton accompagnateur</h2><p class="note">${esc(o.admin_note)}</p><a class="btn gap" target="_blank" rel="noopener" href="${esc(wa(`Bonjour, je réponds à ton message sur mon dossier ${o.reference}.`))}">Répondre sur WhatsApp</a></section>`:''}
+      ${o?`<section class="card"><div class="row"><h2>Ma formule</h2>${pill(o.status)}</div><p class="big gap">${esc(PACKS[o.pack]?.name||o.pack)}</p><p class="muted">${money(o.amount_xof)}, référence ${esc(o.reference)}</p></section>`:`<section class="card"><h2>Une question avant de choisir ?</h2><p class="gap">Écris-nous sur WhatsApp, on t'aide à trouver la formule adaptée.</p><a class="btn gap" data-wa target="_blank" rel="noopener">Poser ma question</a></section>`}
+      ${S.docs?.length?`<section class="card"><h2>Derniers documents</h2><div class="lines">${S.docs.slice(0,2).map(doc).join('')}</div></section>`:''}
+      </div></div>`;
+  },
+  dossier(){
+    const o=order(),f=formOf(o)||S.forms[0],paid=PAID.includes(o?.status);
+    const seen=f?Object.entries(FIELDS).filter(([k])=>f.payload?.[k]):[];
+    return `<h1>Mon dossier</h1><div class="grid"><section class="card"><h2>Mes informations</h2>
+      ${f?`<p class="muted">Envoyées le ${day(f.created_at)}${f.order_reference?`, commande ${esc(f.order_reference)}`:''}</p><dl>${seen.map(([k,l])=>`<dt>${l}</dt><dd>${esc(f.payload[k])}</dd>`).join('')}</dl>${paid?`<a class="btn gap" href="#creation">Corriger mes informations</a>`:""}`
+      :paid?`<p class="gap">On attend les informations de ton nouveau compte pour commencer. Prévois environ 2 minutes.</p><a class="btn main gap" href="#creation">Créer mon nouveau compte</a>`
+      :`<p class="gap">Tu pourras demander ton nouveau compte dès que ton paiement est confirmé.</p><a class="btn gap" href="${o?'#paiements':'#formule'}">${o?'Voir mon paiement':'Choisir une formule'}</a>`}</section>
+      ${S.docs?`<section class="card"><h2>Mes documents</h2>${S.docs.length?`<div class="lines">${S.docs.map(doc).join('')}</div>`:'<p class="gap muted">Tes guides, plans et preuves de création apparaîtront ici.</p>'}</section>`:''}</div>`;
+  },
+  creation(){
+    const o=order();
+    if(!PAID.includes(o?.status))return `<h1>Mon nouveau compte</h1><section class="card wide"><p>Cette étape s'ouvre dès que ton paiement est confirmé.</p><a class="btn main gap" href="${o?'#paiements':'#formule'}">${o?'Voir mon paiement':'Choisir une formule'}</a></section>`;
+    if(S.sent)return `<h1>Dernière étape</h1><section class="card wide maker"><h2>Envoie-nous le mot de passe sur WhatsApp</h2><p class="gap">Tes informations sont enregistrées. Le mot de passe de ${esc(S.sent.email)} n'est pas gardé sur le site : appuie sur le bouton, puis envoie le message déjà écrit.</p><a class="btn main gap" target="_blank" rel="noopener" href="${esc(wa(S.sent.text))}">Envoyer le mot de passe</a><a class="btn gap" style="width:100%" href="#accueil">Revenir à l'accueil</a></section>`;
+    const v=formOf(o)?.payload||{},val=k=>esc(v[k]);
+    const known=[...NICHES.map(n=>n[0]),HELP],nv=v.niche?(known.includes(v.niche)?v.niche:OTHER):'';
+    const opt=(name,l,rec,on,err)=>`<label><input type="radio" name="${name}" value="${esc(l)}"${on?' checked':''} required data-err="${err}"><span>${esc(l)}</span>${rec?'<span class="tag">Recommandé</span>':''}</label>`;
+    return `<h1>Mon nouveau compte</h1><p class="muted" style="margin-top:8px">Donne-nous ces informations et on crée ton compte TikTok sous 48 h.</p>
+    <form class="card wide maker" id="fNew" novalidate>
+      <h2>Ton nouvel e-mail</h2>
+      <label for="ncEmail">Nouvelle adresse e-mail</label><input id="ncEmail" type="email" autocomplete="off" value="${val('email')}" required aria-describedby="ncEmailH">
+      <p class="muted" id="ncEmailH" style="margin-top:6px">Une adresse créée pour ce compte, jamais utilisée sur TikTok.</p>
+      <label for="ncPass">Mot de passe de ce nouvel e-mail</label><div class="pw"><input id="ncPass" type="password" autocomplete="off" required aria-describedby="ncPassH"><button type="button" data-eye="ncPass">Afficher</button></div>
+      <p class="muted" id="ncPassH" style="margin-top:6px">Choisis un mot de passe temporaire. Tu le changeras après la livraison. Ne donne jamais celui de ton e-mail personnel.</p>
+      <h2>Ton compte TikTok</h2>
+      <fieldset class="opts" id="ncPays"><legend>Pays souhaité</legend>${COUNTRIES.map(([l,x])=>opt('ncPays',l,x,l===v.paystiktok,'Choisis le pays de ton compte.')).join('')}</fieldset>
+      <fieldset class="opts" id="ncNiche"><legend>Ta niche, le sujet principal de tes vidéos</legend>${[...NICHES,[HELP],[OTHER]].map(([l,x])=>opt('ncNiche',l,x,l===nv,'Choisis ta niche.')).join('')}</fieldset>
+      <div id="ncOther"><label for="ncOtherT">Ta niche</label><input id="ncOtherT" maxlength="60" autocomplete="off" value="${nv===OTHER?val('niche'):''}" placeholder="Exemple : agriculture, football" required></div>
+      <div id="ncNames"><label for="ncNom">Nom souhaité</label><input id="ncNom" maxlength="30" autocomplete="off" value="${val('nomcompte')}" placeholder="Exemple : Awa Cuisine" required>
+      <label for="ncUser">Nom d'utilisateur souhaité</label><div class="at"><input id="ncUser" maxlength="24" autocomplete="off" autocapitalize="none" spellcheck="false" value="${val('username1')}" placeholder="awa_cuisine" required></div></div>
+      <button class="btn ask" type="button" data-do="ask" aria-expanded="false" aria-controls="ncIdeas" id="ncAsk">Proposez-moi un nom et un nom d'utilisateur</button>
+      <div id="ncIdeas" hidden></div>
+      ${o.pack==='essentiel'?'':`<details><summary>Préparer ton accompagnement (facultatif)</summary>
+        <label for="ncExp">As-tu déjà filmé des vidéos ?</label><select id="ncExp"><option value="">Choisir</option>${['Jamais','Quelques-unes','Régulièrement'].map(x=>`<option${x===v.experience?' selected':''}>${x}</option>`).join('')}</select>
+        <label for="ncDispo">Quand es-tu disponible pour les appels ?</label><select id="ncDispo"><option value="">Choisir</option>${['Matin','Après-midi','Soir','Flexible'].map(x=>`<option${x===v.dispo?' selected':''}>${x}</option>`).join('')}</select></details>`}
+      <label class="tick" for="ncAge"><input id="ncAge" type="checkbox" required><span>J'ai 18 ans ou plus et cet e-mail n'a jamais servi sur TikTok</span></label>
+      <p class="err" role="alert"></p><button class="btn main gap">Envoyer ma demande</button></form>`;
+  },
+  formule(){
+    const o=order(),has=o&&PAID.includes(o.status),p=o&&PACKS[o.pack],sel=wanted()||(o&&!has?o.pack:'lancement');
+    return `<h1>${has?'Ma formule':'Choisis ta formule'}</h1>
+    ${has&&p?`<section class="card wide"><div class="row"><p class="big">${esc(p.name)}</p>${pill(o.status)}</div><p class="muted">${esc(p.desc)}</p><ul class="ticks">${p.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></section>`:''}
+    <section class="card wide"><h2>${has?'Prendre une autre formule':'Formules disponibles'}</h2>
+      <fieldset class="packs"><legend hidden>Formule</legend>${Object.entries(PACKS).map(([k,x])=>`<label><input type="radio" name="pack" value="${k}"${k===sel?' checked':''}><b>${esc(x.name)}</b><p class="big">${money(x.price)}</p><span class="muted">${esc(x.desc)}</span></label>`).join('')}</fieldset>
+      <div class="two"><div><label for="rail">Moyen de paiement</label><select id="rail"><option value="geniuspay">Mobile Money via GeniusPay</option><option value="saspay">Mobile Money via SasPay</option></select></div></div>
+      <button class="btn main gap" type="button" data-do="buy">Payer ma formule</button>
+      <p class="muted" style="margin-top:12px">Tu es redirigé vers la page de paiement. Nous ne voyons jamais ton code Mobile Money.</p></section>`;
+  },
+  paiements(){
+    const total=S.orders.filter(o=>PAID.includes(o.status)).reduce((s,o)=>s+Number(o.amount_xof||0),0);
+    return `<h1>Mes paiements</h1><section class="card wide">${S.orders.length?`<p class="muted">Total payé</p><p class="big">${money(total)}</p><div class="lines">${S.orders.map(o=>`<div class="line"><div><b>${esc(PACKS[o.pack]?.name||o.pack)}</b><br><span class="muted">${esc(o.reference)}, ${day(o.paid_at||o.created_at)}${o.rail?', '+esc(RAILS[o.rail]||o.rail):''}</span></div>${pill(o.status)}<strong>${money(o.amount_xof)}</strong>${o.status==='en_attente'?`<button class="btn" type="button" data-do="verify" data-ref="${esc(o.reference)}">Vérifier</button>`:`<button class="btn" type="button" data-do="copy" data-ref="${esc(o.reference)}">Copier la référence</button>`}</div>`).join('')}</div>`:`<p>Aucun paiement pour l'instant.</p><a class="btn main gap" href="#formule">Choisir une formule</a>`}</section>`;
+  },
+  profil(){
+    return `<h1>Mon profil</h1><div class="two wide"><form class="card" id="fProfil" novalidate><h2>Mes coordonnées</h2>
+      <label for="prName">Nom complet</label><input id="prName" autocomplete="name" value="${esc(S.profile.full_name)}" required>
+      <label for="prWa">Numéro WhatsApp</label><input id="prWa" type="tel" autocomplete="tel" value="${esc(S.profile.whatsapp)}" required>
+      <label for="prMail">E-mail de connexion</label><input id="prMail" value="${esc(S.user.email)}" readonly style="background:#eef0f5">
+      <p class="err" role="alert"></p><button class="btn main gap">Enregistrer</button></form>
+      <form class="card" id="fPass" novalidate><h2>Changer mon mot de passe</h2>
+      <label for="paNew">Nouveau mot de passe</label><div class="pw"><input id="paNew" type="password" autocomplete="new-password" minlength="8" required><button type="button" data-eye="paNew">Afficher</button></div>
+      <p class="err" role="alert"></p><button class="btn main gap">Changer le mot de passe</button></form></div>
+      <button class="btn gap" type="button" data-out>Se déconnecter</button>`;
+  }
+};
+const doc=d=>`<div class="line"><div><b>${esc(d.title)}</b><br><span class="muted">Ajouté le ${day(d.created_at)}</span></div>${https(d.url)?`<a class="btn" target="_blank" rel="noopener" href="${esc(d.url)}">Ouvrir</a>`:''}</div>`;
+
+function say(text,tone='',link){
+  $('notice').innerHTML=text?`<div class="notice ${tone}"><span>${esc(text)}</span>${link?`<a target="_blank" rel="noopener" href="${esc(link[1])}">${esc(link[0])}</a>`:''}</div>`:'';
+  if(text)scrollTo({top:0});
+}
+// « Proposez-moi » : idées composées avec la niche et le prénom ; si aucune ne plaît, l'équipe en propose d'autres.
+let ideasOpen=false,team=false;
+const picked=n=>document.querySelector(`[name=${n}]:checked`)?.value||'';
+const nicheText=()=>picked('ncNiche')===OTHER?$('ncOtherT').value.trim():picked('ncNiche');
+const slug=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'');
+function ideas(){
+  const n=nicheText(),first=(S.profile.full_name||'').trim().split(/\s+/)[0].slice(0,14),known=NICHES.find(x=>x[0]===n)?.[2];
+  const words=known||(n&&n!==HELP?[n,`Le Coin ${n}`,`${n} Facile`]:null);
+  if(!words)return[];
+  const names=[...(first?[`${first} ${words[0]}`]:[]),words[1],words[2],...(first?[`${words[0]} avec ${first}`]:[])];
+  return names.map(x=>[x,slug(x)]).filter(([n,u])=>n.length<=30&&u.length>1&&u.length<=24);
+}
+function syncNew(){
+  const other=picked('ncNiche')===OTHER;
+  $('ncOther').hidden=!other;$('ncOtherT').disabled=!other;
+  $('ncNames').hidden=team;$('ncNom').disabled=$('ncUser').disabled=team;
+  const b=$('ncAsk'),box=$('ncIdeas'),list=ideas();
+  b.hidden=team;b.setAttribute('aria-expanded',ideasOpen);
+  box.hidden=!ideasOpen&&!team;
+  box.innerHTML=team?`<p class="gap"><b>On te propose un nom et un nom d'utilisateur sur WhatsApp.</b> Rien n'est créé avant ton accord.</p><button class="btn ask" type="button" data-do="team">Finalement, je choisis moi-même</button>`
+    :`${list.length?`<p class="muted gap">Choisis une idée, tu peux ensuite la modifier. On vérifie que le nom d'utilisateur est libre avant de créer le compte.</p><div class="ideas">${list.map(([n,u])=>`<button type="button" data-do="idea" data-n="${esc(n)}" data-u="${esc(u)}" aria-pressed="${$('ncUser').value===u}"><b>${esc(n)}</b><span class="muted">@${esc(u)}</span></button>`).join('')}</div>`
+      :`<p class="gap">${nicheText()&&nicheText()!==HELP?'On te prépare des noms adaptés à ta niche.':picked('ncNiche')===HELP?'Ta niche est à choisir ensemble, donc les noms viendront après.':'Choisis d\'abord ta niche plus haut : les idées de noms en dépendent.'}</p>`}
+      <button class="btn ask" type="button" data-do="team">${list.length?"Aucune ne me plaît, proposez-m'en d'autres":'Proposez-moi des noms sur WhatsApp'}</button>`;
+}
+async function sendNew(){
+  const o=order(),ask=team,email=$('ncEmail').value.trim(),user=$('ncUser').value.trim().replace(/^@/,'');
+  if(!ask&&!/^[a-z0-9_.]{2,24}$/i.test(user)||user.endsWith('.')&&!ask)throw nice("Nom d'utilisateur : 2 à 24 caractères, avec des lettres sans accent, des chiffres, « _ » ou « . », sans espace ni point à la fin.");
+  if(email.toLowerCase()===(S.user.email||'').toLowerCase())throw nice("Cet e-mail est celui de ton espace client. Crée une nouvelle adresse pour ton compte TikTok.");
+  const old=formOf(o)?.payload||{},payload={...old,email,paystiktok:picked('ncPays'),niche:nicheText(),nomcompte:ask?'':$('ncNom').value.trim(),username1:ask?'':user,proposer:ask?'Oui':'',experience:$('ncExp')?.value||old.experience||'',dispo:$('ncDispo')?.value||old.dispo||''};
+  delete payload.mdp; // le mot de passe n'est jamais enregistré en base
+  const row={order_reference:o.reference,user_id:S.user.id,pack:o.pack,dedicated_email:email,channel_name:ask?'À proposer':user,payload};
+  await A.fetch('/rest/v1/tkk2027_intake_submissions','POST',row,'return=minimal');
+  S.sent={email,text:`Bonjour, voici les accès de mon nouvel e-mail pour la commande ${o.reference}.\nE-mail : ${email}\nMot de passe temporaire : ${$('ncPass').value}`};
+  await load();say("");render();scrollTo({top:0});
+}
+let shown;
+function render(){
+  const h=location.hash.slice(1),v=Object.hasOwn(RENDER,h)?h:'accueil';
+  if(v!=='creation')S.sent=null;
+  $('nav').innerHTML=Object.entries(VIEWS).map(([k,[l,i]])=>`<a href="#${k}"${k===(v==='creation'?'dossier':v)?' aria-current="page"':''}>${i}<span>${l}</span></a>`).join('');
+  $('view').innerHTML=RENDER[v]();
+  $('toAdmin').hidden=!S.profile.is_admin;
+  const o=order();
+  document.querySelectorAll('[data-wa]').forEach(a=>a.href=wa(`Bonjour, j'ai une question sur mon dossier TikTok Kit 2027${o?` (${o.reference})`:''}.`));
+  if($('fNew')){
+    ideasOpen=false;team=!!formOf(order())?.payload?.proposer;syncNew();
+    $('ncNiche').addEventListener('change',syncNew);$('ncOtherT').addEventListener('change',syncNew);
+    onForm('fNew',sendNew);
+  }
+  if(v==='profil'){
+    onForm('fProfil',async()=>{
+      const row={full_name:$('prName').value.trim(),whatsapp:$('prWa').value.trim()};
+      await A.fetch('/rest/v1/profiles?id=eq.'+encodeURIComponent(S.user.id),'PATCH',row,'return=minimal');
+      Object.assign(S.profile,row);say('Tes coordonnées sont à jour.');
+    });
+    onForm('fPass',async()=>{await A.fetch('/auth/v1/user','PUT',{password:$('paNew').value});$('paNew').value='';say('Ton mot de passe est changé.')});
+  }
+  if(shown&&shown!==v)scrollTo({top:0});
+  shown=v;
+}
+async function refresh(){await load();render();if(S.failed)say("Certaines informations n'ont pas pu être chargées. Recharge la page dans un instant.",'bad')}
+
+/* ---------- Paiement ---------- */
+async function api(path,opt={}){
+  const s=await A.getSession();
+  if(!s){showAuth();return null}
+  try{const r=await fetch('/api/checkout'+path,{...opt,headers:{'Content-Type':'application/json',apikey:cfg.supabaseAnonKey||'',Authorization:'Bearer '+s.access_token}});return await r.json()}catch{return null}
+}
+async function buy(pack,rail,btn){
+  if(btn){btn.disabled=true;btn.textContent='Ouverture du paiement…'}
+  const r=await api('',{method:'POST',body:JSON.stringify({pack,rail,utm:window.TKK?window.TKK.utm():{}})});
+  if(https(r?.checkout_url)){location.href=r.checkout_url;return}
+  await refresh();
+  say("Le paiement en ligne n'est pas disponible pour le moment.",'info',['Finaliser sur WhatsApp',wa(`Bonjour, je veux payer la formule ${PACKS[pack].name} (${money(PACKS[pack].price)}) par ${RAILS[rail]}${r?.reference?`, référence ${r.reference}`:''}.`)]);
+}
+async function verify(ref){
+  say('Vérification du paiement…','info');
+  const r=await api('?reference='+encodeURIComponent(ref));
+  await refresh();
+  if(PAID.includes(r?.order?.status)){if(!formOf(order())){location.hash='creation';render()}say('Paiement confirmé.')}
+  else say("Ton paiement n'apparaît pas encore. Attends quelques instants, puis réessaie.",'info',['Prévenir sur WhatsApp',wa(`Bonjour, j'ai payé la commande ${ref} mais elle n'est pas confirmée.`)]);
+}
+
+async function enter(session){
+  if(!session?.user)return showAuth();
+  S.user=session.user;S.profile={};S.orders=[];S.forms=[];S.docs=null;S.sent=null;
+  const back=params.get('paiement')==='retour'&&params.get('ref'),pack=wanted(),rail=params.get('rail')||store.get('tkk_pending_rail');
+  await load();
+  $('auth').hidden=true;$('app').hidden=false;say('');render();
+  if(S.failed)say("Certaines informations n'ont pas pu être chargées. Recharge la page dans un instant.",'bad');
+  ['pack','rail','next','paiement','ref'].forEach(k=>params.delete(k));store.del('tkk_pending_pack');store.del('tkk_pending_rail');cleanUrl();
+  if(back)await verify(back);
+  else if(pack)await buy(pack,RAILS[rail]?rail:'geniuspay');
+}
+
+document.addEventListener('click',async e=>{
+  const t=e.target.closest('[data-eye],[data-auth],[data-out],[data-do]');if(!t)return;
+  const d=t.dataset;
+  if(d.eye){const i=$(d.eye),on=i.type==='password';i.type=on?'text':'password';t.textContent=on?'Masquer':'Afficher'}
+  else if(d.auth)showAuth(d.auth);
+  else if('out' in d){await A.logout();Object.assign(S,{user:null,profile:{},orders:[],forms:[],docs:null});$('view').innerHTML='';showAuth()}
+  else if(d.do==='buy')buy(document.querySelector('[name=pack]:checked').value,$('rail').value,t);
+  else if(d.do==='ask'){ideasOpen=!ideasOpen;syncNew()}
+  else if(d.do==='team'){team=!team;ideasOpen=false;syncNew();(team?$('ncIdeas').querySelector('button'):$('ncNom')).focus()}
+  else if(d.do==='idea'){$('ncNom').value=d.n;$('ncUser').value=d.u;t.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===t))}
+  else if(d.do==='pay')buy(order().pack,order().rail||'geniuspay',t);
+  else if(d.do==='verify')verify(d.ref||order().reference);
+  else if(d.do==='copy'){try{await navigator.clipboard.writeText(d.ref);t.textContent='Copiée'}catch{say('Référence : '+d.ref,'info')}}
+});
+addEventListener('hashchange',()=>{if(S.user&&!$('app').hidden){if(shown!==(location.hash.slice(1)||'accueil')){say('');render()}}});
+window.TKKSpace={enter,showAuth,refresh};
+
+(async()=>{
+  if(!A?.configured()){showAuth();$('fLogin').querySelector('.err').textContent="La connexion n'est pas disponible pour le moment.";return}
+  try{if(await recovery())return}catch{}
+  const s=await A.getSession();
+  s?await enter(s):showAuth(params.get('next')==='checkout'?'signup':'login');
+})();
+}
+</script>
 </body>
 </html>
