@@ -104,12 +104,58 @@ main{padding:26px clamp(16px,3vw,40px) 60px;max-width:1240px;width:100%;margin:0
 .ticks{margin:14px 0 0;padding:0;list-style:none}
 .ticks li{padding:7px 0 7px 28px;position:relative}
 .ticks li::before{content:"";position:absolute;left:4px;top:13px;width:12px;height:6px;border:solid var(--pink);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
-.packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px;border:0;padding:0}
-.packs label{margin:0;padding:16px;border-radius:16px;border:2px solid #dfe2ea;background:#fff;cursor:pointer;font-weight:400}
-.packs label:has(:checked){border-color:var(--pink);background:#fff3f5}
-.packs label:has(:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
-.packs input{position:absolute;opacity:0;width:1px;height:1px}
-.packs b{display:block;font-size:16px}.packs .big{font-size:22px;margin:4px 0 6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.offer{container-type:inline-size;margin-top:24px}
+.offer fieldset{border:0;padding:0;margin:0}
+.offer input[type=radio]{position:absolute;opacity:0;width:1px;height:1px}
+.plans{display:grid;gap:18px}
+.plan{position:relative;display:flex;flex-direction:column;padding:22px 20px;border-radius:var(--r);border:2px solid #dfe2ea;background:#fff}
+.plan:hover{border-color:#b6bccb}
+.plan.hot{border-color:#ff9db1;box-shadow:0 0 0 5px rgba(254,44,85,.1),0 16px 36px rgba(254,44,85,.16)}
+.plan:has([name=pack]:checked){border-color:var(--press);background:#fff3f5}
+.plan:has([name=pack]:focus-visible),.rails label:has(:focus-visible){outline:3px solid var(--accent);outline-offset:3px}
+.plan>label{display:flex;align-items:center;gap:10px;margin:0;font-size:18px;font-weight:700;line-height:1.25;cursor:pointer}
+.plan>label::after{content:"";position:absolute;z-index:1;inset:0;border-radius:inherit}
+.dot{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid #7c869c;background:#fff}
+:checked+label .dot,.rails :checked~.dot{border:7px solid var(--press)}
+.flag{position:absolute;top:-13px;left:18px;padding:3px 12px;border-radius:99px;background:var(--press);color:#fff;font-size:13px;font-weight:700}
+.hook{margin-top:8px;color:var(--muted);font-size:15px;line-height:1.4}
+.cost{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;margin-top:14px}
+.cost .big{font-size:26px;white-space:nowrap}.cost s{color:var(--muted);font-size:15px;white-space:nowrap}
+.offer .seg{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:12px;padding:4px;border-radius:13px;background:#fbe1e6}
+.seg label{display:grid;place-items:center;min-height:44px;margin:0;padding:4px 6px;border-radius:10px;font-size:14px;line-height:1.2;text-align:center;cursor:pointer}
+.seg :checked+label{background:#fff;color:#b0102f;box-shadow:0 1px 4px rgba(15,23,42,.18)}
+.seg :focus-visible+label{outline:3px solid var(--accent);outline-offset:1px}
+.incl{list-style:none;margin:16px 0 0;padding:14px 0 0;border-top:1px solid var(--line);font-size:15px;line-height:1.4}
+.incl li{position:relative;padding:5px 0 5px 26px}
+.incl li::before{content:"";position:absolute;left:3px;top:10px;width:12px;height:6px;border:solid var(--press);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
+.incl .no{color:var(--muted)}.incl .no::before{top:14px;height:0;border-width:0 0 2.5px;border-color:#7c869c;transform:none}
+.incl .deal{margin-top:8px;padding:10px 12px;border-radius:12px;background:#fdeccb;color:#6b3410}.incl .deal::before{display:none}
+.incl .deal.free{background:#d3f2e6;color:#065f46}
+.pay{margin-top:22px}
+.pay legend{padding:0;font-size:19px;font-weight:700;letter-spacing:-.01em}
+.rails{display:grid;gap:12px;margin-top:14px}
+.rails label{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;margin:0;padding:16px;border-radius:16px;border:2px solid #dfe2ea;background:#fff;cursor:pointer}
+.rails label:hover{border-color:#b6bccb}
+.rails label:has(:checked){border-color:var(--press);background:#fff3f5}
+.rails b{font-size:16px;line-height:1.3}
+.ops{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.ops span{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;border:1px solid #dfe2ea;background:#fff;font-size:13px;font-weight:600;white-space:nowrap}
+.ops span::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--c)}
+.know{margin-top:18px;padding:12px 16px;border-radius:13px;background:#eef0f5;font-size:14px}
+.cta{width:100%;min-height:54px;margin-top:18px;font-size:17px}
+.faq{margin-top:22px;padding-block:8px}.faq details{margin:0;padding:0;border:0}
+.faq summary{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:48px;list-style:none;font-size:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:9px;height:9px;margin:0 4px 4px 0;border:solid var(--press);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.faq [open] summary::after{transform:rotate(-135deg);margin-bottom:-4px}
+.faq table{width:100%;margin:14px 0;border-collapse:collapse;font-size:14px;line-height:1.35;table-layout:fixed}
+.faq th,.faq td{padding:10px 8px 10px 0;border-top:1px solid var(--line);text-align:left;vertical-align:top;overflow-wrap:break-word;hyphens:auto}
+.faq thead :is(td,th){border:0}.faq tbody th{color:var(--muted);font-weight:600}
+.paybar{display:none}
+@container(min-width:480px){.rails{grid-template-columns:1fr 1fr}}
+@container(min-width:640px){.plans{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.plan{padding:24px 16px 20px}.hook{min-height:2.8em}.plan>label{gap:8px;font-size:clamp(15.5px,2.2cqw,18px)}.cta{width:auto;min-width:min(100%,420px)}}
+@container(min-width:1080px){.hook{min-height:0}}
 .lines{margin-top:8px}
 .line{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;align-items:center;padding:15px 0;border-top:1px solid var(--line)}
 .line:first-child{border-top:0}
@@ -149,6 +195,14 @@ details{margin-top:22px;border-top:1px solid var(--line);padding-top:8px}summary
  .grid{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:720px){.hero{grid-template-columns:minmax(0,1fr)}.climb{min-height:200px}.hero .acts,.hero .acts .btn{width:100%}.card{padding:20px 18px}}
+@media(max-width:767.98px){
+ .paybar{position:fixed;z-index:8;inset:auto 0 calc(67px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 16px;background:#fff;border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(15,23,42,.1)}
+ .paybar.off{visibility:hidden}
+ .paybar b,.paybar span{display:block;line-height:1.3}.paybar b{font-size:14px}.paybar span{font-size:17px;font-weight:800;white-space:nowrap}
+ .paybar .btn{flex:none;min-width:112px}
+ main:has(.paybar){padding-bottom:140px}
+ html:has(.paybar){scroll-padding-bottom:160px}
+}
 </style>
 </head>
 <body>
@@ -246,6 +300,13 @@ const PACKS={
   accompagnement:{name:'Accompagnement complet',price:99000,desc:"Un suivi jusqu'au dépôt de ta candidature.",items:['Tout le pack Lancement','Suivi hebdomadaire et analyse de tes statistiques','Dépôt de ta candidature Creator Rewards','Module paiement : Payoneer et PayPal','Premières vidéos créées ensemble, ou formation aux outils IA']},
   beta:{name:'Lancement, offre bêta',price:34300,desc:'Le pack Lancement au tarif bêta, contre ton témoignage.',items:['Tout le pack Lancement','Tarif limité aux 10 premières places']}
 };
+// Cartes de la page « Choisis ta formule ». « no » : non inclus.
+const OFFERS={
+  essentiel:['Démarrage rapide en autonomie.',['Création et configuration de base du compte','Paramétrage initial essentiel','Guide PDF/texte de prise en main',{no:'Sans suivi personnalisé après livraison'}]],
+  lancement:['Le meilleur équilibre pour lancer ton activité.',['Tout ce qui est inclus dans Essentiel','Accompagnement au lancement et optimisation du profil','Checklist de publication et premiers réglages clés']],
+  accompagnement:["Zéro friction jusqu'au dépôt de ta candidature.",['Tout ce qui est inclus dans Lancement (hors contrainte bêta)','Suivi continu étape par étape','Vérification et structuration du dossier',"Accompagnement jusqu'au dépôt de candidature",'Support prioritaire']]
+};
+const OPERATORS=[['Wave','#1dc8ff'],['Orange Money','#ff7900'],['MTN','#ffcc00'],['Moov','#0066b3']];
 const RAILS={geniuspay:'GeniusPay',saspay:'SasPay'};
 const STATUS={en_attente:['En attente de paiement','warn'],'payé':['Payé','ok'],'échoué':['Paiement échoué','bad'],'abandonné':['Abandonné','bad'],'intake_reçu':['Informations reçues','ok'],en_cours:['En cours de création','ok'],'livré':['Livré','ok']};
 const PAID=['payé','intake_reçu','en_cours','livré'], DEAD=['échoué','abandonné'];
@@ -276,7 +337,7 @@ const VIEWS={
   paiements:['Paiements',ic('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/>')],
   profil:['Profil',ic('<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/>')]
 };
-const S={user:null,profile:{},orders:[],forms:[],docs:null,failed:false};
+const S={user:null,profile:{},orders:[],forms:[],docs:null,failed:false,pick:null,rail:'geniuspay'};
 
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>Number(n||0).toLocaleString('fr-FR')+' FCFA';
@@ -456,14 +517,34 @@ const RENDER={
       <p class="err" role="alert"></p><button class="btn main gap">Envoyer ma demande</button></form>`;
   },
   formule(){
-    const o=order(),has=o&&PAID.includes(o.status),p=o&&PACKS[o.pack],sel=wanted()||(o&&!has?o.pack:'lancement');
+    const o=order(),has=o&&PAID.includes(o.status),p=o&&PACKS[o.pack],sel=S.pick||wanted()||(o&&!has&&p?o.pack:'beta');
+    const plan=([k,[hook,items]])=>{
+      const hot=k==='lancement',on=k===sel||hot&&sel==='beta';
+      return `<div class="plan${hot?' hot':''}">${hot?'<span class="flag">Offre bêta -30%</span>':''}
+        <input type="radio" name="pack" id="pk-${k}" value="${k}"${on?' checked':''} aria-describedby="pd-${k}"><label for="pk-${k}"><span class="dot"></span>${esc(PACKS[k].name)}</label>
+        <div id="pd-${k}"><p class="hook">${esc(hook)}</p><p class="cost">${hot?`<span class="big" id="hotPrice"></span><s id="hotOld"><span class="sr">au lieu de </span>${money(PACKS[k].price)}</s>`:`<span class="big">${money(PACKS[k].price)}</span>`}</p></div>
+        ${hot?`<fieldset class="seg"><legend class="sr">Tarif de la formule Lancement</legend>${[['beta','Tarif bêta'],['lancement','Tarif normal']].map(([v,l])=>`<div><input type="radio" name="tarif" id="tf-${v}" value="${v}"${v===(sel==='lancement'?'lancement':'beta')?' checked':''}><label for="tf-${v}">${l}</label></div>`).join('')}</fieldset>`:''}
+        <ul class="incl">${items.map(i=>i.no?`<li class="no">${esc(i.no)}</li>`:`<li>${esc(i)}</li>`).join('')}${hot?'<li class="deal" id="hotDeal"></li>':''}</ul></div>`;
+    };
     return `<h1>${has?'Ma formule':'Choisis ta formule'}</h1>
-    ${has&&p?`<section class="card wide"><div class="row"><p class="big">${esc(p.name)}</p>${pill(o.status)}</div><p class="muted">${esc(p.desc)}</p><ul class="ticks">${p.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></section>`:''}
-    <section class="card wide"><h2>${has?'Prendre une autre formule':'Formules disponibles'}</h2>
-      <fieldset class="packs"><legend hidden>Formule</legend>${Object.entries(PACKS).map(([k,x])=>`<label><input type="radio" name="pack" value="${k}"${k===sel?' checked':''}><b>${esc(x.name)}</b><p class="big">${money(x.price)}</p><span class="muted">${esc(x.desc)}</span></label>`).join('')}</fieldset>
-      <div class="two"><div><label for="rail">Moyen de paiement</label><select id="rail"><option value="geniuspay">Mobile Money via GeniusPay</option><option value="saspay">Mobile Money via SasPay</option></select></div></div>
-      <button class="btn main gap" type="button" data-do="buy">Payer ma formule</button>
-      <p class="muted" style="margin-top:12px">Tu es redirigé vers la page de paiement. Nous ne voyons jamais ton code Mobile Money.</p></section>`;
+    ${has&&p?`<section class="card wide"><div class="row"><p class="big">${esc(p.name)}</p>${pill(o.status)}</div><p class="muted">${esc(p.desc)}</p><ul class="ticks">${p.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></section><h2 style="margin-top:30px">Prendre une autre formule</h2>`:''}
+    <div class="offer" id="offer">
+      <fieldset><legend class="sr">Formule</legend><div class="plans">${Object.entries(OFFERS).map(plan).join('')}</div></fieldset>
+      <section class="card pay"><fieldset><legend>Moyen de paiement</legend><div class="rails">${Object.entries(RAILS).map(([k,l])=>`<label><input type="radio" name="rail" value="${k}"${k===S.rail?' checked':''}><b>Mobile Money — ${l}</b><span class="dot"></span><span class="ops">${OPERATORS.map(([n,c])=>`<span style="--c:${c}">${n}</span>`).join('')}</span></label>`).join('')}</div></fieldset>
+        <p class="know">Creator Rewards, le programme de TikTok qui paie les vues, est réservé aux personnes qui vivent dans un pays ouvert par TikTok. Tu peux commander depuis un autre pays, mais ce programme ne paiera pas tes vues.</p>
+        <button class="btn main cta" type="button" data-do="buy" id="cta"></button>
+        <p class="muted" style="margin-top:12px">Tu es redirigé vers la page de paiement. Nous ne voyons jamais ton code Mobile Money.</p></section>
+      <section class="card faq"><details><summary>Quelle différence entre Lancement et Accompagnement complet ?</summary>
+        <p>Lancement t'aide à bien démarrer, puis tu continues en autonomie. Avec Accompagnement complet, on te suit étape par étape jusqu'au dépôt de ta candidature.</p>
+        <table><thead><tr><td></td><th scope="col">Lancement</th><th scope="col">Accompagnement complet</th></tr></thead><tbody>
+        <tr><th scope="row">Prix</th><td>${money(PACKS.lancement.price)}, ou ${money(PACKS.beta.price)} en bêta</td><td>${money(PACKS.accompagnement.price)}</td></tr>
+        <tr><th scope="row">Suivi</th><td>Au lancement</td><td>Continu, étape par étape</td></tr>
+        <tr><th scope="row">Dossier de candidature</th><td>Non inclus</td><td>Vérifié et structuré, jusqu'au dépôt</td></tr>
+        <tr><th scope="row">Support prioritaire</th><td>Non</td><td>Oui</td></tr>
+        <tr><th scope="row">Témoignage demandé</th><td>Seulement au tarif bêta</td><td>Non</td></tr></tbody></table>
+        <p class="muted" style="padding-bottom:12px">C'est TikTok qui accepte ou refuse la candidature.</p></details></section>
+    </div>
+    <div class="paybar" id="paybar" role="region" aria-label="Formule choisie"><div><b id="barName"></b><span id="barPrice"></span></div><button class="btn main" type="button" data-do="buy" id="barBtn">Payer</button></div>`;
   },
   paiements(){
     const total=S.orders.filter(o=>PAID.includes(o.status)).reduce((s,o)=>s+Number(o.amount_xof||0),0);
@@ -522,6 +603,26 @@ async function sendNew(){
   S.sent={email,text:`Bonjour, voici les accès de mon nouvel e-mail pour la commande ${o.reference}.\nE-mail : ${email}\nMot de passe temporaire : ${$('ncPass').value}`};
   await load();say("");render();scrollTo({top:0});
 }
+// Formule : le choix (formule, tarif, moyen de paiement) pilote le prix, les boutons et la barre mobile.
+let ctaSeen;
+function syncOffer(){
+  const tarif=picked('tarif'),beta=tarif==='beta',card=picked('pack'),k=card==='lancement'?tarif:card;
+  S.pick=k;S.rail=picked('rail');
+  $('hotPrice').textContent=money(PACKS[tarif].price);$('hotOld').hidden=!beta;
+  $('hotDeal').className='deal'+(beta?'':' free');
+  $('hotDeal').innerHTML=beta?'<b>Contrepartie :</b> tarif bêta conditionné à un témoignage après usage.':'<b>Sans contrepartie :</b> aucun témoignage demandé.';
+  const name=k==='beta'?'Lancement (Bêta)':PACKS[k].name,price=money(PACKS[k].price),text=`Payer ${price} — ${name}`;
+  $('cta').textContent=text;$('barName').textContent=name;$('barPrice').textContent=price;$('barBtn').setAttribute('aria-label',text);
+}
+function startOffer(){
+  $('offer').addEventListener('change',e=>{if(e.target.name==='tarif')$('pk-lancement').checked=true;syncOffer()});
+  // Toucher « Tarif bêta » ou « Tarif normal », même déjà coché, choisit aussi Lancement.
+  $('offer').addEventListener('click',e=>{if(e.target.name==='tarif'){$('pk-lancement').checked=true;syncOffer()}});
+  syncOffer();
+  // La barre mobile s'efface quand le bouton principal est à l'écran.
+  ctaSeen=new IntersectionObserver(([x])=>$('paybar')?.classList.toggle('off',x.isIntersecting),{rootMargin:'0px 0px -70px'});
+  ctaSeen.observe($('cta'));
+}
 let shown;
 function render(){
   const h=location.hash.slice(1),v=Object.hasOwn(RENDER,h)?h:'accueil';
@@ -531,6 +632,7 @@ function render(){
   $('toAdmin').hidden=!S.profile.is_admin;
   const o=order();
   document.querySelectorAll('[data-wa]').forEach(a=>a.href=wa(`Bonjour, j'ai une question sur mon dossier TikTok Kit 2027${o?` (${o.reference})`:''}.`));
+  ctaSeen?.disconnect();if($('offer'))startOffer();
   if($('fNew')){
     ideasOpen=false;team=!!formOf(order())?.payload?.proposer;syncNew();
     $('ncNiche').addEventListener('change',syncNew);$('ncOtherT').addEventListener('change',syncNew);
@@ -556,7 +658,8 @@ async function api(path,opt={}){
   try{const r=await fetch('/api/checkout'+path,{...opt,headers:{'Content-Type':'application/json',apikey:cfg.supabaseAnonKey||'',Authorization:'Bearer '+s.access_token}});return await r.json()}catch{return null}
 }
 async function buy(pack,rail,btn){
-  if(btn){btn.disabled=true;btn.textContent='Ouverture du paiement…'}
+  if(btn){document.querySelectorAll('[data-do=buy]').forEach(b=>b.disabled=true);btn.disabled=true;btn.textContent=btn.id==='barBtn'?'Ouverture…':'Ouverture du paiement…'}
+  S.pick=pack;S.rail=rail;
   const r=await api('',{method:'POST',body:JSON.stringify({pack,rail,utm:window.TKK?window.TKK.utm():{}})});
   if(https(r?.checkout_url)){location.href=r.checkout_url;return}
   await refresh();
@@ -572,7 +675,7 @@ async function verify(ref){
 
 async function enter(session){
   if(!session?.user)return showAuth();
-  S.user=session.user;S.profile={};S.orders=[];S.forms=[];S.docs=null;S.sent=null;
+  S.user=session.user;S.profile={};S.orders=[];S.forms=[];S.docs=null;S.sent=null;S.pick=null;S.rail='geniuspay';
   const back=params.get('paiement')==='retour'&&params.get('ref'),pack=wanted(),rail=params.get('rail')||store.get('tkk_pending_rail');
   await load();
   $('auth').hidden=true;$('app').hidden=false;say('');render();
@@ -588,7 +691,7 @@ document.addEventListener('click',async e=>{
   if(d.eye){const i=$(d.eye),on=i.type==='password';i.type=on?'text':'password';t.textContent=on?'Masquer':'Afficher'}
   else if(d.auth)showAuth(d.auth);
   else if('out' in d){await A.logout();Object.assign(S,{user:null,profile:{},orders:[],forms:[],docs:null});$('view').innerHTML='';showAuth()}
-  else if(d.do==='buy')buy(document.querySelector('[name=pack]:checked').value,$('rail').value,t);
+  else if(d.do==='buy')buy(S.pick,S.rail,t);
   else if(d.do==='ask'){ideasOpen=!ideasOpen;syncNew()}
   else if(d.do==='team'){team=!team;ideasOpen=false;syncNew();(team?$('ncIdeas').querySelector('button'):$('ncNom')).focus()}
   else if(d.do==='idea'){$('ncNom').value=d.n;$('ncUser').value=d.u;t.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===t))}
@@ -597,6 +700,8 @@ document.addEventListener('click',async e=>{
   else if(d.do==='copy'){try{await navigator.clipboard.writeText(d.ref);t.textContent='Copiée'}catch{say('Référence : '+d.ref,'info')}}
 });
 addEventListener('hashchange',()=>{if(S.user&&!$('app').hidden){if(shown!==(location.hash.slice(1)||'accueil')){say('');render()}}});
+// Retour arrière depuis la page de paiement : les boutons redeviennent utilisables.
+addEventListener('pageshow',e=>{if(e.persisted&&S.user&&!$('app').hidden)render()});
 window.TKKSpace={enter,showAuth,refresh};
 
 (async()=>{
