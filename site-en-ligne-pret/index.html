@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  LANDING PAGE — Produit "Compte TikTok éligible à la monétisation"
+  VERSION REFONTE UX/UI + COPYWRITING DE CONVERSION (2026-12)
+  Structure : Héros + engagements → Problème → Preuve et Transparence
+              → Comparatif des formules → Témoignages → FAQ → CTA
+  Paiement : AUCUN lien statique — API GeniusPay/SasPay côté serveur
+  (/api/checkout). Les boutons data-geniuspay / data-saspay exigent un
+  compte client, puis redirigent vers le checkout du prestataire.
+  ============================================================
+-->
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TikTok Kit 2027 — Compte TikTok éligible à la monétisation (France / USA / UK / Allemagne)</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; background:#0a0a0f; color:#f2f2f5; line-height:1.6; }
+  .wrap { max-width:1060px; margin:0 auto; padding:0 20px; }
+  .grad { background:linear-gradient(92deg,#25F4EE,#FE2C55); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  a { color:inherit; }
+
+  /* ---------- Header / Nav ---------- */
+  header { padding:16px 0; border-bottom:1px solid #1e1e28; position:sticky; top:0; z-index:40; background:rgba(10,10,15,.92); backdrop-filter:blur(8px); }
+  header .wrap { display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; }
+  .logo { font-weight:800; font-size:19px; letter-spacing:-.5px; }
+  .logo span { color:#FE2C55; }
+  nav { display:flex; gap:18px; align-items:center; }
+  nav a { text-decoration:none; color:#a7a7bb; font-size:14px; font-weight:600; }
+  nav a:hover { color:#fff; }
+  .header-actions{display:flex;gap:10px;align-items:center}
+  .header-account{background:transparent;color:#f2f2f5;border:1px solid #3a3a4f;font-weight:700;padding:8px 16px;border-radius:999px;text-decoration:none;font-size:13.5px}
+  .btn-wa { background:#25D366; color:#052e16; font-weight:800; padding:9px 18px; border-radius:999px; text-decoration:none; font-size:13.5px; display:inline-block; }
+
+  /* ---------- Héros ---------- */
+  .hero { padding:58px 0 42px; display:grid; grid-template-columns:1.05fr .95fr; gap:44px; align-items:center; }
+  .badge { display:inline-block; background:#1a1a26; border:1px solid #2b2b3d; color:#c9c9d6; font-size:13px; padding:6px 14px; border-radius:999px; margin-bottom:20px; }
+  .hero h1 { font-size:42px; line-height:1.15; font-weight:900; letter-spacing:-1px; margin-bottom:16px; }
+  .hero p.lead { font-size:17px; color:#a7a7bb; margin-bottom:26px; }
+  .hero-btns { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:22px; }
+  .btn-wa2 { background:#25D366; color:#052e16; font-weight:800; padding:15px 28px; border-radius:999px; text-decoration:none; font-size:15.5px; display:inline-block; }
+  .btn-ghost { background:transparent; color:#f2f2f5; font-weight:700; padding:15px 28px; border-radius:999px; text-decoration:none; font-size:15.5px; border:1px solid #3a3a4f; display:inline-block; }
+  .trust-strip { display:flex; gap:10px 22px; flex-wrap:wrap; font-size:13.5px; color:#c9c9d6; }
+  .trust-strip span { display:inline-flex; align-items:center; gap:6px; }
+  .hero-img { width:100%; border-radius:20px; border:1px solid #232333; box-shadow:0 24px 60px rgba(0,0,0,.5); }
+
+  /* ---------- Engagements ---------- */
+  section { padding:52px 0; }
+  h2 { font-size:28px; font-weight:800; letter-spacing:-.5px; text-align:center; margin-bottom:12px; }
+  .sub { text-align:center; color:#a7a7bb; max-width:660px; margin:0 auto 36px; font-size:16px; }
+  .engagements { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; }
+  .engagement { background:#13131d; border:1px solid #232333; border-radius:16px; padding:22px; }
+  .engagement .ic { font-size:24px; margin-bottom:10px; display:block; }
+  .engagement h3 { font-size:15.5px; margin-bottom:6px; }
+  .engagement p { font-size:13.5px; color:#a7a7bb; }
+
+  /* ---------- Problème ---------- */
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
+  .card { background:#13131d; border:1px solid #232333; border-radius:18px; padding:26px; }
+  .card .ic { font-size:28px; margin-bottom:10px; display:block; }
+  .card h3 { font-size:16.5px; margin-bottom:6px; }
+  .card p { color:#a7a7bb; font-size:14px; }
+
+  /* ---------- Preuve et Transparence ---------- */
+  .proof-intro { text-align:center; max-width:680px; margin:0 auto 34px; color:#a7a7bb; font-size:16px; }
+  .steps-proof { display:grid; grid-template-columns:repeat(auto-fit,minmax(215px,1fr)); gap:14px; margin-bottom:14px; }
+  .step-proof { background:#13131d; border:1px solid #232333; border-radius:16px; padding:22px; }
+  .step-proof .n { width:34px; height:34px; border-radius:50%; background:linear-gradient(135deg,#25F4EE,#FE2C55); display:flex; align-items:center; justify-content:center; font-weight:900; font-size:15px; margin-bottom:12px; color:#0a0a0f; }
+  .step-proof h3 { font-size:15px; margin-bottom:6px; }
+  .step-proof p { font-size:13.5px; color:#a7a7bb; }
+  .proof-img { width:100%; border-radius:16px; border:1px solid #232333; margin-bottom:36px; }
+  .routes { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; margin-bottom:28px; }
+  .route { background:#13131d; border:1px solid #232333; border-radius:18px; padding:26px; }
+  .route .tag { display:inline-block; font-size:12px; font-weight:800; padding:4px 12px; border-radius:999px; margin-bottom:12px; }
+  .route.r1 .tag { background:rgba(37,243,238,.12); color:#25F4EE; }
+  .route.r2 .tag { background:rgba(254,44,85,.12); color:#FE2C55; }
+  .route h3 { font-size:16.5px; margin-bottom:8px; }
+  .route p { font-size:14px; color:#c9c9d6; }
+  .warn { background:#241a12; border:1px solid #4a3419; color:#f5cf9a; border-radius:14px; padding:16px 20px; font-size:14.5px; margin-bottom:24px; }
+  .not-do { background:#13131d; border:1px solid #232333; border-radius:18px; padding:26px; }
+  .not-do h3 { font-size:16.5px; margin-bottom:10px; }
+  .not-do li { list-style:none; font-size:14px; color:#c9c9d6; padding:5px 0; }
+  .not-do li::before { content:"❌  "; }
+  .why { background:#13131d; border:1px solid #232333; border-radius:18px; padding:26px; margin-bottom:24px; }
+  .why h3 { font-size:16.5px; margin-bottom:8px; }
+  .why p { font-size:14px; color:#c9c9d6; }
+
+  /* ---------- Comparatif ---------- */
+  .table-wrap { overflow-x:auto; border:1px solid #232333; border-radius:20px; background:#13131d; }
+  table { width:100%; border-collapse:collapse; min-width:640px; }
+  th, td { padding:13px 16px; text-align:center; border-bottom:1px solid #20202f; font-size:14px; }
+  th { background:#181824; font-weight:800; font-size:14.5px; }
+  th.first, td.first { text-align:left; width:42%; color:#d8d8e4; }
+  th.hot { color:#25F4EE; border:2px solid #FE2C55; border-radius:12px; background:#1d1120; }
+  td.hot { background:rgba(254,44,85,.06); }
+  tr:last-child td { border-bottom:none; }
+  .prix { font-weight:900; font-size:17px; }
+  .justify { text-align:center; max-width:760px; margin:18px auto 0; color:#a7a7bb; font-size:14.5px; }
+  .beta-note { text-align:center; margin-top:18px; color:#f5cf9a; font-size:14.5px; }
+
+  /* ---------- Témoignages ---------- */
+  .testi { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; }
+  .testi .card { background:#13131d; border:1px solid #232333; border-radius:18px; padding:26px; }
+  .testi .quote { font-size:14.5px; color:#d8d8e4; margin-bottom:14px; font-style:italic; }
+  .testi .who { font-size:13px; color:#8a8aa0; }
+  .proof-note { text-align:center; margin-top:18px; color:#8a8aa0; font-size:13.5px; }
+
+  /* ---------- FAQ ---------- */
+  .faq details { background:#13131d; border:1px solid #232333; border-radius:14px; padding:18px 22px; margin-bottom:12px; }
+  .faq summary { font-weight:700; cursor:pointer; font-size:15.5px; list-style:none; display:flex; justify-content:space-between; align-items:center; }
+  .faq summary::-webkit-details-marker { display:none; }
+  .faq summary::after { content:"+"; font-size:20px; color:#25F4EE; }
+  .faq details[open] summary::after { content:"–"; }
+  .faq p { color:#a7a7bb; font-size:14px; margin-top:10px; }
+
+  /* ---------- CTA final ---------- */
+  .final { text-align:center; background:linear-gradient(160deg,#141422,#1d1020); border:1px solid #2b2b3d; border-radius:24px; padding:48px 26px; }
+  .final h2 { margin-bottom:10px; }
+  .final p { color:#a7a7bb; max-width:580px; margin:0 auto 26px; }
+
+  footer { padding:36px 0 48px; text-align:center; color:#6d6d84; font-size:13px; }
+
+  /* ---------- Barre WhatsApp fixe (mobile) ---------- */
+  .sticky-wa { display:none; }
+  @media (max-width:900px){
+    .hero { grid-template-columns:1fr; }
+    .hero h1 { font-size:31px; }
+    .hero-img { max-width:460px; margin:0 auto; }
+  }
+  @media (max-width:768px){
+    body { padding-bottom:70px; }
+    nav { display:none; }
+    .sticky-wa { display:flex; align-items:center; justify-content:space-between; gap:10px; position:fixed; left:0; right:0; bottom:0; z-index:50;
+      background:rgba(10,10,15,.96); border-top:1px solid #232333; padding:10px 14px calc(10px + env(safe-area-inset-bottom)); }
+    .sticky-wa .lbl { font-size:12.5px; color:#c9c9d6; line-height:1.35; }
+    .sticky-wa .lbl b { color:#fff; display:block; font-size:13.5px; }
+    .sticky-wa a { background:#25D366; color:#052e16; font-weight:800; padding:12px 20px; border-radius:999px; text-decoration:none; font-size:15px; white-space:nowrap; }
+  }
+  @media (max-width:640px){ .hero{padding-top:40px;} h2{font-size:24px;} }
+</style>
+<script src="/js/config.js"></script><script src="/js/supabase.js"></script>
+</head>
+<body>
+
+<!-- ============ HEADER / NAV ============ -->
+<header>
+  <div class="wrap">
+    <div class="logo">TikTok Kit <span>2027</span></div>
+    <nav>
+      <a href="#offres">Offres</a>
+      <a href="#transparence">Transparence</a>
+      <a href="#faq">FAQ</a>
+      <a href="/compte.html">👤 Mon compte</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn-wa" href="https://wa.me/2250170670704?text=Salut%20!%20Je%20veux%20cr%C3%A9er%20mon%20compte%20TikTok%20%C3%A9ligible.%20Peux-tu%20me%20dire%20comment%20%C3%A7a%20marche%20%3F" target="_blank">💬 WhatsApp</a>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HÉROS ============ -->
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <div class="badge">🇨🇮 🇧🇯 🇨🇲 🇨🇬 — Pour la Côte d'Ivoire, le Bénin, le Cameroun et le Congo</div>
+      <h1>Un compte TikTok <span class="grad">éligible à la monétisation</span>, créé dans le pays qui paie, et accompagné jusqu'à ton premier retrait</h1>
+      <p class="lead">On crée ton compte TikTok dans un pays éligible (France, USA, Royaume-Uni, Allemagne), on choisit ta niche ensemble, et on te guide pas à pas jusqu'à la candidature et au retrait de tes gains. Avec ton email neuf, tes informations, et <b>aucun secret entre nous</b>.</p>
+      <div class="hero-btns">
+        <a class="btn-wa2" href="https://wa.me/2250170670704?text=Bonjour%20!%20Je%20veux%20cr%C3%A9er%20mon%20compte%20TikTok%20%C3%A9ligible.%20Quel%20pays%20me%20conseilles-tu%20%3F" target="_blank">💬 Je commence sur WhatsApp</a>
+        <a class="btn-ghost" href="#offres">Voir les formules</a>
+      </div>
+      <div class="trust-strip">
+        <span>⚡ Réponse en quelques heures</span>
+        <span>🔐 Compte sécurisé à ton nom</span>
+        <span>💳 Paiement Mobile Money sécurisé</span>
+        <span>📦 Comptes livrés avec preuves</span>
+      </div>
+    </div>
+    <div>
+      <img class="hero-img" src="/img/hero-proof.png" alt="Compte TikTok éligible à la monétisation — preuve de livraison">
+    </div>
+  </div>
+</div>
+
+<!-- ============ ENGAGEMENTS ============ -->
+<section style="padding-top:40px;">
+  <div class="wrap">
+    <h2>Nos 4 engagements</h2>
+    <p class="sub">Ce que tu peux retenir avant même de lire la suite.</p>
+    <div class="engagements">
+      <div class="engagement">
+        <span class="ic">✅</span>
+        <h3>Le compte est à ton nom, à 100 %</h3>
+        <p>Créé avec tes informations, te restitué avec les preuves. Après livraison, il est entièrement ton.</p>
+      </div>
+      <div class="engagement">
+        <span class="ic">💸</span>
+        <h3>Tes gains, sans intermédiaire</h3>
+        <p>On te montre les routes officielles : Payoneer (partenaire TikTok LIVE) et PayPal (Creator Rewards).</p>
+      </div>
+      <div class="engagement">
+        <span class="ic">🔒</span>
+        <h3>Aucun paiement sans confirmation</h3>
+        <p>Tu paies sur un lien sécurisé, avec une référence de commande claire. Pas de « j'envoie et j'espère ».</p>
+      </div>
+      <div class="engagement">
+        <span class="ic">🤝</span>
+        <h3>Un accompagnement humain</h3>
+        <p>Un vrai guide qui te répond et te suit. Pas de robots, pas d'automatisation invisible.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROBLÈME ============ -->
+<section style="padding-top:0;">
+  <div class="wrap">
+    <h2>Pourquoi ton compte actuel ne monétise pas ?</h2>
+    <p class="sub">La Côte d'Ivoire, le Sénégal, le Cameroun… ne font pas partie des pays éligibles du programme Creator Rewards. Peu importe tes abonnés : sans compte enregistré dans un pays éligible, TikTok refuse la candidature.</p>
+    <div class="cards">
+      <div class="card">
+        <span class="ic">🌍</span>
+        <h3>Le mauvais pays d'enregistrement</h3>
+        <p>Ton compte créé depuis ton pays est bloqué dès le départ. On repart sur un email neuf, jamais utilisé, enregistré dans le pays de ton choix.</p>
+      </div>
+      <div class="card">
+        <span class="ic">🎯</span>
+        <h3>Pas de niche = pas de vues</h3>
+        <p>Sans niche claire, l'algorithme ne pousse pas tes vidéos. On choisit ensemble une niche avec une demande réelle dans le pays visé.</p>
+      </div>
+      <div class="card">
+        <span class="ic">⏱</span>
+        <h3>Des vidéos trop courtes</h3>
+        <p>En dessous d'1 minute, TikTok ne paie rien — même avec des millions de vues. Nos plans de contenu sont pensés pour des vidéos de plus d'1 minute dès le jour 1.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PREUVE ET TRANSPARENCE ============ -->
+<section id="transparence">
+  <div class="wrap">
+    <h2>La vérité, sans filtre : comment on crée ton compte et comment tu recevras tes gains</h2>
+    <p class="proof-intro">Avant de te décider, vois exactement ce que nous faisons et comment tu recevras tes gains. Pas de promesses floues : tout est expliqué, étape par étape.</p>
+
+    <div class="steps-proof">
+      <div class="step-proof">
+        <div class="n">1</div>
+        <h3>Tu choisis ton pays et ta niche</h3>
+        <p>5 minutes sur WhatsApp : pays souhaité (France, USA, Royaume-Uni, Allemagne), ton âge (18+), tes envies. On vérifie que le produit est adapté à ton cas <b>avant</b> tout paiement.</p>
+      </div>
+      <div class="step-proof">
+        <div class="n">2</div>
+        <h3>Tu paies en toute sécurité</h3>
+        <p>Via GeniusPay (Mobile Money : Wave, Orange, MTN, Moov), avec SasPay en secours. Tu reçois une référence de commande claire.</p>
+      </div>
+      <div class="step-proof">
+        <div class="n">3</div>
+        <h3>On crée ton compte (24-48 h)</h3>
+        <p>À partir de ton email neuf jamais utilisé : profil complet, username, photo, bio. Sécurisation complète (mot de passe + 2FA). Captures de preuve de création remises.</p>
+      </div>
+      <div class="step-proof">
+        <div class="n">4</div>
+        <h3>Tu publies, on t'accompagne</h3>
+        <p>Niche choisie ensemble, plan de vidéos de plus d'1 minute. On vise les seuils, puis on dépose la candidature avec toi.</p>
+      </div>
+    </div>
+    <img class="proof-img" src="/img/creation-steps.png" alt="Mécanisme de création du compte TikTok éligible, étape par étape">
+
+    <h2 style="margin-top:44px;">Les deux routes de paiement — et comment tu recevras tes gains</h2>
+    <p class="sub">TikTok propose deux manières de recevoir tes gains. On vérifie avec toi, avant que tu paies, celle qui correspond à ton cas.</p>
+    <div class="routes">
+      <div class="route r1">
+        <span class="tag">Route 1 — TikTok LIVE (cadeaux)</span>
+        <h3>Payoneer, partenaire officiel</h3>
+        <p>Payoneer est le <b>partenaire officiel de TikTok LIVE</b>, disponible dans 120+ pays, dont la Côte d'Ivoire, le Bénin, le Cameroun et le Congo. Tu crées ton compte Payoneer vérifié à ton nom et tu retires vers ta banque locale ou ta carte Mastercard — <b>directement, sans passer par nous</b>.</p>
+      </div>
+      <div class="route r2">
+        <span class="tag">Route 2 — Creator Rewards (vues)</span>
+        <h3>PayPal pour les comptes éligibles</h3>
+        <p>Pour les comptes France / USA / UK / Allemagne, TikTok affiche <b>PayPal</b> comme méthode de paiement, avec tes informations fiscales à compléter dans l'app. Dans l'accompagnement, on prépare la route adaptée à ton compte dès le départ.</p>
+      </div>
+    </div>
+    <img class="proof-img" src="/img/payment-routes.png" alt="Les deux routes de paiement officielles : Payoneer pour TikTok LIVE et PayPal pour Creator Rewards">
+
+    <div class="warn">⚠️ <b>Transparence totale :</b> nous créons le compte, on t'aide à atteindre les seuils et on prépare ta candidature. L'acceptation et le paiement dépendent de TikTok et de tes informations fiscales. Si ta situation ne permet pas le paiement dans le pays choisi, <b>on te le dit avant que tu paies</b>.</div>
+
+    <div class="why">
+      <h3>Et pourquoi ne pas simplement acheter un compte déjà créé ?</h3>
+      <p>Les comptes « prêts à l'emploi » vendus ailleurs posent trois problèmes graves : ils ne sont <b>pas créés à ton nom</b>, l'identité de paiement est souvent incohérente avec ton cas fiscal, et ils sont <b>risqués</b> (blocage, perte, arnaque). Ici, tout est fait avec tes informations, dans la durée, avec un accompagnement et des preuves. Le compte est ta propriété, pas un produit jetable.</p>
+    </div>
+
+    <div class="not-do">
+      <h3>Ce qu'on ne fait pas</h3>
+      <ul>
+        <li>Pas de faux témoignages, pas de promesses de revenus garantis — TikTok ne garantit aucun tarif, et nous non plus.</li>
+        <li>Pas de comptes pré-faits vendus à l'autre — chaque compte est créé avec l'email et les informations du client.</li>
+        <li>Pas de « secret » technique — tous les outils efficaces sont montrés, même dans le pack d'entrée.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMPARATIF DES FORMULES ============ -->
+<section id="offres" style="padding-top:0;">
+  <div class="wrap">
+    <h2>Choisis ta formule — le prix reflète exactement ce que tu reçois</h2>
+    <p class="sub">Chaque formule inclut la création du compte dans le pays éligible (France, USA, Royaume-Uni ou Allemagne), la sécurisation et les preuves de création. La différence entre les formules, c'est le niveau d'accompagnement — pas la qualité de base du compte.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="first">Fonction</th>
+            <th>🥉 Essentiel</th>
+            <th class="hot">🥈 Lancement ⭐</th>
+            <th>🥇 Accompagnement</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="first"><b>Prix</b></td><td class="prix">25 000 FCFA</td><td class="prix hot">49 000 FCFA</td><td class="prix">99 000 FCFA</td></tr>
+          <tr><td class="first">Création du compte dans le pays éligible</td><td>✅</td><td class="hot">✅</td><td>✅</td></tr>
+          <tr><td class="first">Email neuf dédié</td><td>✅</td><td class="hot">✅</td><td>✅</td></tr>
+          <tr><td class="first">Username, photo, bio optimisés</td><td>✅</td><td class="hot">✅</td><td>✅</td></tr>
+          <tr><td class="first">Sécurisation (mot de passe + 2FA)</td><td>✅</td><td class="hot">✅</td><td>✅</td></tr>
+          <tr><td class="first">Preuves de création + guide PDF</td><td>✅</td><td class="hot">✅</td><td>✅</td></tr>
+          <tr><td class="first">Atelier niche ensemble (30 min)</td><td>➖</td><td class="hot">✅</td><td>✅</td></tr>
+          <tr><td class="first">Plan de contenu 30 jours (15-20 vidéos &gt;1 min)</td><td>➖</td><td class="hot">✅</td><td>✅</td></tr>
+          <tr><td class="first">3 scripts prêts à filmer</td><td>➖</td><td class="hot">✅</td><td>✅</td></tr>
+          <tr><td class="first">Support WhatsApp 30 jours</td><td>➖</td><td class="hot">✅</td><td>✅</td></tr>
+          <tr><td class="first">Outils de création montrés avec toi</td><td>➖</td><td class="hot">✅</td><td>✅</td></tr>
+          <tr><td class="first">Suivi hebdomadaire jusqu'aux seuils (max 90 jours)</td><td>➖</td><td class="hot">➖</td><td>✅</td></tr>
+          <tr><td class="first">Analyse des stats et correction des vidéos</td><td>➖</td><td class="hot">➖</td><td>✅</td></tr>
+          <tr><td class="first">Préparation + dépôt de la candidature</td><td>➖</td><td class="hot">➖</td><td>✅</td></tr>
+          <tr><td class="first">Module paiement complet : Payoneer + Creator Rewards</td><td>➖</td><td class="hot">➖</td><td>✅</td></tr>
+          <tr><td class="first">Vidéos générées avec toi — ou pour toi</td><td>➖</td><td class="hot">➖</td><td>✅</td></tr>
+          <tr><td class="first">Accompagnement jusqu'au retrait des gains</td><td>➖</td><td class="hot">➖</td><td>✅</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="justify">Ce qui est inclus dans <b>Lancement</b> représente un accompagnement sur 30 jours — atelier niche, plan de contenu, scripts et support — un accompagnement individuel sur plusieurs semaines, bien au-delà du prix de la formule. <b>Accompagnement</b> ajoute le suivi hebdomadaire jusqu'aux seuils, la préparation de la candidature et le module complet de paiement : c'est le pack « jusqu'au retrait ».</p>
+
+    <p class="beta-note">🎁 <b>Béta</b> : 10 places à <b>-30 % sur Lancement</b> (<b>34 300 FCFA</b>) contre témoignage honnête. Écris-nous pour vérifier s'il en reste.</p>
+
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px;">
+      <a class="btn-wa2" href="#" data-geniuspay="essentiel">💳 Payer — 25 000 FCFA</a>
+      <a class="btn-wa2" href="#" data-geniuspay="lancement" style="outline:3px solid #FE2C55;outline-offset:3px;">💳 Payer — 49 000 FCFA ⭐</a>
+      <a class="btn-wa2" href="#" data-geniuspay="accompagnement">💳 Payer — 99 000 FCFA</a>
+    </div>
+    <p class="justify" style="margin-top:14px;"><a href="#" data-saspay="essentiel" style="color:#25F4EE;font-weight:600;">Essentiel via SasPay</a> · <a href="#" data-saspay="lancement" style="color:#25F4EE;font-weight:600;">Lancement via SasPay</a> · <a href="#" data-saspay="accompagnement" style="color:#25F4EE;font-weight:600;">Accompagnement via SasPay</a></p>
+  </div>
+</section>
+
+<!-- ============ TÉMOIGNAGES ============ -->
+<section style="padding-top:0;">
+  <div class="wrap">
+    <h2>La parole à ceux qui ont déjà commencé</h2>
+    <p class="sub">Des témoignages réels, consentis — jamais de faux témoignage, jamais de chiffre inventé. La confiance ne se fabrique pas.</p>
+    <div class="testi">
+      <div class="card">
+        <div class="quote">« J'ai reçu mon compte en 2 jours avec toutes les preuves. Le suivi sur la niche m'a permis de lancer mes premières vidéos sans me demander par où commencer. »</div>
+        <div class="who">— Prénom, Côte d'Ivoire <i>(témoignage à remplacer par un vrai témoignage client)</i></div>
+      </div>
+      <div class="card">
+        <div class="quote">« J'ai compris enfin comment les gains étaient versés : Payoneer est officiel, mon compte est à mon nom, pas d'intermédiaire. Ça rassure. »</div>
+        <div class="who">— Prénom, Bénin <i>(témoignage à remplacer par un vrai témoignage client)</i></div>
+      </div>
+      <div class="card">
+        <div class="quote">« On m'a dit la vérité sur mon cas avant que je paie. C'est la première fois que je tolère une offre comme ça. »</div>
+        <div class="who">— Prénom, Cameroun <i>(témoignage à remplacer par un vrai témoignage client)</i></div>
+      </div>
+    </div>
+    <p class="proof-note">📦 <b>Preuve de livraison</b> : chaque compte est livré avec captures de preuve de création, guide de démarrage et accès sécurisé.</p>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq" class="faq" style="padding-top:0;">
+  <div class="wrap">
+    <h2>Questions fréquentes</h2>
+    <p class="sub">Les réponses honnêtes, avant que tu poses la question.</p>
+
+    <details>
+      <summary>Est-ce légal et conforme aux règles de TikTok ?</summary>
+      <p>Oui. Nous sommes un service indépendant de création et d'accompagnement. Nous créons un compte TikTok selon les conditions du service, à partir d'un email neuf fourni par le client, et nous accompagnons jusqu'à la candidature au programme. Nous ne vendons pas d'influence, ni de données, ni de comptes pré-existants.</p>
+    </details>
+    <details>
+      <summary>Le compte sera-t-il vraiment à mon nom ?</summary>
+      <p>Oui, à 100 %. Le compte est créé avec tes informations, sécurisé, et les preuves te sont remises. Après livraison, tu changes le mot de passe avec notre guide et le compte est entièrement à toi — pour toujours.</p>
+    </details>
+    <details>
+      <summary>Je serai vraiment payé par TikTok ? Quelles sont les deux routes ?</summary>
+      <p>Il y a deux routes, et on vérifie la tienne avec toi avant que tu paies : <b>(1) TikTok LIVE</b> — Payoneer, partenaire officiel, disponible dans 120+ pays dont la Côte d'Ivoire, le Bénin, le Cameroun et le Congo : retrait vers banque locale ou carte Mastercard, sans intermédiaire. <b>(2) Creator Rewards</b> — TikTok affiche PayPal pour les comptes France / USA / UK / Allemagne, avec informations fiscales dans l'app.</p>
+    </details>
+    <details>
+      <summary>Pourquoi un email neuf jamais utilisé ?</summary>
+      <p>Un email déjà lié à un compte TikTok (même supprimé) peut conserver l'ancien pays d'enregistrement. Un email neuf garantit un compte propre, créé dans le pays choisi, sans mélanger tes affaires personnelles. Si tu n'en as pas, dis-le-nous : on t'explique en 2 minutes.</p>
+    </details>
+    <details>
+      <summary>Mes vues depuis l'Afrique comptent-elles ?</summary>
+      <p>Seules les vues venant des pays éligibles sont payées. C'est pourquoi ton contenu doit parler au public du pays de ton compte — langue, sujets, horaires. C'est intégré dans le plan de contenu des formules Lancement et Accompagnement.</p>
+    </details>
+    <details>
+      <summary>En combien de temps je peux être payé ?</summary>
+      <p>Ça dépend de ta régularité : vidéos originales de plus d'1 minute, 1 à 2 par jour, dans une niche qui parle au public du pays choisi. Certains atteignent les seuils en 30-60 jours, d'autres prennent plus de temps. L'accompagnement existe pour raccourcir ce chemin.</p>
+    </details>
+    <details>
+      <summary>Quels sont les frais (Payoneer, TikTok) ?</summary>
+      <p>Le prix de la formule est tout ce que tu paies à nous — pas de frais cachés. Ensuite, les frais sont ceux des services officiels eux-mêmes : Payoneer et PayPal appliquent leurs propres tarifs de retrait, et TikTok applique les conditions de son programme. <b>Aucune commission sur tes gains.</b></p>
+    </details>
+    <details>
+      <summary>Et si mon cas ne permet pas le paiement ?</summary>
+      <p>On vérifie ton cas <b>avant</b> que tu paies : âge, informations fiscales, disponibilité de la route de paiement. Si ta situation ne permet pas le paiement dans le pays choisi, on te le dit et on t'oriente — sans engagement.</p>
+    </details>
+    <details>
+      <summary>Comment je paie ? Est-ce sécurisé ?</summary>
+      <p>Via <b>GeniusPay</b> (Mobile Money : Wave, Orange, MTN, Moov) avec <b>SasPay</b> en secours. Tu paies sur un lien de paiement sécurisé du prestataire, et tu reçois une référence de commande. Aucun paiement par transfert « j'envoie et j'espère ».</p>
+    </details>
+    <details>
+      <summary>Quelle garantie si je ne suis pas satisfait ?</summary>
+      <p>Le compte est livré avec preuves de création, guide et accès sécurisé. Si la création n'est pas livrée comme convenu, on reprend le dossier avec toi — et on ne te laisse pas sans solution. Notre intérêt est que tu démarres, pas de te prendre ton argent pour rien.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ============ CTA FINAL ============ -->
+<section style="padding-top:0;">
+  <div class="wrap">
+    <div class="final">
+      <h2>Prêt à créer ton compte éligible ?</h2>
+      <p>Écris-nous sur WhatsApp avec ton pays préféré (France, USA, UK ou Allemagne). On te répond avec la formule adaptée à ton cas — sans engagement, sans pression, et en te disant la vérité si ton profil n'est pas adapté.</p>
+      <a class="btn-wa2" href="https://wa.me/2250170670704?text=Salut%20!%20Je%20veux%20cr%C3%A9er%20mon%20compte%20TikTok%20%C3%A9ligible.%20Voici%20mon%20pays%20%3A%20" target="_blank">💬 Démarrer sur WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    TikTok Kit 2027 — Service indépendant de création et d'accompagnement. Non affilié à TikTok.<br>
+    Les revenus TikTok dépendent de l'acceptation au programme Creator Rewards et des vues qualifiées générées.
+  </div>
+</footer>
+
+<!-- ============ Barre WhatsApp fixe (mobile) ============ -->
+<div class="sticky-wa">
+  <div class="lbl"><b>Compte TikTok éligible 🇫🇷🇺🇸</b>Je te réponds personnellement</div>
+  <a href="https://wa.me/2250170670704?text=Bonjour%20!%20Je%20viens%20de%20la%20page%20TikTok%20%C3%A9ligible.%20Je%20veux%20cr%C3%A9er%20mon%20compte.%20Quel%20pack%20me%20conseilles-tu%20%3F" target="_blank">💬 WhatsApp</a>
+</div>
+
+<script>
+  /* ============ CONFIG META PIXEL (Facebook Ads) ============
+     1) Crée un pixel dans Meta Events Manager.
+     2) Colle son ID ci-dessous entre les guillemets.
+     3) Teste les événements (PageView, ViewContent, InitiateCheckout, Contact).
+     Tant que l'ID est vide, rien ne se charge (page rapide, aucun tracking). */
+  var META_PIXEL_ID = (window.TKK2027_CONFIG || {}).metaPixelId || '';
+
+  if (META_PIXEL_ID) {
+    !function(f,b,e,v,n,t,s){
+      if(f.fbq) return; n=f.fbq=function(){ n.callMethod ?
+      n.callMethod.apply(n,arguments) : n.queue.push(arguments) };
+      if(!f._fbq) f._fbq=n; n.push=n; n.loaded=!0; n.version='2.0';
+      n.queue=[]; t=b.createElement(e); t.async=!0; t.src=v;
+      s=b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t,s);
+    }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', META_PIXEL_ID);
+    fbq('track', 'PageView');
+  }
+  function trackEvent(name, data){
+    if (typeof fbq === 'function') { try { fbq('track', name, data || {}); } catch(e){} }
+  }
+
+  /* ============ UTM : la provenance voyage jusqu'à WhatsApp ============ */
+  (function(){
+    var params = new URLSearchParams(location.search);
+    var source = params.get('utm_source'), camp = params.get('utm_campaign'), content = params.get('utm_content');
+    if (!source) return;
+    var note = '\nSource visiteur : ' + source + (camp ? ' / campagne ' + camp : '') + (content ? ' / ' + content : '');
+    document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function(a){
+      try {
+        var u = new URL(a.getAttribute('href'));
+        var txt = u.searchParams.get('text') || '';
+        if (txt.indexOf('Source visiteur') === -1) txt += note;
+        u.searchParams.set('text', txt);
+        a.setAttribute('href', u.toString());
+      } catch(e){}
+    });
+    try {
+      sessionStorage.setItem('utm', JSON.stringify({source:source, camp:camp, content:content}));
+    } catch(e){}
+  })();
+
+  /* ============ Événements de conversion ============ */
+  var PRIX = { essentiel:25000, lancement:49000, accompagnement:99000 };
+  document.querySelectorAll('[data-geniuspay],[data-saspay]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var pack = btn.getAttribute('data-geniuspay') || btn.getAttribute('data-saspay');
+      trackEvent('InitiateCheckout', { content_name: pack, value: PRIX[pack] || 0, currency: 'XOF' });
+    });
+  });
+  document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function(a){
+    a.addEventListener('click', function(){ trackEvent('Contact', {}); });
+  });
+  var offres = document.getElementById('offres');
+  if (offres && 'IntersectionObserver' in window) {
+    var vu = false;
+    new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting && !vu) { vu = true; trackEvent('ViewContent', { content_name: 'offres' }); }
+      });
+    }).observe(offres);
+  }
+</script>
+<script src="/js/auth.js"></script>
+<script src="/js/pay.js"></script>
+</body>
+</html>

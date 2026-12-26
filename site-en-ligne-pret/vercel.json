@@ -1,0 +1,42 @@
+{
+  "buildCommand": null,
+  "outputDirectory": ".",
+  "cleanUrls": true,
+  "rewrites": [
+    {
+      "source": "/formulaire",
+      "destination": "/formulaire.html"
+    },
+    {
+      "source": "/compte",
+      "destination": "/compte.html"
+    },
+    {
+      "source": "/admin",
+      "destination": "/compte.html"
+    },
+    {
+      "source": "/api/checkout",
+      "destination": "/api/checkout.js"
+    },
+    {
+      "source": "/webhook/geniuspay",
+      "destination": "/api/webhooks-geniuspay"
+    },
+    {
+      "source": "/webhook/saspay",
+      "destination": "/api/webhooks-saspay"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/js/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300"
+        }
+      ]
+    }
+  ]
+}

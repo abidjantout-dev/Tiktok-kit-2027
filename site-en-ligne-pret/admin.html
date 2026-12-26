@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>Admin — TikTok Kit 2027</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="/js/config.js"></script>
+  <script src="/js/auth.js"></script>
+  <style>
+    :root {
+      --bg-grad: radial-gradient(circle at 15% 15%, #eef8ff 0%, #dceefa 45%, #f4f9fe 100%);
+      --glass-bg: rgba(255, 255, 255, 0.62);
+      --glass-strong: rgba(255, 255, 255, 0.82);
+      --glass-border: rgba(255, 255, 255, 0.9);
+      --ink: #0f172a;
+      --muted: #475569;
+      --accent: #0ea5e9;
+      --accent-dark: #0284c7;
+      --ok: #10b981;
+      --warn: #f59e0b;
+      --alert: #f43f5e;
+      --shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      color: var(--ink);
+      background: var(--bg-grad);
+      min-height: 100vh;
+      display: flex;
+    }
+
+    /* Sidebar Glacier */
+    .sidebar {
+      width: 250px;
+      flex-shrink: 0;
+      padding: 24px 18px;
+      background: rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-right: 1px solid var(--glass-border);
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .badge-admin {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(244, 63, 94, 0.14);
+      color: var(--alert);
+      border: 1px solid rgba(244, 63, 94, 0.3);
+    }
+
+    .nav { display: flex; flex-direction: column; gap: 6px; }
+    .nav button {
+      all: unset;
+      cursor: pointer;
+      padding: 10px 14px;
+      border-radius: 12px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: 0.18s ease;
+    }
+    .nav button:hover, .nav button.active {
+      background: var(--glass-strong);
+      color: var(--ink);
+      box-shadow: 0 4px 14px rgba(14, 165, 233, 0.12);
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    /* Main */
+    .main {
+      flex: 1;
+      min-width: 0;
+      padding: 24px 28px 48px;
+      max-width: 1380px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+    }
+
+    .topbar-left h1 {
+      margin: 0;
+      font-size: 22px;
+      letter-spacing: -0.02em;
+    }
+    .topbar-left p {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .input, .select, .btn {
+      height: 38px;
+      border-radius: 12px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-strong);
+      backdrop-filter: blur(12px);
+      color: var(--ink);
+      font-size: 13px;
+      padding: 0 12px;
+      outline: none;
+    }
+    .select:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn {
+      cursor: pointer;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.18s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: #fff;
+      border: none;
+    }
+    .btn-active {
+      outline: 2px solid var(--accent);
+      background: #e0f2fe;
+      color: var(--ink);
+    }
+
+    /* Repère visible pour la navigation au clavier */
+    .nav button:focus-visible, .input:focus-visible, .select:focus-visible,
+    .btn:focus-visible, .chip:focus-visible, .move-btn:focus-visible {
+      outline: 2px solid var(--accent-dark);
+      outline-offset: 2px;
+    }
+
+    /* Builder Drawer */
+    .builder-bar {
+      display: none;
+      margin-bottom: 18px;
+      padding: 14px 18px;
+      border-radius: 16px;
+      background: rgba(224, 242, 254, 0.78);
+      border: 1px solid rgba(14, 165, 233, 0.35);
+      backdrop-filter: blur(14px);
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .builder-bar.open { display: flex; }
+
+    .widget-toggles { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(14, 165, 233, 0.35);
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .chip.off { opacity: 0.45; text-decoration: line-through; }
+
+    /* Grid Drag & Drop */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      grid-column: span 6;
+      min-width: 0;
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px 20px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      position: relative;
+    }
+
+    .card.span-3 { grid-column: span 3; }
+    .card.span-4 { grid-column: span 4; }
+    .card.span-6 { grid-column: span 6; }
+    .card.span-12 { grid-column: span 12; }
+    .card.hidden { display: none; }
+
+    .builder-mode .card {
+      border: 1.5px dashed rgba(14, 165, 233, 0.65);
+      cursor: grab;
+    }
+    .builder-mode .card.drag-over {
+      border-color: var(--accent-dark);
+      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.2);
+    }
+
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+    .card-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .card-tools { display: none; align-items: center; gap: 6px; }
+    .builder-mode .card-tools { display: inline-flex; }
+    .drag-handle {
+      font-size: 12px;
+      color: var(--accent-dark);
+      font-weight: 700;
+      user-select: none;
+    }
+    .move-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      border: 1px solid rgba(14, 165, 233, 0.35);
+      background: #fff;
+      color: var(--accent-dark);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .kpi-value {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+    .kpi-sub {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .chart-wrap {
+      position: relative;
+      height: 250px;
+      width: 100%;
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+    }
+    th { color: var(--muted); font-size: 12px; }
+
+    .pill {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .pill-ok { background: rgba(16, 185, 129, 0.15); color: #047857; }
+    .pill-warn { background: rgba(245, 158, 11, 0.16); color: #b45309; }
+
+    [hidden] { display: none !important; }
+
+    /* Connexion */
+    .gate { flex: 1; display: grid; place-items: center; padding: 24px 16px; }
+    .gate-card { width: 100%; max-width: 400px; padding: 28px; }
+    .gate label { display: block; margin: 14px 0 6px; font-size: 13px; font-weight: 600; }
+    .gate .input { width: 100%; height: 44px; font-size: 16px; }
+    .gate .btn { width: 100%; height: 44px; margin-top: 18px; justify-content: center; }
+    .gate-link { display: inline-block; margin-top: 18px; font-size: 13px; color: #0369a1; }
+    .form-error { margin: 12px 0 0; font-size: 13px; color: #be123c; }
+    .form-error:empty { display: none; }
+
+    .notice { margin: 0 0 18px; padding: 12px 16px; border-radius: 14px; font-size: 13px; background: rgba(16, 185, 129, 0.15); color: #065f46; }
+    .notice-error { background: rgba(244, 63, 94, 0.14); color: #9f1239; }
+    .pill-bad { background: rgba(244, 63, 94, 0.14); color: #be123c; }
+    .btn:disabled { opacity: 0.55; cursor: wait; }
+
+    td { vertical-align: top; }
+    .table-orders { min-width: 900px; }
+    .table-orders .select { display: block; width: 190px; margin-top: 8px; }
+    .table-orders .input { width: 100%; min-width: 200px; }
+    .table-wrap, .card-body details { max-width: 100%; }
+    .table-wrap { max-height: 520px; overflow: auto; }
+    details { padding: 10px 0; border-bottom: 1px solid rgba(15, 23, 42, 0.08); font-size: 13px; }
+    summary { cursor: pointer; font-weight: 600; overflow-wrap: anywhere; }
+    pre { margin: 10px 0 0; padding: 12px; border-radius: 12px; background: rgba(15, 23, 42, 0.05); font-size: 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+    /* En mode Constructeur on déplace les cartes, on ne modifie pas les commandes */
+    .builder-mode .card-body { pointer-events: none; }
+
+    @media (max-width: 1024px) {
+      body { flex-direction: column; }
+      /* Le menu passe en haut, défilable au doigt, au lieu de disparaître */
+      .sidebar {
+        width: 100%;
+        height: auto;
+        padding: 14px 16px 10px;
+        gap: 10px;
+        border-right: 0;
+        border-bottom: 1px solid var(--glass-border);
+        z-index: 5;
+      }
+      .nav { flex-direction: row; overflow-x: auto; padding: 4px 2px 6px; }
+      .nav button { white-space: nowrap; flex-shrink: 0; gap: 6px; }
+      .sidebar-footer { display: none; }
+      .card, .card.span-3, .card.span-4, .card.span-6 { grid-column: span 12; }
+    }
+    @media (max-width: 600px) {
+      .main { padding: 18px 16px 40px; }
+      .controls { width: 100%; }
+      .controls .input { flex: 1 1 100%; }
+      .controls .select, .controls .btn { flex: 1 1 auto; justify-content: center; }
+      /* 16px : évite le zoom automatique de l'iPhone au toucher */
+      .input, .select { font-size: 16px; }
+      .move-btn { width: 40px; height: 40px; }
+      /* Sur téléphone, chaque commande devient une fiche : tout est modifiable sans défiler sur le côté */
+      .table-orders { min-width: 0; }
+      .table-orders thead { display: none; }
+      .table-orders tr { display: block; padding: 12px 0; border-bottom: 1px solid rgba(15, 23, 42, 0.12); }
+      .table-orders td { display: block; padding: 5px 0; border: 0; }
+      .table-orders .select, .table-orders .btn { width: 100%; justify-content: center; height: 44px; }
+      .table-orders .input { height: 44px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="gate" id="gate">
+    <form class="card gate-card" id="loginForm">
+      <div class="brand"><span>TikTok Kit 2027</span><span class="badge-admin">Admin</span></div>
+      <p class="kpi-sub" id="gateText">Vérification de la connexion…</p>
+      <div id="loginFields" hidden>
+        <label for="loginEmail">E-mail</label>
+        <input class="input" id="loginEmail" type="email" autocomplete="email" required />
+        <label for="loginPassword">Mot de passe</label>
+        <input class="input" id="loginPassword" type="password" autocomplete="current-password" required />
+        <button class="btn btn-primary" id="btnLogin" type="submit">Se connecter</button>
+      </div>
+      <p class="form-error" id="loginError" role="alert"></p>
+      <button class="btn" id="btnGateLogout" type="button" hidden>Changer de compte</button>
+      <a class="gate-link" href="/compte.html">← Mon compte</a>
+    </form>
+  </main>
+
+  <aside class="sidebar" id="sidebar" hidden>
+    <div class="brand">
+      <span>TikTok Kit 2027</span>
+      <span class="badge-admin">Admin</span>
+    </div>
+    <nav class="nav">
+      <button class="active" data-filter-section="all">Vue d’ensemble <span>●</span></button>
+      <button data-filter-section="orders">Commandes &amp; Paiements</button>
+      <button data-filter-section="forms">Formulaires clients</button>
+      <button data-filter-section="leads">Leads WhatsApp</button>
+      <button id="btnClientPreview">Aperçu Client ↗</button>
+      <button id="btnLogout">Se déconnecter</button>
+    </nav>
+    <div class="sidebar-footer">
+      Connecté : <strong id="adminEmail"></strong><br />
+      Disposition sauvegardée localement.
+    </div>
+  </aside>
+
+  <main class="main" id="dashboardRoot" hidden>
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1>Tableau de bord Admin</h1>
+        <p id="statusSubtitle">Chargement…</p>
+      </div>
+      <div class="controls">
+        <input id="searchInput" class="input" type="search" placeholder="Rechercher email, formule..." aria-label="Rechercher dans les listes" />
+        <select id="periodSelect" class="select" aria-label="Période">
+          <option value="7">7 derniers jours</option>
+          <option value="30" selected>30 derniers jours</option>
+          <option value="all">Tout l’historique</option>
+        </select>
+        <button id="btnRefresh" class="btn">Actualiser</button>
+        <button id="btnBuilder" class="btn btn-primary" aria-pressed="false">Constructeur</button>
+      </div>
+    </header>
+
+    <p class="notice" id="notice" role="status" hidden></p>
+
+    <section class="builder-bar" id="builderBar">
+      <div>
+        <strong>Mode Constructeur actif :</strong> glissez-déposez les blocs (ou utilisez ↑ ↓ sur mobile), ou masquez des widgets.
+      </div>
+      <div class="widget-toggles" id="widgetToggles"></div>
+      <button id="btnResetLayout" class="btn">Réinitialiser</button>
+    </section>
+
+    <section class="grid" id="grid"></section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "tk2027_glacier_layout_live_v1";
+    const ROW_LIMIT = 1000;
+
+    const WIDGETS = [
+      { id: "kpi-orders", title: "Commandes", span: "span-3", group: "orders", type: "kpi", key: "orders" },
+      { id: "kpi-revenue", title: "Revenus confirmés", span: "span-3", group: "orders", type: "kpi", key: "revenue" },
+      { id: "kpi-forms", title: "Formulaires reçus", span: "span-3", group: "forms", type: "kpi", key: "forms" },
+      { id: "kpi-leads", title: "Leads WhatsApp", span: "span-3", group: "leads", type: "kpi", key: "leads" },
+      { id: "chart-revenue", title: "Évolution des revenus (FCFA)", span: "span-6", group: "orders", type: "chart" },
+      { id: "chart-funnel", title: "Tunnel de conversion", span: "span-6", group: "leads", type: "chart" },
+      { id: "chart-plans", title: "Répartition par formule", span: "span-6", group: "orders", type: "chart" },
+      { id: "chart-gateways", title: "GeniusPay vs SasPay", span: "span-6", group: "orders", type: "chart" },
+      { id: "table-orders", title: "Commandes", span: "span-12", group: "orders", type: "table", source: "orders" },
+      { id: "table-forms", title: "Formulaires clients reçus", span: "span-12", group: "forms", type: "table", source: "forms" },
+      { id: "table-payments", title: "Journal des paiements", span: "span-6", group: "orders", type: "table", source: "payments" },
+      { id: "table-leads", title: "Leads (clics WhatsApp)", span: "span-6", group: "leads", type: "table", source: "leads" }
+    ];
+
+    const PACKS = { essentiel: "Essentiel (25k)", lancement: "Lancement (49k)", beta: "BETA30 (34,3k)", accompagnement: "Complet (99k)" };
+    const RAILS = { geniuspay: "GeniusPay", saspay: "SasPay" };
+    const STATUS = {
+      "en_attente": "En attente de paiement", "payé": "Payé", "échoué": "Paiement échoué", "abandonné": "Abandonné",
+      "intake_reçu": "Formulaire reçu", "en_cours": "En cours de création", "livré": "Livré"
+    };
+    const STAGES = {
+      "": "—", "compte_créé": "Compte créé", "niche_validée": "Niche validée", "plan_envoyé": "Plan envoyé", "suivi": "Suivi en cours",
+      "seuils_atteints": "Seuils atteints", "candidature": "Candidature déposée", "terminé": "Terminé"
+    };
+    const PAID = ["payé", "intake_reçu", "en_cours", "livré"];
+    const FAILED = ["échoué", "abandonné"];
+
+    const SOURCES = {
+      orders: { path: "tkk2027_orders", columns: "id,reference,pack,amount_xof,rail,status,customer_name,whatsapp,email,created_at,paid_at,progress_stage,admin_note", date: "created_at" },
+      forms: { path: "tkk2027_intake_submissions", columns: "*", date: "created_at" },
+      payments: { path: "tkk2027_payments", columns: "id,order_reference,rail,status,amount_xof,received_at", date: "received_at" },
+      leads: { path: "tkk2027_leads", columns: "id,source,utm_campaign,message_preview,created_at", date: "created_at" }
+    };
+
+    const $ = id => document.getElementById(id);
+    const state = { builder: false, section: "all", query: "", period: "30", layout: loadLayout(), data: {}, errors: {}, drafts: {} };
+    let charts = {};
+
+    function esc(value) {
+      return String(value ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+    const money = n => Number(n || 0).toLocaleString("fr-FR") + " FCFA";
+    const day = v => v ? new Date(v).toLocaleDateString("fr-FR") : "—";
+
+    /* ---------- Accès ---------- */
+
+    function showGate(text, { login = false, error = "", logout = false } = {}) {
+      $("gate").hidden = false;
+      $("sidebar").hidden = true;
+      $("dashboardRoot").hidden = true;
+      $("gateText").textContent = text;
+      $("loginFields").hidden = !login;
+      $("loginError").textContent = error;
+      $("btnGateLogout").hidden = !logout;
+    }
+
+    // L'écran n'est qu'un confort : ce sont les règles Supabase (RLS, is_admin) qui protègent les données.
+    async function enter() {
+      const session = await TKKAuth.getSession();
+      if (!session?.user) return showGate("Connecte-toi avec ton compte administrateur.", { login: true });
+      let profile;
+      try {
+        profile = (await TKKAuth.fetch(`/rest/v1/profiles?select=is_admin&id=eq.${encodeURIComponent(session.user.id)}`))?.[0];
+      } catch (err) {
+        return showGate("Impossible de vérifier tes droits pour le moment.", { error: err.message, logout: true });
+      }
+      if (!profile?.is_admin) return showGate(`Accès refusé : ${session.user.email} n'est pas administrateur.`, { logout: true });
+      $("adminEmail").textContent = session.user.email;
+      $("gate").hidden = true;
+      $("sidebar").hidden = false;
+      $("dashboardRoot").hidden = false;
+      renderGrid();
+      await loadData();
+    }
+
+    async function logout() {
+      await TKKAuth.logout();
+      state.data = {};
+      state.drafts = {};
+      $("grid").innerHTML = "";
+      showGate("Connecte-toi avec ton compte administrateur.", { login: true });
+    }
+
+    /* ---------- Données ---------- */
+
+    async function loadData() {
+      $("btnRefresh").disabled = true;
+      await Promise.all(Object.entries(SOURCES).map(async ([key, s]) => {
+        try {
+          state.data[key] = await TKKAuth.fetch(`/rest/v1/${s.path}?select=${s.columns}&order=${s.date}.desc&limit=${ROW_LIMIT}`) || [];
+          delete state.errors[key];
+        } catch (err) {
+          state.errors[key] = err.message;
+        }
+      }));
+      $("btnRefresh").disabled = false;
+      if (!$("dashboardRoot").hidden) hydrateContent();
+    }
+
+    function inPeriod(key) {
+      const rows = state.data[key] || [];
+      if (state.period === "all") return rows;
+      const start = new Date();
+      start.setHours(0, 0, 0, 0);
+      start.setDate(start.getDate() - (Number(state.period) - 1));
+      return rows.filter(r => new Date(r[SOURCES[key].date]) >= start);
+    }
+
+    function matches(row) {
+      if (!state.query) return true;
+      const labels = [PACKS[row.pack], RAILS[row.rail], STATUS[row.status], STAGES[row.progress_stage]];
+      return [...Object.values(row).filter(v => typeof v !== "object"), ...labels]
+        .some(v => String(v ?? "").toLowerCase().includes(state.query));
+    }
+
+    function revenueSeries(paid) {
+      const key = d => state.period === "all"
+        ? `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`
+        : d.toLocaleDateString("fr-CA");
+      const buckets = new Map();
+      if (state.period === "all") {
+        const dates = paid.map(o => new Date(o.paid_at || o.created_at));
+        const cursor = dates.length ? new Date(Math.min(...dates)) : new Date();
+        cursor.setDate(1);
+        cursor.setHours(0, 0, 0, 0);
+        for (const now = new Date(); cursor <= now; cursor.setMonth(cursor.getMonth() + 1)) {
+          buckets.set(key(cursor), { label: cursor.toLocaleDateString("fr-FR", { month: "short", year: "2-digit" }), total: 0 });
+        }
+      } else {
+        for (let i = Number(state.period) - 1; i >= 0; i--) {
+          const d = new Date();
+          d.setDate(d.getDate() - i);
+          buckets.set(key(d), { label: d.toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit" }), total: 0 });
+        }
+      }
+      paid.forEach(o => {
+        const bucket = buckets.get(key(new Date(o.paid_at || o.created_at)));
+        if (bucket) bucket.total += Number(o.amount_xof || 0);
+      });
+      return [...buckets.values()];
+    }
+
+    /* ---------- Disposition ---------- */
+
+    function loadLayout() {
+      const all = WIDGETS.map(w => w.id);
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (saved?.order?.length) {
+          const order = saved.order.filter(id => all.includes(id));
+          return { order: [...order, ...all.filter(id => !order.includes(id))], hidden: saved.hidden || [] };
+        }
+      } catch (_) {}
+      return { order: all, hidden: [] };
+    }
+
+    function saveLayout() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.layout)); } catch (_) {}
+    }
+
+    function renderGrid() {
+      $("dashboardRoot").classList.toggle("builder-mode", state.builder);
+      $("grid").innerHTML = state.layout.order.map(id => WIDGETS.find(w => w.id === id)).map(w => {
+        const isHidden = state.layout.hidden.includes(w.id) ||
+          (state.section !== "all" && w.group !== state.section && w.type !== "kpi");
+        return `
+          <article class="card ${w.span} ${isHidden ? "hidden" : ""}" data-id="${w.id}" draggable="${state.builder}">
+            <div class="card-head">
+              <span class="card-title">${esc(w.title)}</span>
+              <span class="card-tools">
+                <span class="drag-handle">⋮⋮ Glisser</span>
+                <button class="move-btn" data-move="-1" aria-label="Monter : ${esc(w.title)}">↑</button>
+                <button class="move-btn" data-move="1" aria-label="Descendre : ${esc(w.title)}">↓</button>
+              </span>
+            </div>
+            <div class="card-body" id="body-${w.id}"></div>
+          </article>`;
+      }).join("");
+      bindDragAndDrop();
+      bindMoveButtons();
+      hydrateContent();
+      renderBuilderChips();
+    }
+
+    /* ---------- Contenu ---------- */
+
+    function hydrateContent() {
+      const loaded = key => key in state.data && !state.errors[key];
+      const orders = inPeriod("orders"), forms = inPeriod("forms"), leads = inPeriod("leads");
+      const paid = orders.filter(o => PAID.includes(o.status));
+      const revenue = paid.reduce((sum, o) => sum + Number(o.amount_xof || 0), 0);
+
+      const kpis = {
+        orders: [loaded("orders") ? orders.length : "–", "Commandes enregistrées"],
+        revenue: [loaded("orders") ? money(revenue) : "–", "Commandes payées"],
+        forms: [loaded("forms") ? forms.length : "–", "Formulaires clients reçus"],
+        leads: [loaded("leads") ? leads.length : "–", "Clics WhatsApp suivis"]
+      };
+
+      WIDGETS.forEach(w => {
+        const el = $(`body-${w.id}`);
+        if (!el) return;
+        if (w.type === "kpi") {
+          const [value, sub] = kpis[w.key];
+          el.innerHTML = `<div class="kpi-value">${esc(value)}</div><div class="kpi-sub">${sub}</div>`;
+        } else if (w.type === "chart") {
+          el.innerHTML = `<div class="chart-wrap"><canvas id="canvas-${w.id}"></canvas></div>`;
+        } else {
+          el.innerHTML = tableHtml(w.source);
+        }
+      });
+
+      const failed = Object.keys(state.errors);
+      $("statusSubtitle").textContent = failed.length
+        ? "Certaines données n'ont pas pu être chargées. Clique sur Actualiser."
+        : !loaded("orders") ? "Chargement…"
+        : `${paid.length} commande${paid.length > 1 ? "s" : ""} payée${paid.length > 1 ? "s" : ""} sur la période`;
+
+      renderCharts({ orders, paid, forms, leads });
+    }
+
+    function tableHtml(source) {
+      if (state.errors[source]) return `<p class="form-error">Chargement impossible : ${esc(state.errors[source])}</p>`;
+      if (!(source in state.data)) return `<p class="kpi-sub">Chargement…</p>`;
+      const rows = inPeriod(source);
+      if (!rows.length) return `<p class="kpi-sub">Rien sur cette période.</p>`;
+      const found = rows.filter(matches);
+      if (!found.length) return `<p class="kpi-sub">Aucun résultat pour cette recherche.</p>`;
+      if (source === "forms") return found.map(formHtml).join("");
+      const [head, row] = {
+        orders: [["Commande", "Client", "Formule", "Statut / avancement", "Message visible par le client", ""], orderRow],
+        payments: [["Référence", "Passerelle", "Statut", "Montant", "Date"], p =>
+          `<tr><td>${esc(p.order_reference || "—")}</td><td>${esc(RAILS[p.rail] || p.rail)}</td><td>${esc(p.status)}</td><td>${money(p.amount_xof)}</td><td>${day(p.received_at)}</td></tr>`],
+        leads: [["Date", "Source", "Campagne", "Aperçu"], l =>
+          `<tr><td>${day(l.created_at)}</td><td>${esc(l.source)}</td><td>${esc(l.utm_campaign)}</td><td>${esc(l.message_preview)}</td></tr>`]
+      }[source];
+      return `<div class="table-wrap"><table class="table-${source}"><thead><tr>${head.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${found.map(row).join("")}</tbody></table></div>`;
+    }
+
+    function options(labels, current) {
+      const all = current in labels ? labels : { [current]: current, ...labels };
+      return Object.entries(all).map(([v, label]) => `<option value="${esc(v)}"${v === current ? " selected" : ""}>${esc(label)}</option>`).join("");
+    }
+
+    function orderRow(o) {
+      const draft = { status: o.status, progress_stage: o.progress_stage || "", admin_note: o.admin_note || "", ...state.drafts[o.id] };
+      const tone = PAID.includes(o.status) ? "pill-ok" : FAILED.includes(o.status) ? "pill-bad" : "pill-warn";
+      return `
+        <tr data-order="${esc(o.id)}">
+          <td><strong>${esc(o.reference)}</strong><br><span class="kpi-sub">${day(o.created_at)}</span></td>
+          <td>${[o.customer_name, o.email, o.whatsapp].filter(Boolean).map(esc).join("<br>") || "—"}</td>
+          <td>${esc(PACKS[o.pack] || o.pack)}<br>${money(o.amount_xof)}<br><span class="kpi-sub">${esc(RAILS[o.rail] || o.rail || "")}</span></td>
+          <td>
+            <span class="pill ${tone}">${esc(STATUS[o.status] || o.status)}</span>
+            <select class="select" data-field="status" aria-label="Statut de ${esc(o.reference)}">${options(STATUS, draft.status)}</select>
+            <select class="select" data-field="progress_stage" aria-label="Avancement de ${esc(o.reference)}">${options(STAGES, draft.progress_stage)}</select>
+          </td>
+          <td><input class="input" data-field="admin_note" aria-label="Message au client pour ${esc(o.reference)}" value="${esc(draft.admin_note)}" /></td>
+          <td><button class="btn btn-primary" data-save>Enregistrer</button></td>
+        </tr>`;
+    }
+
+    function formHtml(f) {
+      const title = [f.channel_name || "Formulaire", PACKS[f.pack] || f.pack, f.dedicated_email, day(f.created_at), f.order_reference && `Réf. ${f.order_reference}`];
+      return `<details><summary>${title.filter(Boolean).map(esc).join(" · ")}</summary><pre>${esc(JSON.stringify(f.payload || {}, null, 2))}</pre></details>`;
+    }
+
+    function notify(text, isError) {
+      $("notice").textContent = text;
+      $("notice").classList.toggle("notice-error", !!isError);
+      $("notice").hidden = false;
+    }
+
+    // Garde la saisie en cours quand la liste est redessinée (recherche, tri, actualisation).
+    function rememberDraft(e) {
+      const field = e.target.dataset.field;
+      if (!field) return;
+      const id = e.target.closest("[data-order]").dataset.order;
+      state.drafts[id] = { ...state.drafts[id], [field]: e.target.value };
+    }
+
+    async function saveOrder(btn) {
+      const row = btn.closest("[data-order]");
+      const id = row.dataset.order;
+      const value = field => row.querySelector(`[data-field="${field}"]`).value;
+      btn.disabled = true;
+      btn.textContent = "…";
+      try {
+        const saved = await TKKAuth.fetch(`/rest/v1/tkk2027_orders?id=eq.${encodeURIComponent(id)}&select=id`, "PATCH", {
+          status: value("status"),
+          progress_stage: value("progress_stage"),
+          admin_note: value("admin_note"),
+          updated_at: new Date().toISOString()
+        }, "return=representation");
+        if (!saved?.length) throw new Error("commande introuvable ou droits insuffisants");
+        delete state.drafts[id];
+        notify("Commande mise à jour. Le client voit le nouvel avancement dans son espace.");
+        await loadData();
+      } catch (err) {
+        notify(`Mise à jour impossible : ${err.message}`, true);
+        btn.disabled = false;
+        btn.textContent = "Enregistrer";
+      }
+    }
+
+    /* ---------- Graphiques ---------- */
+
+    function renderCharts({ orders, paid, forms, leads }) {
+      Object.values(charts).forEach(c => c.destroy());
+      charts = {};
+
+      // Chart.js vient d'internet : s'il manque, le reste du tableau de bord doit continuer à marcher.
+      if (typeof Chart === "undefined") {
+        document.querySelectorAll(".chart-wrap").forEach(el => {
+          el.innerHTML = `<p class="kpi-sub">Graphique indisponible : vérifie la connexion internet, puis recharge la page.</p>`;
+        });
+        return;
+      }
+
+      // Une copie neuve par graphique : Chart.js modifie l'objet reçu, un objet partagé mélange les axes.
+      const baseOpt = () => ({ responsive: true, maintainAspectRatio: false, locale: "fr-FR", plugins: { legend: { position: "bottom" } } });
+      const yAxis = { beginAtZero: true, suggestedMax: 1, ticks: { precision: 0 } };
+      const draw = (id, config) => { charts[id] = new Chart($(`canvas-${id}`), config); };
+      const revenue = revenueSeries(paid);
+
+      draw("chart-revenue", {
+        type: "line",
+        data: {
+          labels: revenue.map(b => b.label),
+          datasets: [{ label: "Revenus (FCFA)", data: revenue.map(b => b.total), borderColor: "#0ea5e9", backgroundColor: "rgba(14, 165, 233, 0.16)", fill: true, tension: 0.35, cubicInterpolationMode: "monotone" }]
+        },
+        options: { ...baseOpt(), scales: { y: { ...yAxis } } }
+      });
+
+      draw("chart-funnel", {
+        type: "bar",
+        data: {
+          labels: ["Clics WhatsApp", "Init. Paiement", "Payés", "Formulaires"],
+          datasets: [{ label: "Total", data: [leads.length, orders.length, paid.length, forms.length], backgroundColor: ["#38bdf8", "#818cf8", "#10b981", "#f59e0b"], borderRadius: 8 }]
+        },
+        options: { ...baseOpt(), scales: { y: { ...yAxis } } }
+      });
+
+      if (paid.length) {
+        draw("chart-plans", {
+          type: "doughnut",
+          data: {
+            labels: Object.values(PACKS),
+            datasets: [{ data: Object.keys(PACKS).map(p => paid.filter(o => o.pack === p).length), backgroundColor: ["#0ea5e9", "#6366f1", "#10b981", "#f43f5e"] }]
+          },
+          options: baseOpt()
+        });
+      } else {
+        $("body-chart-plans").innerHTML = `<p class="kpi-sub">Aucune commande payée sur cette période.</p>`;
+      }
+
+      const byRail = rail => {
+        const mine = orders.filter(o => o.rail === rail);
+        return [mine.filter(o => PAID.includes(o.status)).length, mine.filter(o => o.status === "en_attente").length, mine.filter(o => FAILED.includes(o.status)).length];
+      };
+      draw("chart-gateways", {
+        type: "bar",
+        data: {
+          labels: ["Succès", "En attente", "Échec"],
+          datasets: [
+            { label: "GeniusPay", data: byRail("geniuspay"), backgroundColor: "#0ea5e9", borderRadius: 6 },
+            { label: "SasPay", data: byRail("saspay"), backgroundColor: "#0f172a", borderRadius: 6 }
+          ]
+        },
+        options: { ...baseOpt(), scales: { x: { stacked: true }, y: { ...yAxis, stacked: true } } }
+      });
+    }
+
+    /* ---------- Constructeur ---------- */
+
+    function bindDragAndDrop() {
+      if (!state.builder) return;
+      let draggedId = null;
+      document.querySelectorAll(".grid .card").forEach(card => {
+        card.addEventListener("dragstart", e => {
+          draggedId = card.dataset.id;
+          e.dataTransfer.setData("text/plain", draggedId); // Requis par certaines versions de Firefox et Safari
+          card.style.opacity = "0.55";
+        });
+        card.addEventListener("dragend", () => {
+          card.style.opacity = "1";
+          document.querySelectorAll(".card").forEach(c => c.classList.remove("drag-over"));
+        });
+        card.addEventListener("dragover", e => {
+          e.preventDefault();
+          card.classList.add("drag-over");
+        });
+        card.addEventListener("dragleave", () => card.classList.remove("drag-over"));
+        card.addEventListener("drop", e => {
+          e.preventDefault();
+          moveWidget(draggedId, card.dataset.id);
+        });
+      });
+    }
+
+    // Le glisser-déposer du navigateur ne marche pas au doigt : ces boutons prennent le relais.
+    function bindMoveButtons() {
+      document.querySelectorAll("[data-move]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const visible = [...document.querySelectorAll(".grid .card:not(.hidden)")].map(c => c.dataset.id);
+          const id = btn.closest(".card").dataset.id;
+          moveWidget(id, visible[visible.indexOf(id) + Number(btn.dataset.move)]);
+          document.querySelector(`.card[data-id="${id}"] [data-move="${btn.dataset.move}"]`).focus();
+        });
+      });
+    }
+
+    function moveWidget(id, targetId) {
+      if (!id || !targetId || id === targetId) return;
+      const order = [...state.layout.order];
+      const from = order.indexOf(id);
+      const to = order.indexOf(targetId);
+      order.splice(from, 1);
+      order.splice(to, 0, id);
+      state.layout.order = order;
+      saveLayout();
+      renderGrid();
+    }
+
+    function renderBuilderChips() {
+      const wrap = $("widgetToggles");
+      wrap.innerHTML = WIDGETS.map(w => {
+        const off = state.layout.hidden.includes(w.id);
+        const label = w.type === "table" ? `Liste : ${w.title}` : w.title;
+        return `<button class="chip ${off ? "off" : ""}" data-toggle="${w.id}" aria-pressed="${!off}">${esc(label)}</button>`;
+      }).join("");
+      wrap.querySelectorAll(".chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.toggle;
+          const idx = state.layout.hidden.indexOf(id);
+          if (idx >= 0) state.layout.hidden.splice(idx, 1);
+          else state.layout.hidden.push(id);
+          saveLayout();
+          renderGrid();
+        });
+      });
+    }
+
+    /* ---------- Événements ---------- */
+
+    $("loginForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      $("btnLogin").disabled = true;
+      $("loginError").textContent = "";
+      try {
+        await TKKAuth.login($("loginEmail").value.trim(), $("loginPassword").value);
+        $("loginPassword").value = "";
+        await enter();
+      } catch (err) {
+        $("loginError").textContent = err.status === 400 ? "E-mail ou mot de passe incorrect." : `Connexion impossible : ${err.message}`;
+      }
+      $("btnLogin").disabled = false;
+    });
+    $("btnGateLogout").addEventListener("click", logout);
+    $("btnLogout").addEventListener("click", logout);
+    $("btnRefresh").addEventListener("click", loadData);
+    $("btnClientPreview").addEventListener("click", () => window.open("/compte.html", "_blank", "noopener"));
+
+    $("grid").addEventListener("input", rememberDraft);
+    $("grid").addEventListener("click", e => {
+      const btn = e.target.closest("[data-save]");
+      if (btn) saveOrder(btn);
+    });
+
+    $("btnBuilder").addEventListener("click", e => {
+      state.builder = !state.builder;
+      $("builderBar").classList.toggle("open", state.builder);
+      e.currentTarget.classList.toggle("btn-active", state.builder);
+      e.currentTarget.setAttribute("aria-pressed", state.builder);
+      renderGrid();
+    });
+    $("btnResetLayout").addEventListener("click", () => {
+      try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+      state.layout = loadLayout();
+      renderGrid();
+    });
+    $("searchInput").addEventListener("input", e => {
+      state.query = e.target.value.trim().toLowerCase();
+      hydrateContent();
+    });
+    $("periodSelect").addEventListener("change", e => {
+      state.period = e.target.value;
+      hydrateContent();
+    });
+    document.querySelectorAll("[data-filter-section]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav button").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.section = btn.dataset.filterSection;
+        renderGrid();
+      });
+    });
+
+    enter();
+  </script>
+</body>
+</html>
