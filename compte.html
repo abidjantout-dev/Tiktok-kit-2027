@@ -120,18 +120,12 @@ main{padding:26px clamp(16px,3vw,40px) 60px;max-width:1240px;width:100%;margin:0
 :checked+label .dot,.rails :checked~.dot{border:7px solid var(--press)}
 .flag{position:absolute;top:-13px;left:18px;padding:3px 12px;border-radius:99px;background:var(--press);color:#fff;font-size:13px;font-weight:700}
 .hook{margin-top:8px;color:var(--muted);font-size:15px;line-height:1.4}
-.cost{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;margin-top:14px}
-.cost .big{font-size:26px;white-space:nowrap}.cost s{color:var(--muted);font-size:15px;white-space:nowrap}
-.offer .seg{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:12px;padding:4px;border-radius:13px;background:#fbe1e6}
-.seg label{display:grid;place-items:center;min-height:44px;margin:0;padding:4px 6px;border-radius:10px;font-size:14px;line-height:1.2;text-align:center;cursor:pointer}
-.seg :checked+label{background:#fff;color:#b0102f;box-shadow:0 1px 4px rgba(15,23,42,.18)}
-.seg :focus-visible+label{outline:3px solid var(--accent);outline-offset:1px}
+.cost{margin-top:14px}
+.cost .big{font-size:26px;white-space:nowrap}
 .incl{list-style:none;margin:16px 0 0;padding:14px 0 0;border-top:1px solid var(--line);font-size:15px;line-height:1.4}
 .incl li{position:relative;padding:5px 0 5px 26px}
 .incl li::before{content:"";position:absolute;left:3px;top:10px;width:12px;height:6px;border:solid var(--press);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
 .incl .no{color:var(--muted)}.incl .no::before{top:14px;height:0;border-width:0 0 2.5px;border-color:#7c869c;transform:none}
-.incl .deal{margin-top:8px;padding:10px 12px;border-radius:12px;background:#fdeccb;color:#6b3410}.incl .deal::before{display:none}
-.incl .deal.free{background:#d3f2e6;color:#065f46}
 .pay{margin-top:22px}
 .pay legend{padding:0;font-size:19px;font-weight:700;letter-spacing:-.01em}
 .rails{display:grid;gap:12px;margin-top:14px}
@@ -139,9 +133,9 @@ main{padding:26px clamp(16px,3vw,40px) 60px;max-width:1240px;width:100%;margin:0
 .rails label:hover{border-color:#b6bccb}
 .rails label:has(:checked){border-color:var(--press);background:#fff3f5}
 .rails b{font-size:16px;line-height:1.3}
-.ops{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
-.ops span{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;border:1px solid #dfe2ea;background:#fff;font-size:13px;font-weight:600;white-space:nowrap}
-.ops span::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--c)}
+.logos{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.logo{display:inline-flex;align-items:center;justify-content:center;height:34px;min-width:52px;padding:4px 10px;border-radius:9px;border:1px solid #dfe2ea;background:#fff;font-size:13px;font-weight:600;white-space:nowrap}
+.logo img{display:block;height:24px;width:auto;max-width:76px;object-fit:contain}
 .know{margin-top:18px;padding:12px 16px;border-radius:13px;background:#eef0f5;font-size:14px}
 .cta{width:100%;min-height:54px;margin-top:18px;font-size:17px}
 .faq{margin-top:22px;padding-block:8px}.faq details{margin:0;padding:0;border:0}
@@ -298,15 +292,22 @@ const PACKS={
   essentiel:{name:'Essentiel',price:25000,desc:'Création simple de ton compte, en autonomie ensuite.',items:['Compte créé sur ton e-mail neuf (France, États-Unis, Royaume-Uni ou Allemagne)','Profil optimisé et double authentification','Preuves de création et guide de démarrage PDF']},
   lancement:{name:'Lancement',price:49000,desc:"La création, plus l'accompagnement pour démarrer.",items:['Tout le pack Essentiel','Atelier niche de 30 minutes','Plan 30 jours : 15 à 20 vidéos de plus d\'une minute','3 scripts prêts à tourner','30 jours de suivi WhatsApp']},
   accompagnement:{name:'Accompagnement complet',price:99000,desc:"Un suivi jusqu'au dépôt de ta candidature.",items:['Tout le pack Lancement','Suivi hebdomadaire et analyse de tes statistiques','Dépôt de ta candidature Creator Rewards','Module paiement : Payoneer et PayPal','Premières vidéos créées ensemble, ou formation aux outils IA']},
+  // N'est plus en vente : gardé pour afficher les anciennes commandes.
   beta:{name:'Lancement, offre bêta',price:34300,desc:'Le pack Lancement au tarif bêta, contre ton témoignage.',items:['Tout le pack Lancement','Tarif limité aux 10 premières places']}
 };
 // Cartes de la page « Choisis ta formule ». « no » : non inclus.
 const OFFERS={
   essentiel:['Démarrage rapide en autonomie.',['Création et configuration de base du compte','Paramétrage initial essentiel','Guide PDF/texte de prise en main',{no:'Sans suivi personnalisé après livraison'}]],
-  lancement:['Le meilleur équilibre pour lancer ton activité.',['Tout ce qui est inclus dans Essentiel','Accompagnement au lancement et optimisation du profil','Checklist de publication et premiers réglages clés']],
-  accompagnement:["Zéro friction jusqu'au dépôt de ta candidature.",['Tout ce qui est inclus dans Lancement (hors contrainte bêta)','Suivi continu étape par étape','Vérification et structuration du dossier',"Accompagnement jusqu'au dépôt de candidature",'Support prioritaire']]
+  lancement:['Le meilleur équilibre pour lancer ton activité.',['Tout ce qui est inclus dans Essentiel','Accompagnement au lancement et optimisation du profil','Checklist de publication et premiers réglages clés','Sans contrepartie : aucun témoignage demandé']],
+  accompagnement:["Zéro friction jusqu'au dépôt de ta candidature.",['Tout ce qui est inclus dans Lancement','Suivi continu étape par étape','Vérification et structuration du dossier',"Accompagnement jusqu'au dépôt de candidature",'Support prioritaire']]
 };
-const OPERATORS=[['Wave','#1dc8ff'],['Orange Money','#ff7900'],['MTN','#ffcc00'],['Moov','#0066b3']];
+// Un seul prestataire, GeniusPay. Les logos se règlent dans js/config.js (paymentLogos) ;
+// tant qu'une image manque, le nom s'affiche à sa place.
+const METHODS={mobile_money:'Mobile Money',card:'Carte bancaire'};
+const LOGOS={mobile_money:['Wave','Orange Money','MTN','Moov'].map(name=>({name})),card:['Visa','Mastercard'].map(name=>({name})),...cfg.paymentLogos};
+const noLogo=new Set();
+const logo=({name,src})=>`<span class="logo">${src&&!noLogo.has(src)?`<img src="${esc(src)}" alt="${esc(name)}">`:esc(name)}</span>`;
+// Anciennes commandes : libellés de l'historique seulement.
 const RAILS={geniuspay:'GeniusPay',saspay:'SasPay'};
 const STATUS={en_attente:['En attente de paiement','warn'],'payé':['Payé','ok'],'échoué':['Paiement échoué','bad'],'abandonné':['Abandonné','bad'],'intake_reçu':['Informations reçues','ok'],en_cours:['En cours de création','ok'],'livré':['Livré','ok']};
 const PAID=['payé','intake_reçu','en_cours','livré'], DEAD=['échoué','abandonné'];
@@ -337,7 +338,7 @@ const VIEWS={
   paiements:['Paiements',ic('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/>')],
   profil:['Profil',ic('<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/>')]
 };
-const S={user:null,profile:{},orders:[],forms:[],docs:null,failed:false,pick:null,rail:'geniuspay'};
+const S={user:null,profile:{},orders:[],forms:[],docs:null,failed:false,pick:null,method:'mobile_money'};
 
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>Number(n||0).toLocaleString('fr-FR')+' FCFA';
@@ -347,11 +348,11 @@ const wa=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
 const https=u=>/^https:\/\//i.test(u||'')?u:'';
 const store={get(k){try{return sessionStorage.getItem(k)}catch{return null}},del(k){try{sessionStorage.removeItem(k)}catch{}}};
 const params=new URLSearchParams(location.search);
-const wanted=()=>{const p=params.get('pack')||store.get('tkk_pending_pack');return Object.hasOwn(PACKS,p||'')?p:null};
+const wanted=()=>{const p=params.get('pack')||store.get('tkk_pending_pack');return Object.hasOwn(OFFERS,p||'')?p:null};
 const cleanUrl=()=>{try{history.replaceState({},'',location.pathname+(Object.hasOwn(RENDER,location.hash.slice(1))?location.hash:''))}catch{}};
 
 /* ---------- Connexion ---------- */
-$('trail').innerHTML=[['Crée ton compte','Nom, WhatsApp, e-mail et mot de passe.'],['Paie ta formule','Mobile Money, sur une page sécurisée.'],['Demande ton nouveau compte','Nouvel e-mail, pays, niche et nom souhaités.'],['Suis la création','Chaque étape validée apparaît dans ton espace.']]
+$('trail').innerHTML=[['Crée ton compte','Nom, WhatsApp, e-mail et mot de passe.'],['Paie ta formule','Mobile Money ou carte bancaire, sur une page sécurisée.'],['Demande ton nouveau compte','Nouvel e-mail, pays, niche et nom souhaités.'],['Suis la création','Chaque étape validée apparaît dans ton espace.']]
   .map(([b,s],i)=>`<li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#fff"/><text x="12" y="16.5" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">${i+1}</text></svg><div><b>${b}</b><small>${s}</small></div></li>`).join('');
 
 function showAuth(which='login'){
@@ -434,7 +435,7 @@ const formOf=o=>o&&S.forms.find(f=>f.order_reference===o.reference);
 function steps(o){
   const st=o?.status,at=STAGES.indexOf(o?.progress_stage||''),paid=PAID.includes(st);
   const s=[
-    ['Paiement confirmé',paid,'Mobile Money, via GeniusPay ou SasPay'],
+    ['Paiement confirmé',paid,'Mobile Money ou carte bancaire, via GeniusPay'],
     ['Nouveau compte demandé',paid&&(!!formOf(o)||['intake_reçu','en_cours','livré'].includes(st)),'Nouvel e-mail, pays, niche et nom souhaités'],
     ['Compte créé et sécurisé',paid&&(at>=1||st==='livré'),'Sous 48 h après réception du formulaire']
   ];
@@ -446,6 +447,7 @@ function steps(o){
 function next(o){
   const first=(S.profile.full_name||'').trim().split(/\s+/)[0],hi=first?`Bonjour ${first}. `:'';
   if(!o)return{t:hi+'Choisis ta formule',p:'Ton dossier démarre dès que ton paiement est confirmé.',b:[['Voir les formules','#formule']]};
+  if(o.status==='en_attente'&&!OFFERS[o.pack])return{t:hi+'Choisis ta formule',p:"Ta commande au tarif bêta n'a pas été payée et ce tarif n'existe plus. Choisis une formule pour continuer.",b:[['Voir les formules','#formule'],["J'ai déjà payé",'verify']]};
   if(o.status==='en_attente')return{t:hi+'Termine ton paiement',p:`Ta commande ${PACKS[o.pack]?.name||o.pack} de ${money(o.amount_xof)} est enregistrée. Il reste à la payer.`,b:[['Payer maintenant','pay'],["J'ai déjà payé",'verify']]};
   if(DEAD.includes(o.status))return{t:hi+"Le paiement n'a pas abouti",p:'Tu peux relancer la commande quand tu veux.',b:[['Réessayer','#formule']]};
   const n=steps(o).find(s=>s.now);
@@ -518,31 +520,29 @@ const RENDER={
       <p class="err" role="alert"></p><button class="btn main gap">Envoyer ma demande</button></form>`;
   },
   formule(){
-    const o=order(),has=o&&PAID.includes(o.status),p=o&&PACKS[o.pack],sel=S.pick||wanted()||(o&&!has&&p?o.pack:'beta');
+    const o=order(),has=o&&PAID.includes(o.status),p=o&&PACKS[o.pack],sel=S.pick||wanted()||(o&&!has&&OFFERS[o.pack]?o.pack:'lancement');
     const plan=([k,[hook,items]])=>{
-      const hot=k==='lancement',on=k===sel||hot&&sel==='beta';
-      return `<div class="plan${hot?' hot':''}">${hot?'<span class="flag">Offre bêta -30%</span>':''}
+      const hot=k==='lancement',on=k===sel;
+      return `<div class="plan${hot?' hot':''}">${hot?'<span class="flag">Recommandé</span>':''}
         <input type="radio" name="pack" id="pk-${k}" value="${k}"${on?' checked':''} aria-describedby="pd-${k}"><label for="pk-${k}"><span class="dot"></span>${esc(PACKS[k].name)}</label>
-        <div id="pd-${k}"><p class="hook">${esc(hook)}</p><p class="cost">${hot?`<span class="big" id="hotPrice"></span><s id="hotOld"><span class="sr">au lieu de </span>${money(PACKS[k].price)}</s>`:`<span class="big">${money(PACKS[k].price)}</span>`}</p></div>
-        ${hot?`<fieldset class="seg"><legend class="sr">Tarif de la formule Lancement</legend>${[['beta','Tarif bêta'],['lancement','Tarif normal']].map(([v,l])=>`<div><input type="radio" name="tarif" id="tf-${v}" value="${v}"${v===(sel==='lancement'?'lancement':'beta')?' checked':''}><label for="tf-${v}">${l}</label></div>`).join('')}</fieldset>`:''}
-        <ul class="incl">${items.map(i=>i.no?`<li class="no">${esc(i.no)}</li>`:`<li>${esc(i)}</li>`).join('')}${hot?'<li class="deal" id="hotDeal"></li>':''}</ul></div>`;
+        <div id="pd-${k}"><p class="hook">${esc(hook)}</p><p class="cost"><span class="big">${money(PACKS[k].price)}</span></p></div>
+        <ul class="incl">${items.map(i=>i.no?`<li class="no">${esc(i.no)}</li>`:`<li>${esc(i)}</li>`).join('')}</ul></div>`;
     };
     return `<h1>${has?'Ma formule':'Choisis ta formule'}</h1>
     ${has&&p?`<section class="card wide"><div class="row"><p class="big">${esc(p.name)}</p>${pill(o.status)}</div><p class="muted">${esc(p.desc)}</p><ul class="ticks">${p.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></section><h2 style="margin-top:30px">Prendre une autre formule</h2>`:''}
     <div class="offer" id="offer">
       <fieldset><legend class="sr">Formule</legend><div class="plans">${Object.entries(OFFERS).map(plan).join('')}</div></fieldset>
-      <section class="card pay"><fieldset><legend>Moyen de paiement</legend><div class="rails">${Object.entries(RAILS).map(([k,l])=>`<label><input type="radio" name="rail" value="${k}"${k===S.rail?' checked':''}><b>Mobile Money — ${l}</b><span class="dot"></span><span class="ops">${OPERATORS.map(([n,c])=>`<span style="--c:${c}">${n}</span>`).join('')}</span></label>`).join('')}</div></fieldset>
+      <section class="card pay"><fieldset><legend>Moyen de paiement</legend><div class="rails">${Object.entries(METHODS).map(([k,l])=>`<label><input type="radio" name="method" value="${k}"${k===S.method?' checked':''}><b>${l} (GeniusPay)</b><span class="dot"></span><span class="logos">${(LOGOS[k]||[]).map(logo).join('')}</span></label>`).join('')}</div></fieldset>
         <p class="know">Creator Rewards, le programme de TikTok qui paie les vues, est réservé aux personnes qui vivent dans un pays ouvert par TikTok. Tu peux commander depuis un autre pays, mais ce programme ne paiera pas tes vues.</p>
         <button class="btn main cta" type="button" data-do="buy" id="cta"></button>
         <p class="muted" style="margin-top:12px">Tu es redirigé vers la page de paiement. Nous ne voyons jamais ton code Mobile Money.</p></section>
       <section class="card faq"><details><summary>Quelle différence entre Lancement et Accompagnement complet ?</summary>
         <p>Lancement t'aide à bien démarrer, puis tu continues en autonomie. Avec Accompagnement complet, on te suit étape par étape jusqu'au dépôt de ta candidature.</p>
         <table><thead><tr><td></td><th scope="col">Lancement</th><th scope="col">Accompagnement complet</th></tr></thead><tbody>
-        <tr><th scope="row">Prix</th><td>${money(PACKS.lancement.price)}, ou ${money(PACKS.beta.price)} en bêta</td><td>${money(PACKS.accompagnement.price)}</td></tr>
+        <tr><th scope="row">Prix</th><td>${money(PACKS.lancement.price)}</td><td>${money(PACKS.accompagnement.price)}</td></tr>
         <tr><th scope="row">Suivi</th><td>Au lancement</td><td>Continu, étape par étape</td></tr>
         <tr><th scope="row">Dossier de candidature</th><td>Non inclus</td><td>Vérifié et structuré, jusqu'au dépôt</td></tr>
-        <tr><th scope="row">Support prioritaire</th><td>Non</td><td>Oui</td></tr>
-        <tr><th scope="row">Témoignage demandé</th><td>Seulement au tarif bêta</td><td>Non</td></tr></tbody></table>
+        <tr><th scope="row">Support prioritaire</th><td>Non</td><td>Oui</td></tr></tbody></table>
         <p class="muted" style="padding-bottom:12px">C'est TikTok qui accepte ou refuse la candidature.</p></details></section>
     </div>
     <div class="paybar" id="paybar" role="region" aria-label="Formule choisie"><div><b id="barName"></b><span id="barPrice"></span></div><button class="btn main" type="button" data-do="buy" id="barBtn">Payer</button></div>`;
@@ -604,21 +604,16 @@ async function sendNew(){
   S.sent={email,text:`Bonjour, voici les accès de mon nouvel e-mail pour la commande ${o.reference}.\nE-mail : ${email}\nMot de passe temporaire : ${$('ncPass').value}`};
   await load();say("");render();scrollTo({top:0});
 }
-// Formule : le choix (formule, tarif, moyen de paiement) pilote le prix, les boutons et la barre mobile.
+// Formule : le choix (formule, moyen de paiement) pilote les boutons et la barre mobile.
 let ctaSeen;
 function syncOffer(){
-  const tarif=picked('tarif'),beta=tarif==='beta',card=picked('pack'),k=card==='lancement'?tarif:card;
-  S.pick=k;S.rail=picked('rail');
-  $('hotPrice').textContent=money(PACKS[tarif].price);$('hotOld').hidden=!beta;
-  $('hotDeal').className='deal'+(beta?'':' free');
-  $('hotDeal').innerHTML=beta?'<b>Contrepartie :</b> tarif bêta conditionné à un témoignage après usage.':'<b>Sans contrepartie :</b> aucun témoignage demandé.';
-  const name=k==='beta'?'Lancement (Bêta)':PACKS[k].name,price=money(PACKS[k].price),text=`Payer ${price} — ${name}`;
-  $('cta').textContent=text;$('barName').textContent=name;$('barPrice').textContent=price;$('barBtn').setAttribute('aria-label',text);
+  S.pick=picked('pack');S.method=picked('method');
+  const {name,price}=PACKS[S.pick],text=`Payer ${money(price)} — ${name}`;
+  $('cta').textContent=text;$('barName').textContent=name;$('barPrice').textContent=money(price);$('barBtn').setAttribute('aria-label',text);
 }
 function startOffer(){
-  $('offer').addEventListener('change',e=>{if(e.target.name==='tarif')$('pk-lancement').checked=true;syncOffer()});
-  // Toucher « Tarif bêta » ou « Tarif normal », même déjà coché, choisit aussi Lancement.
-  $('offer').addEventListener('click',e=>{if(e.target.name==='tarif'){$('pk-lancement').checked=true;syncOffer()}});
+  $('offer').addEventListener('change',syncOffer);
+  $('offer').addEventListener('error',e=>{if(e.target.matches?.('.logo img')){noLogo.add(e.target.getAttribute('src'));e.target.replaceWith(e.target.alt)}},true);
   syncOffer();
   // La barre mobile s'efface quand le bouton principal est à l'écran.
   ctaSeen=new IntersectionObserver(([x])=>$('paybar')?.classList.toggle('off',x.isIntersecting),{rootMargin:'0px 0px -70px'});
@@ -658,13 +653,13 @@ async function api(path,opt={}){
   if(!s){showAuth();return null}
   try{const r=await fetch('/api/checkout'+path,{...opt,headers:{'Content-Type':'application/json',apikey:cfg.supabaseAnonKey||'',Authorization:'Bearer '+s.access_token}});return await r.json()}catch{return null}
 }
-async function buy(pack,rail,btn){
+async function buy(pack,method,btn){
   if(btn){document.querySelectorAll('[data-do=buy]').forEach(b=>b.disabled=true);btn.disabled=true;btn.textContent=btn.id==='barBtn'?'Ouverture…':'Ouverture du paiement…'}
-  S.pick=pack;S.rail=rail;
-  const r=await api('',{method:'POST',body:JSON.stringify({pack,rail,utm:window.TKK?window.TKK.utm():{}})});
+  S.pick=pack;S.method=method;
+  const r=await api('',{method:'POST',body:JSON.stringify({pack,rail:'geniuspay',method,utm:window.TKK?window.TKK.utm():{}})});
   if(https(r?.checkout_url)){location.href=r.checkout_url;return}
   await refresh();
-  say("Le paiement en ligne n'est pas disponible pour le moment.",'info',['Finaliser sur WhatsApp',wa(`Bonjour, je veux payer la formule ${PACKS[pack].name} (${money(PACKS[pack].price)}) par ${RAILS[rail]}${r?.reference?`, référence ${r.reference}`:''}.`)]);
+  say("Le paiement en ligne n'est pas disponible pour le moment.",'info',['Finaliser sur WhatsApp',wa(`Bonjour, je veux payer la formule ${PACKS[pack].name} (${money(PACKS[pack].price)}) par ${METHODS[method]}${r?.reference?`, référence ${r.reference}`:''}.`)]);
 }
 // La confirmation arrive par la notification signée du prestataire, parfois quelques secondes
 // après le retour du client : on relit donc la commande plusieurs fois avant de conclure.
@@ -687,15 +682,15 @@ async function verify(ref,tries=1){
 
 async function enter(session){
   if(!session?.user)return showAuth();
-  S.user=session.user;S.profile={};S.orders=[];S.forms=[];S.docs=null;S.sent=null;S.pick=null;S.rail='geniuspay';
-  const failed=params.get('paiement')==='echec',back=params.get('paiement')==='retour'&&params.get('ref'),pack=wanted(),rail=params.get('rail')||store.get('tkk_pending_rail');
+  S.user=session.user;S.profile={};S.orders=[];S.forms=[];S.docs=null;S.sent=null;S.pick=null;S.method='mobile_money';
+  const failed=params.get('paiement')==='echec',back=params.get('paiement')==='retour'&&params.get('ref'),pack=wanted();
   await load();
   $('auth').hidden=true;$('app').hidden=false;say('');render();
   if(S.failed)say("Certaines informations n'ont pas pu être chargées. Recharge la page dans un instant.",'bad');
   ['pack','rail','next','paiement','ref'].forEach(k=>params.delete(k));store.del('tkk_pending_pack');store.del('tkk_pending_rail');cleanUrl();
   if(back)await verify(back,8);
   else if(failed)say("Le paiement n'a pas abouti. Tu peux réessayer quand tu veux.",'bad');
-  else if(pack)await buy(pack,RAILS[rail]?rail:'geniuspay');
+  else if(pack)await buy(pack,S.method);
 }
 
 document.addEventListener('click',async e=>{
@@ -704,11 +699,11 @@ document.addEventListener('click',async e=>{
   if(d.eye){const i=$(d.eye),on=i.type==='password';i.type=on?'text':'password';t.textContent=on?'Masquer':'Afficher'}
   else if(d.auth)showAuth(d.auth);
   else if('out' in d){await A.logout();Object.assign(S,{user:null,profile:{},orders:[],forms:[],docs:null});$('view').innerHTML='';showAuth()}
-  else if(d.do==='buy')buy(S.pick,S.rail,t);
+  else if(d.do==='buy')buy(S.pick,S.method,t);
   else if(d.do==='ask'){ideasOpen=!ideasOpen;syncNew()}
   else if(d.do==='team'){team=!team;ideasOpen=false;syncNew();(team?$('ncIdeas').querySelector('button'):$('ncNom')).focus()}
   else if(d.do==='idea'){$('ncNom').value=d.n;$('ncUser').value=d.u;t.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===t))}
-  else if(d.do==='pay')buy(order().pack,order().rail||'geniuspay',t);
+  else if(d.do==='pay')buy(order().pack,S.method,t);
   else if(d.do==='verify')verify(d.ref||order().reference);
   else if(d.do==='copy'){try{await navigator.clipboard.writeText(d.ref);t.textContent='Copiée'}catch{say('Référence : '+d.ref,'info')}}
 });

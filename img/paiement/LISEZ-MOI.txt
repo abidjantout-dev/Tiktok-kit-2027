@@ -1,0 +1,7 @@
+Dépose ici les logos des moyens de paiement, avec exactement ces noms :
+
+wave.png, orange-money.png, mtn.png, moov.png, visa.png, mastercard.png
+
+Format conseillé : PNG à fond transparent, 72 px de haut environ. Ils s'affichent en 24 px de haut.
+Pour un autre format (SVG par exemple) ou un autre logo : modifie paymentLogos dans js/config.js.
+Tant qu'une image manque, le nom s'affiche à sa place.

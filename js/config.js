@@ -6,5 +6,20 @@ window.TKK2027_CONFIG = {
   supabaseUrl: "https://bkpzxexltcptppgolvgo.supabase.co",
   supabaseAnonKey: "sb_publishable_qVyjMjLYjnB3NQXebKNrEQ_bKiPGXq5",
   whatsappNumber: "2250170670704",
-  metaPixelId: ""
+  metaPixelId: "",
+  // Logos des moyens de paiement (page « Choisis ta formule »).
+  // Pour mettre les vrais logos : déposer les images dans img/paiement/ avec ces noms,
+  // ou changer « src » ici. Sans image, le nom s'affiche à la place.
+  paymentLogos: {
+    mobile_money: [
+      { name: "Wave", src: "/img/paiement/wave.png" },
+      { name: "Orange Money", src: "/img/paiement/orange-money.png" },
+      { name: "MTN", src: "/img/paiement/mtn.png" },
+      { name: "Moov", src: "/img/paiement/moov.png" }
+    ],
+    card: [
+      { name: "Visa", src: "/img/paiement/visa.png" },
+      { name: "Mastercard", src: "/img/paiement/mastercard.png" }
+    ]
+  }
 };

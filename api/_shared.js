@@ -86,9 +86,17 @@ async function handleWebhook(req, res, rail, secretEnv) {
   const secret = (process.env[secretEnv] || '').trim();
   const { url, serviceKey } = supabaseCfg();
   if (req.method === 'GET') {
+    // Contrôle réel : la clé doit ouvrir la base utilisée par le site, pas un autre projet Supabase.
+    const sameProject = url === PUBLIC_URL;
+    let access = false;
+    if (sameProject && serviceKey) {
+      try { const t = await serviceFetch('tkk2027_payments?select=id&limit=1', 'GET'); access = !!(t && t.ok); } catch (e) { access = false; }
+    }
     return res.status(200).json({
-      ok: !!(secret && url && serviceKey), rail,
+      ok: !!secret && access, rail,
       supabase_configured: !!(url && serviceKey),
+      supabase_same_project: sameProject,
+      supabase_access: access,
       signature_configured: !!secret
     });
   }

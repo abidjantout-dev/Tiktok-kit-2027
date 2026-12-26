@@ -4,12 +4,11 @@
 const crypto = require('crypto');
 const { supabaseCfg, geniuspayCfg, serviceFetch, verifyUser } = require('./_shared');
 
-const PRICES = { essentiel: 25000, lancement: 49000, accompagnement: 99000, beta: 34300 };
+const PRICES = { essentiel: 25000, lancement: 49000, accompagnement: 99000 };
 const LABELS = {
   essentiel: 'Pack Essentiel — création de compte',
   lancement: 'Pack Lancement — création + accompagnement niche',
-  accompagnement: 'Pack Accompagnement complet',
-  beta: 'Pack Lancement — offre bêta BETA30'
+  accompagnement: 'Pack Accompagnement complet'
 };
 
 function makeRef(pack) {
@@ -88,6 +87,8 @@ async function handlePost(req, res) {
   const rail = String(body.rail || 'geniuspay');
   if (!PRICES[pack]) return res.status(400).json({ ok: false, error: 'pack inconnu' });
   if (!['geniuspay', 'saspay'].includes(rail)) return res.status(400).json({ ok: false, error: 'rail inconnu' });
+  // Moyen choisi sur la page formule. Absent (boutons de la page d'accueil) : le client choisit chez GeniusPay.
+  const method = ['mobile_money', 'card'].includes(body.method) ? body.method : null;
   const amount = PRICES[pack];
   const { serviceKey } = supabaseCfg();
   const reference = makeRef(pack);
@@ -127,7 +128,7 @@ async function handlePost(req, res) {
           error: 'Paiement GeniusPay pas encore branché côté serveur (clés API manquantes dans Vercel). Finalise sur WhatsApp avec ta référence, ou ajoute GENIUSPAY_API_KEY / GENIUSPAY_API_SECRET.'
         });
       }
-      const created = await fetchJson(gp.base + '/payments', {
+      const createPayment = (extra) => fetchJson(gp.base + '/payments', {
         method: 'POST',
         headers: { 'X-API-Key': gp.publicKey, 'X-API-Secret': gp.secretKey, 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -135,9 +136,16 @@ async function handlePost(req, res) {
           customer: { name: orderRow.customer_name || undefined, email: user.email, phone: /^\+\d{8,15}$/.test(phone) ? phone : undefined },
           success_url: successUrl,
           error_url: back + 'echec',
-          metadata: { order_id: reference, reference, pack, user_id: user.id }
+          metadata: { order_id: reference, reference, pack, user_id: user.id, ...(method ? { method } : {}) },
+          ...extra
         })
       });
+      // Carte : ouverture directe. Mobile Money : page GeniusPay, où le client choisit son opérateur.
+      let created = await createPayment(method === 'card' ? { payment_method: 'card' } : {});
+      if (method === 'card' && created.status >= 400 && created.status < 500) {
+        console.error('Carte refusée par GeniusPay, page de paiement générale ouverte', reference, created.status);
+        created = await createPayment({});
+      }
       const data = (created.body && created.body.data) || {};
       const checkoutUrl = data.checkout_url || data.payment_url || (created.body && created.body.checkout_url);
       const providerRef = data.reference || data.id || null;
