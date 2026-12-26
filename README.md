@@ -30,9 +30,8 @@ Le panneau admin (statistiques, commandes, formulaires dépliables, journal paie
 ## Variables d'environnement (Vercel → Settings → Environment Variables)
 | Variable | Rôle |
 |---|---|
-| `SUPABASE_URL` | URL du projet (`https://bkpzxexltcptppgolvgo.supabase.co`) |
-| `SUPABASE_ANON_KEY` | clé publishable (aussi publique dans `js/config.js`) |
 | `SUPABASE_SERVICE_ROLE_KEY` | clé secrète service — **serveur uniquement** (checkout + webhooks) |
+| `TKK_SUPABASE_SERVICE_KEY` | facultatif : passe avant la précédente, si l'intégration Supabase de Vercel la remplit avec un autre projet |
 | `GENIUSPAY_API_KEY` / `GENIUSPAY_API_SECRET` | clés API GeniusPay (`pk_…`/`sk_…` ; tester en `pk_test_`/`sk_test_`) |
 | `GENIUSPAY_WEBHOOK_SECRET` | secret webhook GeniusPay (`whsec_…`) |
 | `SASPAY_SECRET_KEY` | clé API SasPay (`sk_…`) |

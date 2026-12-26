@@ -6,11 +6,14 @@ const crypto = require('crypto');
 const PUBLIC_URL = 'https://bkpzxexltcptppgolvgo.supabase.co';
 const PUBLIC_KEY = 'sb_publishable_qVyjMjLYjnB3NQXebKNrEQ_bKiPGXq5';
 
+// L'adresse est toujours celle du projet utilisé par le site : l'intégration Supabase de Vercel
+// remplit SUPABASE_URL avec le projet qu'elle relie, qui peut être un autre.
+// TKK_SUPABASE_SERVICE_KEY passe avant les clés posées par cette intégration.
 function supabaseCfg() {
   return {
-    url: (process.env.SUPABASE_URL || PUBLIC_URL).replace(/\/$/, ''),
-    serviceKey: process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY || '',
-    anonKey: process.env.SUPABASE_ANON_KEY || process.env.SUPABASE_PUBLISHABLE_KEY || PUBLIC_KEY
+    url: (process.env.TKK_SUPABASE_URL || PUBLIC_URL).replace(/\/$/, ''),
+    serviceKey: (process.env.TKK_SUPABASE_SERVICE_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY || '').trim(),
+    anonKey: process.env.TKK_SUPABASE_ANON_KEY || PUBLIC_KEY
   };
 }
 

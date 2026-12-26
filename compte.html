@@ -113,11 +113,11 @@ main{padding:26px clamp(16px,3vw,40px) 60px;max-width:1240px;width:100%;margin:0
 .plan:hover{border-color:#b6bccb}
 .plan.hot{border-color:#ff9db1;box-shadow:0 0 0 5px rgba(254,44,85,.1),0 16px 36px rgba(254,44,85,.16)}
 .plan:has([name=pack]:checked){border-color:var(--press);background:#fff3f5}
-.plan:has([name=pack]:focus-visible),.rails label:has(:focus-visible){outline:3px solid var(--accent);outline-offset:3px}
+.plan:has([name=pack]:focus-visible){outline:3px solid var(--accent);outline-offset:3px}
 .plan>label{display:flex;align-items:center;gap:10px;margin:0;font-size:18px;font-weight:700;line-height:1.25;cursor:pointer}
 .plan>label::after{content:"";position:absolute;z-index:1;inset:0;border-radius:inherit}
 .dot{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid #7c869c;background:#fff}
-:checked+label .dot,.rails :checked~.dot{border:7px solid var(--press)}
+:checked+label .dot{border:7px solid var(--press)}
 .flag{position:absolute;top:-13px;left:18px;padding:3px 12px;border-radius:99px;background:var(--press);color:#fff;font-size:13px;font-weight:700}
 .hook{margin-top:8px;color:var(--muted);font-size:15px;line-height:1.4}
 .cost{margin-top:14px}
@@ -127,13 +127,8 @@ main{padding:26px clamp(16px,3vw,40px) 60px;max-width:1240px;width:100%;margin:0
 .incl li::before{content:"";position:absolute;left:3px;top:10px;width:12px;height:6px;border:solid var(--press);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
 .incl .no{color:var(--muted)}.incl .no::before{top:14px;height:0;border-width:0 0 2.5px;border-color:#7c869c;transform:none}
 .pay{margin-top:22px}
-.pay legend{padding:0;font-size:19px;font-weight:700;letter-spacing:-.01em}
-.rails{display:grid;gap:12px;margin-top:14px}
-.rails label{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;margin:0;padding:16px;border-radius:16px;border:2px solid #dfe2ea;background:#fff;cursor:pointer}
-.rails label:hover{border-color:#b6bccb}
-.rails label:has(:checked){border-color:var(--press);background:#fff3f5}
-.rails b{font-size:16px;line-height:1.3}
-.logos{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.pay h2{margin:0;font-size:19px;font-weight:700;letter-spacing:-.01em}
+.logos{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
 .logo{display:inline-flex;align-items:center;justify-content:center;height:34px;min-width:52px;padding:4px 10px;border-radius:9px;border:1px solid #dfe2ea;background:#fff;font-size:13px;font-weight:600;white-space:nowrap}
 .logo img{display:block;height:24px;width:auto;max-width:76px;object-fit:contain}
 .know{margin-top:18px;padding:12px 16px;border-radius:13px;background:#eef0f5;font-size:14px}
@@ -147,7 +142,6 @@ main{padding:26px clamp(16px,3vw,40px) 60px;max-width:1240px;width:100%;margin:0
 .faq th,.faq td{padding:10px 8px 10px 0;border-top:1px solid var(--line);text-align:left;vertical-align:top;overflow-wrap:break-word;hyphens:auto}
 .faq thead :is(td,th){border:0}.faq tbody th{color:var(--muted);font-weight:600}
 .paybar{display:none}
-@container(min-width:480px){.rails{grid-template-columns:1fr 1fr}}
 @container(min-width:640px){.plans{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.plan{padding:24px 16px 20px}.hook{min-height:2.8em}.plan>label{gap:8px;font-size:clamp(15.5px,2.2cqw,18px)}.cta{width:auto;min-width:min(100%,420px)}}
 @container(min-width:1080px){.hook{min-height:0}}
 .lines{margin-top:8px}
@@ -303,10 +297,9 @@ const OFFERS={
 };
 // Un seul prestataire, GeniusPay. Les logos se règlent dans js/config.js (paymentLogos) ;
 // tant qu'une image manque, le nom s'affiche à sa place.
-const METHODS={mobile_money:'Mobile Money',card:'Carte bancaire'};
 const LOGOS={mobile_money:['Wave','Orange Money','MTN','Moov'].map(name=>({name})),card:['Visa','Mastercard'].map(name=>({name})),...cfg.paymentLogos};
 const noLogo=new Set();
-const logo=({name,src})=>`<span class="logo">${src&&!noLogo.has(src)?`<img src="${esc(src)}" alt="${esc(name)}">`:esc(name)}</span>`;
+const logo=({name,src})=>`<li class="logo">${src&&!noLogo.has(src)?`<img src="${esc(src)}" alt="${esc(name)}">`:esc(name)}</li>`;
 // Anciennes commandes : libellés de l'historique seulement.
 const RAILS={geniuspay:'GeniusPay',saspay:'SasPay'};
 const STATUS={en_attente:['En attente de paiement','warn'],'payé':['Payé','ok'],'échoué':['Paiement échoué','bad'],'abandonné':['Abandonné','bad'],'intake_reçu':['Informations reçues','ok'],en_cours:['En cours de création','ok'],'livré':['Livré','ok']};
@@ -532,7 +525,8 @@ const RENDER={
     ${has&&p?`<section class="card wide"><div class="row"><p class="big">${esc(p.name)}</p>${pill(o.status)}</div><p class="muted">${esc(p.desc)}</p><ul class="ticks">${p.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></section><h2 style="margin-top:30px">Prendre une autre formule</h2>`:''}
     <div class="offer" id="offer">
       <fieldset><legend class="sr">Formule</legend><div class="plans">${Object.entries(OFFERS).map(plan).join('')}</div></fieldset>
-      <section class="card pay"><fieldset><legend>Moyen de paiement</legend><div class="rails">${Object.entries(METHODS).map(([k,l])=>`<label><input type="radio" name="method" value="${k}"${k===S.method?' checked':''}><b>${l} (GeniusPay)</b><span class="dot"></span><span class="logos">${(LOGOS[k]||[]).map(logo).join('')}</span></label>`).join('')}</div></fieldset>
+      <section class="card pay"><h2>Moyen de paiement</h2><p class="muted">Mobile Money ou carte bancaire, avec GeniusPay. Tu choisis sur la page suivante.</p>
+        <ul class="logos" aria-label="Moyens de paiement acceptés">${['mobile_money','card'].flatMap(k=>LOGOS[k]||[]).map(logo).join('')}</ul>
         <p class="know">Creator Rewards, le programme de TikTok qui paie les vues, est réservé aux personnes qui vivent dans un pays ouvert par TikTok. Tu peux commander depuis un autre pays, mais ce programme ne paiera pas tes vues.</p>
         <button class="btn main cta" type="button" data-do="buy" id="cta"></button>
         <p class="muted" style="margin-top:12px">Tu es redirigé vers la page de paiement. Nous ne voyons jamais ton code Mobile Money.</p></section>
@@ -604,10 +598,10 @@ async function sendNew(){
   S.sent={email,text:`Bonjour, voici les accès de mon nouvel e-mail pour la commande ${o.reference}.\nE-mail : ${email}\nMot de passe temporaire : ${$('ncPass').value}`};
   await load();say("");render();scrollTo({top:0});
 }
-// Formule : le choix (formule, moyen de paiement) pilote les boutons et la barre mobile.
+// Formule : le choix de la formule pilote les boutons et la barre mobile.
 let ctaSeen;
 function syncOffer(){
-  S.pick=picked('pack');S.method=picked('method');
+  S.pick=picked('pack');
   const {name,price}=PACKS[S.pick],text=`Payer ${money(price)} — ${name}`;
   $('cta').textContent=text;$('barName').textContent=name;$('barPrice').textContent=money(price);$('barBtn').setAttribute('aria-label',text);
 }
@@ -653,13 +647,13 @@ async function api(path,opt={}){
   if(!s){showAuth();return null}
   try{const r=await fetch('/api/checkout'+path,{...opt,headers:{'Content-Type':'application/json',apikey:cfg.supabaseAnonKey||'',Authorization:'Bearer '+s.access_token}});return await r.json()}catch{return null}
 }
-async function buy(pack,method,btn){
+async function buy(pack,btn){
   if(btn){document.querySelectorAll('[data-do=buy]').forEach(b=>b.disabled=true);btn.disabled=true;btn.textContent=btn.id==='barBtn'?'Ouverture…':'Ouverture du paiement…'}
-  S.pick=pack;S.method=method;
-  const r=await api('',{method:'POST',body:JSON.stringify({pack,rail:'geniuspay',method,utm:window.TKK?window.TKK.utm():{}})});
+  S.pick=pack;
+  const r=await api('',{method:'POST',body:JSON.stringify({pack,rail:'geniuspay',utm:window.TKK?window.TKK.utm():{}})});
   if(https(r?.checkout_url)){location.href=r.checkout_url;return}
   await refresh();
-  say("Le paiement en ligne n'est pas disponible pour le moment.",'info',['Finaliser sur WhatsApp',wa(`Bonjour, je veux payer la formule ${PACKS[pack].name} (${money(PACKS[pack].price)}) par ${METHODS[method]}${r?.reference?`, référence ${r.reference}`:''}.`)]);
+  say("Le paiement en ligne n'est pas disponible pour le moment.",'info',['Finaliser sur WhatsApp',wa(`Bonjour, je veux payer la formule ${PACKS[pack].name} (${money(PACKS[pack].price)})${r?.reference?`, référence ${r.reference}`:''}.`)]);
 }
 // La confirmation arrive par la notification signée du prestataire, parfois quelques secondes
 // après le retour du client : on relit donc la commande plusieurs fois avant de conclure.
@@ -682,7 +676,7 @@ async function verify(ref,tries=1){
 
 async function enter(session){
   if(!session?.user)return showAuth();
-  S.user=session.user;S.profile={};S.orders=[];S.forms=[];S.docs=null;S.sent=null;S.pick=null;S.method='mobile_money';
+  S.user=session.user;S.profile={};S.orders=[];S.forms=[];S.docs=null;S.sent=null;S.pick=null;
   const failed=params.get('paiement')==='echec',back=params.get('paiement')==='retour'&&params.get('ref'),pack=wanted();
   await load();
   $('auth').hidden=true;$('app').hidden=false;say('');render();
@@ -690,7 +684,7 @@ async function enter(session){
   ['pack','rail','next','paiement','ref'].forEach(k=>params.delete(k));store.del('tkk_pending_pack');store.del('tkk_pending_rail');cleanUrl();
   if(back)await verify(back,8);
   else if(failed)say("Le paiement n'a pas abouti. Tu peux réessayer quand tu veux.",'bad');
-  else if(pack)await buy(pack,S.method);
+  else if(pack)await buy(pack);
 }
 
 document.addEventListener('click',async e=>{
@@ -699,11 +693,11 @@ document.addEventListener('click',async e=>{
   if(d.eye){const i=$(d.eye),on=i.type==='password';i.type=on?'text':'password';t.textContent=on?'Masquer':'Afficher'}
   else if(d.auth)showAuth(d.auth);
   else if('out' in d){await A.logout();Object.assign(S,{user:null,profile:{},orders:[],forms:[],docs:null});$('view').innerHTML='';showAuth()}
-  else if(d.do==='buy')buy(S.pick,S.method,t);
+  else if(d.do==='buy')buy(S.pick,t);
   else if(d.do==='ask'){ideasOpen=!ideasOpen;syncNew()}
   else if(d.do==='team'){team=!team;ideasOpen=false;syncNew();(team?$('ncIdeas').querySelector('button'):$('ncNom')).focus()}
   else if(d.do==='idea'){$('ncNom').value=d.n;$('ncUser').value=d.u;t.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===t))}
-  else if(d.do==='pay')buy(order().pack,S.method,t);
+  else if(d.do==='pay')buy(order().pack,t);
   else if(d.do==='verify')verify(d.ref||order().reference);
   else if(d.do==='copy'){try{await navigator.clipboard.writeText(d.ref);t.textContent='Copiée'}catch{say('Référence : '+d.ref,'info')}}
 });
