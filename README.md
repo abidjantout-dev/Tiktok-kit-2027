@@ -10,7 +10,7 @@ Stack : **Vercel** (hébergement + fonctions serveur `api/`) · **Supabase** (Au
 ## Parcours paiement (v4)
 1. Le visiteur clique « Payer » sur la landing → s'il n'est pas connecté, redirection `/compte.html?next=checkout&pack=…&rail=…` (inscription = compte actif immédiatement, confirmation email désactivée sur ce projet).
 2. Connecté, le navigateur appelle `POST /api/checkout` (jeton utilisateur). Le serveur vérifie le jeton via Supabase Auth, fixe le **prix côté serveur** (jamais depuis le navigateur), crée la commande `en_attente` avec `user_id`, puis appelle l'API GeniusPay (`POST /merchant/payments`, X-API-Key/Secret) ou SasPay (`POST /checkout-sessions/`, Bearer) et renvoie `checkout_url`.
-3. Le client paie chez GeniusPay/SasPay (Wave, Orange, MTN, Moov… selon son pays) puis revient sur `/compte.html?paiement=retour&ref=…` : l'espace revérifie le statut auprès du rail (`GET /api/checkout?reference=…`).
+3. Le client paie chez GeniusPay/SasPay (Wave, Orange, MTN, Moov… selon son pays) puis revient sur `/compte.html?paiement=retour&ref=…` : l'espace relit le statut (`GET /api/checkout?reference=…`), sans jamais modifier la commande.
 4. Le **webhook** du rail (`/webhook/geniuspay`, `/webhook/saspay`, signature HMAC vérifiée) confirme le paiement : commande → `payé`, journal dans `tkk2027_payments`.
 5. Le client complète le formulaire depuis son espace ; l'admin suit et fait avancer le dossier (`en_attente → payé → intake_reçu → en_cours → livré` + `progress_stage` + note visible par le client).
 

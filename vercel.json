@@ -1,5 +1,8 @@
 {
-  "buildCommand": null,
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "",
   "outputDirectory": ".",
   "cleanUrls": true,
   "rewrites": [
@@ -14,10 +17,6 @@
     {
       "source": "/admin",
       "destination": "/compte.html"
-    },
-    {
-      "source": "/api/checkout",
-      "destination": "/api/checkout.js"
     },
     {
       "source": "/webhook/geniuspay",

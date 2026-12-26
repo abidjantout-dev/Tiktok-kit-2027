@@ -427,7 +427,8 @@ async function load(){
   S.docs=d.value||null; // la table n'existe pas encore : la rubrique reste masquée
   S.failed=[p,o,f].some(x=>x.status==='rejected');
 }
-const order=()=>S.orders.find(o=>!DEAD.includes(o.status))||S.orders[0]||null;
+// Un dossier payé passe avant une commande plus récente restée impayée.
+const order=()=>S.orders.find(o=>PAID.includes(o.status))||S.orders.find(o=>!DEAD.includes(o.status))||S.orders[0]||null;
 const formOf=o=>o&&S.forms.find(f=>f.order_reference===o.reference);
 
 function steps(o){
@@ -665,23 +666,35 @@ async function buy(pack,rail,btn){
   await refresh();
   say("Le paiement en ligne n'est pas disponible pour le moment.",'info',['Finaliser sur WhatsApp',wa(`Bonjour, je veux payer la formule ${PACKS[pack].name} (${money(PACKS[pack].price)}) par ${RAILS[rail]}${r?.reference?`, référence ${r.reference}`:''}.`)]);
 }
-async function verify(ref){
+// La confirmation arrive par la notification signée du prestataire, parfois quelques secondes
+// après le retour du client : on relit donc la commande plusieurs fois avant de conclure.
+async function verify(ref,tries=1){
   say('Vérification du paiement…','info');
-  const r=await api('?reference='+encodeURIComponent(ref));
+  let r=null;
+  for(let i=0;i<tries;i++){
+    if(i)await new Promise(ok=>setTimeout(ok,3000));
+    if(!S.user)return;
+    r=await api('?reference='+encodeURIComponent(ref));
+    if(PAID.includes(r?.order?.status)||r?.provider_status==='échoué')break;
+  }
+  if(!S.user)return;
   await refresh();
   if(PAID.includes(r?.order?.status)){if(!formOf(order())){location.hash='creation';render()}say('Paiement confirmé.')}
+  else if(r?.provider_status==='reçu')say('Ton paiement est bien reçu. Ton dossier s\'ouvre dès que la confirmation est enregistrée, en général en quelques minutes.','info',['Prévenir sur WhatsApp',wa(`Bonjour, mon paiement de la commande ${ref} est reçu mais mon dossier n'est pas encore ouvert.`)]);
+  else if(r?.provider_status==='échoué')say("Le paiement n'a pas abouti. Tu peux réessayer quand tu veux.",'bad');
   else say("Ton paiement n'apparaît pas encore. Attends quelques instants, puis réessaie.",'info',['Prévenir sur WhatsApp',wa(`Bonjour, j'ai payé la commande ${ref} mais elle n'est pas confirmée.`)]);
 }
 
 async function enter(session){
   if(!session?.user)return showAuth();
   S.user=session.user;S.profile={};S.orders=[];S.forms=[];S.docs=null;S.sent=null;S.pick=null;S.rail='geniuspay';
-  const back=params.get('paiement')==='retour'&&params.get('ref'),pack=wanted(),rail=params.get('rail')||store.get('tkk_pending_rail');
+  const failed=params.get('paiement')==='echec',back=params.get('paiement')==='retour'&&params.get('ref'),pack=wanted(),rail=params.get('rail')||store.get('tkk_pending_rail');
   await load();
   $('auth').hidden=true;$('app').hidden=false;say('');render();
   if(S.failed)say("Certaines informations n'ont pas pu être chargées. Recharge la page dans un instant.",'bad');
   ['pack','rail','next','paiement','ref'].forEach(k=>params.delete(k));store.del('tkk_pending_pack');store.del('tkk_pending_rail');cleanUrl();
-  if(back)await verify(back);
+  if(back)await verify(back,8);
+  else if(failed)say("Le paiement n'a pas abouti. Tu peux réessayer quand tu veux.",'bad');
   else if(pack)await buy(pack,RAILS[rail]?rail:'geniuspay');
 }
 

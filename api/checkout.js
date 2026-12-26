@@ -1,8 +1,8 @@
 // Checkout TikTok Kit 2027 — paiement via API GeniusPay / SasPay (aucun lien statique).
 // POST : crée la commande (prix fixés côté serveur) puis initie le paiement chez le rail choisi.
-// GET ?reference=... : revérifie le statut auprès du rail (retour de paiement / bouton "J'ai payé").
+// GET ?reference=... : lit le statut de la commande et celui du rail, sans rien modifier.
 const crypto = require('crypto');
-const { supabaseCfg, serviceFetch, verifyUser } = require('./_shared');
+const { supabaseCfg, geniuspayCfg, serviceFetch, verifyUser } = require('./_shared');
 
 const PRICES = { essentiel: 25000, lancement: 49000, accompagnement: 99000, beta: 34300 };
 const LABELS = {
@@ -31,16 +31,28 @@ async function getOrderByReference(reference) {
   if (!res || !res.ok || !Array.isArray(res.body) || !res.body.length) return null;
   return res.body[0];
 }
-async function markPaid(order, providerStatus, raw) {
-  await serviceFetch('tkk2027_orders?reference=eq.' + encodeURIComponent(order.reference), 'PATCH', {
-    status: 'payé', paid_at: new Date().toISOString(), updated_at: new Date().toISOString(),
-    raw_webhook: raw || { verify: providerStatus }
-  }, 'return=minimal');
-  await serviceFetch('tkk2027_payments', 'POST', {
-    order_reference: order.reference, rail: order.rail,
-    provider_payment_id: order.payment_id, status: 'payé',
-    amount_xof: order.amount_xof, raw_webhook: raw || { verify: providerStatus }
-  }, 'return=minimal');
+// Statut chez le prestataire, pour informer le client. La commande, elle, ne passe
+// à « payé » que par le webhook signé (api/_shared.js).
+async function providerStatus(order) {
+  let v = null;
+  if (order.rail === 'geniuspay' && order.payment_id) {
+    const gp = geniuspayCfg();
+    if (!gp.publicKey || !gp.secretKey) return null;
+    v = await fetchJson(gp.base + '/payments/' + encodeURIComponent(order.payment_id), {
+      headers: { 'X-API-Key': gp.publicKey, 'X-API-Secret': gp.secretKey }
+    });
+  } else if (order.rail === 'saspay' && order.payment_id) {
+    const key = process.env.SASPAY_SECRET_KEY || process.env.SASPAY_API_KEY;
+    if (!key) return null;
+    v = await fetchJson('https://api.saspay.me/api/v1/payments/' + encodeURIComponent(order.payment_id) + '/verify/', {
+      headers: { 'Authorization': 'Bearer ' + key }
+    });
+  }
+  if (!v || !v.ok || !v.body) return null;
+  const st = String((v.body.data || {}).status || v.body.status || '').toLowerCase();
+  if (['completed', 'success', 'paid'].includes(st)) return 'reçu';
+  if (['failed', 'cancelled', 'canceled', 'expired'].includes(st)) return 'échoué';
+  return 'en_attente';
 }
 
 async function handleGet(req, res) {
@@ -49,39 +61,21 @@ async function handleGet(req, res) {
   const url = new URL(req.url, 'http://localhost');
   const reference = url.searchParams.get('reference');
   if (!reference) return res.status(400).json({ ok: false, error: 'reference manquante' });
-  let order = await getOrderByReference(reference);
+  const order = await getOrderByReference(reference);
   if (!order) return res.status(404).json({ ok: false, error: 'commande introuvable' });
   if (order.user_id !== user.id) {
     const prof = await serviceFetch('profiles?id=eq.' + encodeURIComponent(user.id), 'GET');
     const isAdmin = prof && prof.ok && Array.isArray(prof.body) && prof.body[0] && prof.body[0].is_admin;
     if (!isAdmin) return res.status(403).json({ ok: false, error: 'accès refusé' });
   }
+  let provider = null;
   if (order.status === 'en_attente' || order.status === 'échoué') {
-    try {
-      if (order.rail === 'geniuspay' && process.env.GENIUSPAY_API_KEY && process.env.GENIUSPAY_API_SECRET) {
-        const lookup = order.payment_id || order.reference;
-        const v = await fetchJson('https://pay.genius.ci/api/v1/merchant/payments/' + encodeURIComponent(lookup), {
-          headers: { 'X-API-Key': process.env.GENIUSPAY_API_KEY, 'X-API-Secret': process.env.GENIUSPAY_API_SECRET }
-        });
-        const st = String((((v.body || {}).data || {}).status) || ((v.body || {}).status) || '').toLowerCase();
-        if (/complet|success|paid|payé/.test(st)) {
-          await markPaid(order, st, v.body);
-          order = await getOrderByReference(reference);
-        }
-      } else if (order.rail === 'saspay' && (process.env.SASPAY_SECRET_KEY || process.env.SASPAY_API_KEY) && order.payment_id) {
-        const key = process.env.SASPAY_SECRET_KEY || process.env.SASPAY_API_KEY;
-        const v = await fetchJson('https://api.saspay.me/api/v1/payments/' + encodeURIComponent(order.payment_id) + '/verify/', {
-          headers: { 'Authorization': 'Bearer ' + key }
-        });
-        const st = String((((v.body || {}).data || {}).status) || ((v.body || {}).status) || '').toUpperCase();
-        if (st === 'SUCCESS') {
-          await markPaid(order, st, v.body);
-          order = await getOrderByReference(reference);
-        }
-      }
-    } catch (e) { /* la re-vérification est un filet : le webhook reste la source principale */ }
+    try { provider = await providerStatus(order); } catch (e) { console.error('Statut prestataire illisible', reference, e.message); }
   }
-  return res.status(200).json({ ok: true, order });
+  return res.status(200).json({
+    ok: true, provider_status: provider,
+    order: { reference: order.reference, pack: order.pack, amount_xof: order.amount_xof, rail: order.rail, status: order.status, paid_at: order.paid_at }
+  });
 }
 
 async function handlePost(req, res) {
@@ -120,31 +114,34 @@ async function handlePost(req, res) {
       error: 'Commande créée côté client mais base serveur non configurée : finalise sur WhatsApp avec ta référence.'
     });
   }
-  const successUrl = originOf(req) + '/compte.html?paiement=retour&ref=' + encodeURIComponent(reference);
+  const back = originOf(req) + '/compte.html?ref=' + encodeURIComponent(reference) + '&paiement=';
+  const successUrl = back + 'retour';
+  const phone = String(orderRow.whatsapp).replace(/[\s().-]/g, '').replace(/^00/, '+');
   const description = 'TikTok Kit 2027 — ' + (LABELS[pack] || pack);
   try {
     if (rail === 'geniuspay') {
-      const pk = process.env.GENIUSPAY_API_KEY, sk = process.env.GENIUSPAY_API_SECRET;
-      if (!pk || !sk) {
+      const gp = geniuspayCfg();
+      if (!gp.publicKey || !gp.secretKey) {
         return res.status(409).json({
           ok: false, fallback: 'whatsapp', reference,
           error: 'Paiement GeniusPay pas encore branché côté serveur (clés API manquantes dans Vercel). Finalise sur WhatsApp avec ta référence, ou ajoute GENIUSPAY_API_KEY / GENIUSPAY_API_SECRET.'
         });
       }
-      const created = await fetchJson('https://pay.genius.ci/api/v1/merchant/payments', {
+      const created = await fetchJson(gp.base + '/payments', {
         method: 'POST',
-        headers: { 'X-API-Key': pk, 'X-API-Secret': sk, 'Content-Type': 'application/json' },
+        headers: { 'X-API-Key': gp.publicKey, 'X-API-Secret': gp.secretKey, 'Content-Type': 'application/json' },
         body: JSON.stringify({
           amount, currency: 'XOF', description,
-          customer: { name: orderRow.customer_name || undefined, email: user.email, phone: orderRow.whatsapp || undefined },
+          customer: { name: orderRow.customer_name || undefined, email: user.email, phone: /^\+\d{8,15}$/.test(phone) ? phone : undefined },
           success_url: successUrl,
+          error_url: back + 'echec',
           metadata: { order_id: reference, reference, pack, user_id: user.id }
         })
       });
       const data = (created.body && created.body.data) || {};
       const checkoutUrl = data.checkout_url || data.payment_url || (created.body && created.body.checkout_url);
       const providerRef = data.reference || data.id || null;
-      if (!checkoutUrl) throw new Error('GeniusPay n\'a pas renvoyé d\'URL de paiement');
+      if (!created.ok || !checkoutUrl) throw new Error('GeniusPay a répondu ' + created.status + ' sans URL de paiement');
       if (providerRef) {
         await serviceFetch('tkk2027_orders?reference=eq.' + encodeURIComponent(reference), 'PATCH',
           { payment_id: String(providerRef) }, 'return=minimal');
@@ -186,9 +183,10 @@ async function handlePost(req, res) {
     }, 'return=minimal');
     return res.status(200).json({ ok: true, reference, checkout_url: data.checkout_url, rail });
   } catch (e) {
+    console.error('Création du paiement impossible', rail, reference, e.message || e);
     return res.status(502).json({
       ok: false, fallback: 'whatsapp', reference,
-      error: 'Le paiement n\'a pas pu être initié chez ' + rail + ' : ' + (e.message || e) + ' — finalise sur WhatsApp avec ta référence.'
+      error: 'Le paiement n\'a pas pu être ouvert. Finalise sur WhatsApp avec ta référence.'
     });
   }
 }
